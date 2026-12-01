@@ -1,5 +1,5 @@
 // ============================================================
-// Mirage Muebles — Guides («Guías»): the rules an article obeys
+// Makeup Muebles — Guides («Guías»): the rules an article obeys
 // Shared by the API (server/guides.js — the authority, it refuses
 // what breaks them) and the site and admin, which read the same
 // limits instead of keeping copies that drift apart. Pure: no I/O,

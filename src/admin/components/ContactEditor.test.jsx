@@ -4,7 +4,7 @@ import { applyUpdate } from '../update.js';
 import ContactEditor from './ContactEditor.jsx';
 
 describe('ContactEditor', () => {
-  const contact = { phone: '614848301', email: 'info@hsmuebles.es' };
+  const contact = { phone: '614848301', email: 'info@makeup-muebles.com' };
 
   it('counts the channels that show in the footer', () => {
     render(<ContactEditor contact={contact} onChange={() => {}} />);

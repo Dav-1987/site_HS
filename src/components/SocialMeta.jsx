@@ -6,7 +6,7 @@ import { shareDescription } from '../seo/description.js';
 import { SITE, SITE_NAME } from '../data/site.js';
 
 // Last-resort fallback when neither the page nor the admin set a preview image.
-const FALLBACK_IMAGE = `${SITE}/logo-mirage.png`;
+const FALLBACK_IMAGE = `${SITE}/logo-makeup.png`;
 
 // Pinterest reads up to six og:image tags per page and picks the best one for
 // the pin; a single tag is all Facebook/Instagram ever look at, but the extra

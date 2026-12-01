@@ -168,7 +168,7 @@ describe('buildGoogleFeed — the XML', () => {
 
   it('links to the canonical Spanish product URL', () => {
     expect(fields(buildGoogleFeed(catalog([product()])), 'link')[0]).toBe(
-      'https://hsmuebles.es/tocadores/Tocador-M-01',
+      'https://makeup-muebles.com/tocadores/Tocador-M-01',
     );
   });
 
@@ -184,9 +184,9 @@ describe('buildGoogleFeed — the XML', () => {
         }),
       ]),
     );
-    expect(fields(xml, 'image_link')[0]).toBe('https://hsmuebles.es/uploads/a_1600.webp');
+    expect(fields(xml, 'image_link')[0]).toBe('https://makeup-muebles.com/uploads/a_1600.webp');
     expect(fields(xml, 'additional_image_link')).toEqual([
-      'https://hsmuebles.es/uploads/b_1600.webp',
+      'https://makeup-muebles.com/uploads/b_1600.webp',
     ]);
   });
 
@@ -211,8 +211,8 @@ describe('buildGoogleFeed — the XML', () => {
     const xml = buildGoogleFeed(catalog([product({ media })]));
 
     expect(fields(xml, 'video_link')).toHaveLength(10);
-    expect(fields(xml, 'video_link')[0]).toBe('https://hsmuebles.es/uploads/v0.mp4');
-    expect(fields(xml, 'video_link')[9]).toBe('https://hsmuebles.es/uploads/v9.mp4');
+    expect(fields(xml, 'video_link')[0]).toBe('https://makeup-muebles.com/uploads/v0.mp4');
+    expect(fields(xml, 'video_link')[9]).toBe('https://makeup-muebles.com/uploads/v9.mp4');
     expect(xml).not.toContain('v10.mp4');
   });
 
@@ -263,7 +263,7 @@ describe('buildGoogleFeed — the XML', () => {
 
   it('carries the fixed fields Google needs for own-brand goods', () => {
     const xml = buildGoogleFeed(catalog([product()]));
-    expect(fields(xml, 'brand')[0]).toBe('Mirage Muebles');
+    expect(fields(xml, 'brand')[0]).toBe('Makeup Muebles');
     expect(fields(xml, 'condition')[0]).toBe('new');
     expect(fields(xml, 'product_type')[0]).toBe('Tocadores');
     // Left to Google: a wrong override is worse than no override.
@@ -394,9 +394,9 @@ describe('buildMetaFeed', () => {
     }));
     const meta = csvRecords(buildMetaFeed(catalog([product({ media })])))[0];
     const extra = meta.additional_image_link.split(',');
-    expect(meta.image_link).toBe('https://hsmuebles.es/uploads/p0.jpg');
+    expect(meta.image_link).toBe('https://makeup-muebles.com/uploads/p0.jpg');
     expect(extra).toHaveLength(20);
-    expect(extra.at(-1)).toBe('https://hsmuebles.es/uploads/p20.jpg');
+    expect(extra.at(-1)).toBe('https://makeup-muebles.com/uploads/p20.jpg');
   });
 
   it('adds up to twenty direct product videos in gallery order', () => {
@@ -408,8 +408,8 @@ describe('buildMetaFeed', () => {
       })),
     ];
     const meta = csvRecords(buildMetaFeed(catalog([product({ media })])))[0];
-    expect(meta['video[0].url']).toBe('https://hsmuebles.es/uploads/v0.mp4');
-    expect(meta['video[19].url']).toBe('https://hsmuebles.es/uploads/v19.mp4');
+    expect(meta['video[0].url']).toBe('https://makeup-muebles.com/uploads/v0.mp4');
+    expect(meta['video[19].url']).toBe('https://makeup-muebles.com/uploads/v19.mp4');
     expect(meta).not.toHaveProperty('video[20].url');
   });
 
@@ -477,7 +477,7 @@ describe('buildPinterestFeed', () => {
       }),
     );
 
-    expect(fields(xml, 'video_link')).toEqual(['https://hsmuebles.es/uploads/primary.mp4']);
+    expect(fields(xml, 'video_link')).toEqual(['https://makeup-muebles.com/uploads/primary.mp4']);
     expect(fields(xml, 'image_link')).toHaveLength(1);
     expect(xml).not.toContain('secondary.mp4');
   });

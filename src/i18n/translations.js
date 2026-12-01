@@ -32,7 +32,7 @@ export const translations = {
     'guides.topic.tocadores': 'Tocadores',
     'guides.topic.espejos': 'Espejos',
     'guides.topic.luz-y-maquillaje': 'Luz y maquillaje',
-    'guides.author': 'Equipo Mirage Muebles',
+    'guides.author': 'Equipo Makeup Muebles',
     'guides.updated': 'Actualizado el',
     'guides.answer': 'En resumen',
     'guides.toc': 'En este artículo',
@@ -52,7 +52,7 @@ export const translations = {
     'blackFriday.until': 'Hasta el 30 de noviembre',
     'blackFriday.offer': '¡Grandes descuentos y regalos!',
     'blackFriday.cta': 'Aprovechar la promoción',
-    'blackFriday.photoAlt': 'Tocador Mirage con espejo iluminado',
+    'blackFriday.photoAlt': 'Tocador Makeup Muebles con espejo iluminado',
     'blackFriday.label': 'Black Friday · hasta el 30 de noviembre',
 
     // --- Sections ---
@@ -68,25 +68,25 @@ export const translations = {
     'catalog.subtitle': 'Nueve familias de mobiliario, un mismo lenguaje minimalista.',
 
     // --- SEO meta (page <title>/<meta description>, not visible UI copy) ---
-    'home.meta.title': 'Mirage Muebles | Espejos, tocadores y muebles de diseño | España',
+    'home.meta.title': 'Makeup Muebles | Espejos, tocadores y muebles de diseño | España',
     'home.meta.description':
       'Espejos, tocadores, estanterías, consolas y cómodas de diseño minimalista. Envío a toda España, montaje incluido.',
-    'home.og.title': 'Mirage Muebles | Muebles de diseño minimalista',
+    'home.og.title': 'Makeup Muebles | Muebles de diseño minimalista',
     'home.og.description':
       'Espejos, tocadores y muebles de diseño minimalista. Envío a toda España.',
-    'catalog.meta.title': 'Catálogo de muebles | Mirage Muebles',
+    'catalog.meta.title': 'Catálogo de muebles | Makeup Muebles',
     'catalog.meta.description':
-      'Explora las {count} colecciones de Mirage Muebles: tocadores loft, espejos de cuerpo entero, estanterías, cómodas, consolas y mesas de manicura. Diseño minimalista.',
-    'catalog.og.title': 'Catálogo completo | Mirage Muebles',
+      'Explora las {count} colecciones de Makeup Muebles: tocadores loft, espejos de cuerpo entero, estanterías, cómodas, consolas y mesas de manicura. Diseño minimalista.',
+    'catalog.og.title': 'Catálogo completo | Makeup Muebles',
     'catalog.og.description':
       '{count} colecciones de mobiliario minimalista: tocadores, espejos, cómodas y más.',
-    'category.meta.title': '{name} | Mirage Muebles',
+    'category.meta.title': '{name} | Makeup Muebles',
     'category.meta.description':
-      'Colección {name} de Mirage Muebles: {count} piezas de diseño minimalista. Envío a toda España, montaje incluido en la entrega.',
+      'Colección {name} de Makeup Muebles: {count} piezas de diseño minimalista. Envío a toda España, montaje incluido en la entrega.',
     'contact.meta.description':
-      'Contacta con Mirage Muebles, tienda de muebles de diseño en España. Teléfono, email, Instagram y TikTok. Envío a toda España.',
+      'Contacta con Makeup Muebles, tienda de muebles de diseño en España. Teléfono, email, Instagram y TikTok. Envío a toda España.',
     'contact.og.description':
-      'Contacta con Mirage Muebles. Muebles de diseño minimalista con envío a toda España.',
+      'Contacta con Makeup Muebles. Muebles de diseño minimalista con envío a toda España.',
 
     // --- Category / product ---
     'category.products': 'piezas',
@@ -262,9 +262,9 @@ export const translations = {
     'legal.website': 'Sitio web',
     'legal.email': 'Correo electrónico',
     'legal.p1':
-      'Todos los contenidos de este sitio web, incluidos textos, imágenes, gráficos y elementos de diseño, son propiedad de Mirage Muebles y no pueden ser copiados, reproducidos, distribuidos o utilizados sin autorización previa.',
+      'Todos los contenidos de este sitio web, incluidos textos, imágenes, gráficos y elementos de diseño, son propiedad de Makeup Muebles y no pueden ser copiados, reproducidos, distribuidos o utilizados sin autorización previa.',
     'legal.p2':
-      'Mirage Muebles no se responsabiliza de los daños o perjuicios derivados del uso de este sitio web.',
+      'Makeup Muebles no se responsabiliza de los daños o perjuicios derivados del uso de este sitio web.',
     'legal.p3': 'Para cualquier consulta, puede contactarnos en {email}.',
 
     // --- Cookie banner ---
@@ -306,7 +306,7 @@ export const translations = {
     'guides.topic.tocadores': 'Dressing tables',
     'guides.topic.espejos': 'Mirrors',
     'guides.topic.luz-y-maquillaje': 'Light and makeup',
-    'guides.author': 'Mirage Muebles team',
+    'guides.author': 'Makeup Muebles team',
     'guides.updated': 'Updated',
     'guides.answer': 'In short',
     'guides.toc': 'In this article',
@@ -327,7 +327,7 @@ export const translations = {
     'blackFriday.until': 'Until 30 November',
     'blackFriday.offer': 'Big discounts and gifts!',
     'blackFriday.cta': 'Shop the promotion',
-    'blackFriday.photoAlt': 'Mirage dressing table with illuminated mirror',
+    'blackFriday.photoAlt': 'Makeup Muebles dressing table with illuminated mirror',
     'blackFriday.label': 'Black Friday · until 30 November',
 
     // --- Sections ---
@@ -343,25 +343,25 @@ export const translations = {
     'catalog.subtitle': 'Nine furniture families, one minimalist language.',
 
     // --- SEO meta (page <title>/<meta description>, not visible UI copy) ---
-    'home.meta.title': 'Mirage Muebles | Mirrors, Dressing Tables & Minimalist Design | Spain',
+    'home.meta.title': 'Makeup Muebles | Mirrors, Dressing Tables & Minimalist Design | Spain',
     'home.meta.description':
       'Mirrors, dressing tables, shelving, consoles and chests of drawers in minimalist design. Delivery across Spain, assembly included.',
-    'home.og.title': 'Mirage Muebles | Minimalist Furniture',
+    'home.og.title': 'Makeup Muebles | Minimalist Furniture',
     'home.og.description':
       'Mirrors, dressing tables and minimalist design furniture. Delivery across Spain.',
-    'catalog.meta.title': 'Furniture Catalog | Mirage Muebles',
+    'catalog.meta.title': 'Furniture Catalog | Makeup Muebles',
     'catalog.meta.description':
-      "Explore Mirage Muebles' {count} collections: loft dressing tables, full-length mirrors, shelving, dressers, console tables and manicure tables. Minimalist design.",
-    'catalog.og.title': 'Full Catalog | Mirage Muebles',
+      "Explore Makeup Muebles' {count} collections: loft dressing tables, full-length mirrors, shelving, dressers, console tables and manicure tables. Minimalist design.",
+    'catalog.og.title': 'Full Catalog | Makeup Muebles',
     'catalog.og.description':
       '{count} collections of minimalist furniture: vanities, mirrors, dressers and more.',
-    'category.meta.title': '{name} | Mirage Muebles',
+    'category.meta.title': '{name} | Makeup Muebles',
     'category.meta.description':
-      '{name} collection by Mirage Muebles: {count} pieces of minimalist design. Delivery across Spain, assembly included.',
+      '{name} collection by Makeup Muebles: {count} pieces of minimalist design. Delivery across Spain, assembly included.',
     'contact.meta.description':
-      'Contact Mirage Muebles, a design furniture store in Spain. Phone, email, Instagram and TikTok. Delivery across Spain.',
+      'Contact Makeup Muebles, a design furniture store in Spain. Phone, email, Instagram and TikTok. Delivery across Spain.',
     'contact.og.description':
-      'Contact Mirage Muebles. Minimalist design furniture with delivery across Spain.',
+      'Contact Makeup Muebles. Minimalist design furniture with delivery across Spain.',
 
     // --- Category / product ---
     'category.products': 'pieces',
@@ -521,9 +521,9 @@ export const translations = {
     'legal.website': 'Website',
     'legal.email': 'Email',
     'legal.p1':
-      'All content on this website, including text, images, graphics and design elements, is the property of Mirage Muebles and may not be copied, reproduced, distributed or used without prior permission.',
+      'All content on this website, including text, images, graphics and design elements, is the property of Makeup Muebles and may not be copied, reproduced, distributed or used without prior permission.',
     'legal.p2':
-      'Mirage Muebles is not responsible for any damages resulting from the use of this website.',
+      'Makeup Muebles is not responsible for any damages resulting from the use of this website.',
     'legal.p3': 'For any questions, please contact us at {email}.',
 
     // --- Cookie banner ---

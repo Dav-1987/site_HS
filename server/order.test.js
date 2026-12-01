@@ -97,7 +97,7 @@ describe('resolveOrderProduct', () => {
     expect(resolveOrderProduct(catalog, 'p1')).toEqual({
       productId: 'p1',
       productName: 'Tocador Aria Pro',
-      productUrl: 'https://hsmuebles.es/tocadores/p1',
+      productUrl: 'https://makeup-muebles.com/tocadores/p1',
       price: 450,
       giftName: '',
     });
@@ -154,7 +154,7 @@ describe('formatOrderText — gift', () => {
     comment: '',
     productName: 'Tocador Aria Pro',
     productId: 'p1',
-    productUrl: 'https://hsmuebles.es/tocadores/p1',
+    productUrl: 'https://makeup-muebles.com/tocadores/p1',
     price: 450,
     attribution: null,
   };
@@ -343,12 +343,15 @@ describe('formatOrderText', () => {
 
 describe('ссылка на товар в заявке', () => {
   const catalog = [
-    { slug: 'tocadores', products: [{ id: 'Tocador-L-01', name: 'Tocador Hollywood', price: 439 }] },
+    {
+      slug: 'tocadores',
+      products: [{ id: 'Tocador-L-01', name: 'Tocador Hollywood', price: 439 }],
+    },
   ];
 
   it('строит канонический адрес товара из slug категории', () => {
     expect(resolveOrderProduct(catalog, 'Tocador-L-01').productUrl).toBe(
-      'https://hsmuebles.es/tocadores/Tocador-L-01',
+      'https://makeup-muebles.com/tocadores/Tocador-L-01',
     );
   });
 
@@ -361,14 +364,14 @@ describe('ссылка на товар в заявке', () => {
       postalCode: '28001',
       ...product,
     });
-    expect(text).toContain('https://hsmuebles.es/tocadores/Tocador-L-01');
+    expect(text).toContain('https://makeup-muebles.com/tocadores/Tocador-L-01');
   });
 
   // Ссылку собирает сервер по своему каталогу: заявка с подделанным телом не
   // должна приводить к тому, что владельцу в телеграм придёт чужой адрес.
   it('игнорирует любой productUrl, присланный клиентом', () => {
     const product = resolveOrderProduct(catalog, 'Tocador-L-01');
-    expect(product.productUrl.startsWith('https://hsmuebles.es/')).toBe(true);
+    expect(product.productUrl.startsWith('https://makeup-muebles.com/')).toBe(true);
   });
 
   it('обходится без ссылки, если у категории нет slug', () => {

@@ -12,7 +12,7 @@
 | IP | `185.202.172.59` |
 | Пользователь | `root` |
 | SSH ключ | `~/.ssh/id_ed25519` (уже настроен) |
-| Домен | `https://hsmuebles.es` (и `www.hsmuebles.es`) |
+| Домен | `https://makeup-muebles.com` (и `www.makeup-muebles.com`); прежний `hsmuebles.es` переадресует |
 | Сайт (по IP) | `http://185.202.172.59` |
 | Папка проекта | `/var/www/hs-muebles/` |
 
@@ -20,7 +20,7 @@
 
 | Параметр | Значение |
 |---|---|
-| Домен | `hsmuebles.es`, `www.hsmuebles.es` |
+| Домен | `makeup-muebles.com`, `www.makeup-muebles.com`; прежние `hsmuebles.es`, `www.hsmuebles.es` |
 | DNS | **Cloudflare** (NS `tate`/`eleanor.ns.cloudflare.com`), A-записи `@` и `www` → `185.202.172.59`, **серое облако (DNS only)** |
 | SSL | Let's Encrypt через **certbot --nginx**, авто-продление `certbot.timer` (systemd) |
 | Редирект | `http → https` (301), оба домена с www и без |
@@ -29,15 +29,20 @@
 
 ```bash
 # Перевыпустить/добавить домен к сертификату
-ssh root@185.202.172.59 "certbot --nginx -d hsmuebles.es -d www.hsmuebles.es --redirect"
+ssh root@185.202.172.59 "certbot --nginx -d makeup-muebles.com -d www.makeup-muebles.com --redirect"
 # Проверить продление
 ssh root@185.202.172.59 "certbot renew --dry-run"
 ```
 
-**Канонический хост:** публичным является только `https://hsmuebles.es`.
-Nginx должен одним `301` перенаправлять `http://hsmuebles.es`,
-`http://www.hsmuebles.es` и `https://www.hsmuebles.es` на тот же путь и query
-на `https://hsmuebles.es`. IP-адрес не должен отдавать копию сайта.
+**Канонический хост:** публичным является только `https://makeup-muebles.com`.
+Nginx должен одним `301` перенаправлять `http` и `www` нового домена и все
+варианты прежнего (`hsmuebles.es`, с www и без, http и https) на тот же путь и
+query на `https://makeup-muebles.com`. IP-адрес не должен отдавать копию сайта.
+
+**Прежний домен.** Переадресуются только страницы. `/api/`, `/feed/`,
+`/uploads/` и `/assets/` на нём продолжают отвечать: 301 превратил бы
+POST `/api/order` с открытых вкладок в GET, а фиды и фото читают Meta, Google и
+Pinterest. Его сертификат должен продлеваться, редиректы — минимум 180 дней.
 
 ### Подключение к серверу
 ```bash
@@ -78,7 +83,7 @@ ssh root@185.202.172.59
 > 301-редиректы на переехавшие товары (`server/redirects.js`) и 404-статус для несуществующих
 > страниц (`server/index.js`, catch-all). Если вернуть `=404` вместо `@spa`, Express перестанет
 > видеть HTML-запросы и редиректы молча умрут. Бэкапы конфига: `/root/hs-muebles.nginx.bak-*`.
-| **certbot** | Let's Encrypt SSL для `hsmuebles.es`, авто-продление `certbot.timer` |
+| **certbot** | Let's Encrypt SSL для `makeup-muebles.com` и `hsmuebles.es`, авто-продление `certbot.timer` |
 | **PostgreSQL 16** | БД `hs_muebles`, пользователь `hs_user` |
 | **Express** | порт `4000`, отдаёт API; статику отдаёт nginx напрямую |
 | **ffmpeg** | нормализация загруженных видео (`server/video.js`); ставится `apt-get install --no-install-recommends ffmpeg` |

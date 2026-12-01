@@ -10,7 +10,7 @@ function memoryStorage(initial) {
   };
 }
 
-const SITE = 'https://hsmuebles.es';
+const SITE = 'https://makeup-muebles.com';
 
 describe('readAttribution', () => {
   it('recognizes a Google Ads click', () => {
@@ -95,7 +95,9 @@ describe('captureAttribution', () => {
         throw new Error('blocked');
       },
     };
-    expect(() => captureAttribution({ storage: broken, url: `${SITE}/`, referrer: '' })).not.toThrow();
+    expect(() =>
+      captureAttribution({ storage: broken, url: `${SITE}/`, referrer: '' }),
+    ).not.toThrow();
     expect(getAttribution(broken)).toBeNull();
   });
 });

@@ -21,13 +21,13 @@ describe('normalizePath', () => {
   // Самый быстрый способ указать товар — вставить его ссылку из адресной
   // строки. Значит, поле обязано принимать её как есть.
   it('вынимает путь из полной ссылки', () => {
-    expect(normalizePath('https://hsmuebles.es/tocadores/Tocador-L-01')).toBe(
+    expect(normalizePath('https://makeup-muebles.com/tocadores/Tocador-L-01')).toBe(
       '/tocadores/Tocador-L-01',
     );
   });
 
   it('отбрасывает чужие параметры и якорь', () => {
-    expect(normalizePath('https://hsmuebles.es/espejos?utm_source=ig#top')).toBe('/espejos');
+    expect(normalizePath('https://makeup-muebles.com/espejos?utm_source=ig#top')).toBe('/espejos');
   });
 
   it('принимает и просто путь, со слэшем и без', () => {
@@ -36,7 +36,7 @@ describe('normalizePath', () => {
   });
 
   it('приводит хвостовой слэш и пустоту к главной', () => {
-    expect(normalizePath('https://hsmuebles.es/')).toBe('/');
+    expect(normalizePath('https://makeup-muebles.com/')).toBe('/');
     expect(normalizePath('/tocadores/')).toBe('/tocadores');
     expect(normalizePath('')).toBe('/');
   });
@@ -48,23 +48,25 @@ describe('buildLink', () => {
   it('собирает ссылку целиком, вместе с адресом страницы', () => {
     const out = buildLink({ page: '/tocadores', values });
     expect(out.link).toBe(
-      'https://hsmuebles.es/tocadores?utm_source=instagram&utm_medium=cpc&utm_campaign=hov&utm_content=2_stell',
+      'https://makeup-muebles.com/tocadores?utm_source=instagram&utm_medium=cpc&utm_campaign=hov&utm_content=2_stell',
     );
   });
 
   it('принимает в адрес страницы готовую ссылку', () => {
-    const out = buildLink({ page: 'https://hsmuebles.es/tocadores/Tocador-L-01', values });
+    const out = buildLink({ page: 'https://makeup-muebles.com/tocadores/Tocador-L-01', values });
     expect(out.path).toBe('/tocadores/Tocador-L-01');
-    expect(out.link).toContain('https://hsmuebles.es/tocadores/Tocador-L-01?utm_source=');
+    expect(out.link).toContain('https://makeup-muebles.com/tocadores/Tocador-L-01?utm_source=');
   });
 
   it('пропускает пустые метки, а не пишет их пустыми', () => {
     const out = buildLink({ page: '/', values: { source: 'instagram' } });
-    expect(out.link).toBe('https://hsmuebles.es/?utm_source=instagram');
+    expect(out.link).toBe('https://makeup-muebles.com/?utm_source=instagram');
   });
 
   it('без единой метки оставляет чистый адрес', () => {
-    expect(buildLink({ page: '/espejos', values: {} }).link).toBe('https://hsmuebles.es/espejos');
+    expect(buildLink({ page: '/espejos', values: {} }).link).toBe(
+      'https://makeup-muebles.com/espejos',
+    );
   });
 });
 
@@ -111,7 +113,7 @@ describe('fieldIssue', () => {
 describe('parseLink', () => {
   it('вынимает страницу и метки из готовой ссылки', () => {
     const out = parseLink(
-      'https://hsmuebles.es/tocadores?utm_source=instagram&utm_medium=cpc&utm_campaign=hov',
+      'https://makeup-muebles.com/tocadores?utm_source=instagram&utm_medium=cpc&utm_campaign=hov',
     );
     expect(out.page).toBe('/tocadores');
     expect(out.values).toEqual({ source: 'instagram', medium: 'cpc', campaign: 'hov' });
@@ -125,12 +127,12 @@ describe('parseLink', () => {
   });
 
   it('пропускает чужие параметры, включая fbclid', () => {
-    const out = parseLink('https://hsmuebles.es/?fbclid=IwAR1&utm_source=ig&gclid=x');
+    const out = parseLink('https://makeup-muebles.com/?fbclid=IwAR1&utm_source=ig&gclid=x');
     expect(out.values).toEqual({ source: 'ig' });
   });
 
   it('возвращает null, когда меток нет', () => {
-    expect(parseLink('https://hsmuebles.es/tocadores')).toBeNull();
+    expect(parseLink('https://makeup-muebles.com/tocadores')).toBeNull();
     expect(parseLink('')).toBeNull();
   });
 });

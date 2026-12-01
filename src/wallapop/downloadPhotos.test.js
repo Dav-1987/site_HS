@@ -20,7 +20,9 @@ describe('Wallapop ZIP photo naming', () => {
   });
 
   it('resolves catalog upload paths through the canonical HTTPS site', () => {
-    expect(wallapopMediaUrl('/uploads/photo.jpg')).toBe('https://hsmuebles.es/uploads/photo.jpg');
+    expect(wallapopMediaUrl('/uploads/photo.jpg')).toBe(
+      'https://makeup-muebles.com/uploads/photo.jpg',
+    );
     expect(wallapopMediaUrl('https://example.com/photo.jpg')).toBe('https://example.com/photo.jpg');
   });
 });

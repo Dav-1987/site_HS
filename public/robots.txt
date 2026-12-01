@@ -3,4 +3,4 @@ Allow: /
 Disallow: /admin
 Disallow: /utm
 
-Sitemap: https://hsmuebles.es/sitemap.xml
+Sitemap: https://makeup-muebles.com/sitemap.xml

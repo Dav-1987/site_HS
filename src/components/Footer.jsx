@@ -104,7 +104,7 @@ export default function Footer() {
               className="flex items-center gap-3 font-serif text-3xl tracking-tight text-primary"
             >
               <img
-                src="/logo-mirage.png"
+                src="/logo-makeup.png"
                 alt=""
                 width="438"
                 height="339"

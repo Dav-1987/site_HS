@@ -1064,7 +1064,7 @@ app.use((err, req, res, next) => {
 // without a database or a port of its own — see index.routes.test.js.
 if (process.env.NODE_ENV !== 'test') {
   app.listen(PORT, '0.0.0.0', () => {
-    console.log(`Mirage API → http://0.0.0.0:${PORT}`);
+    console.log(`Makeup Muebles API → http://0.0.0.0:${PORT}`);
     // Articles that came with this release land in /admin as drafts (guides.js).
     Promise.resolve()
       .then(() => seedGuides(loadGuideSeeds()))

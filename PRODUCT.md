@@ -16,7 +16,7 @@ Both audiences buy in Spanish; English is a real second language of the site, no
 
 ## Product Purpose
 
-Mirage Muebles sells minimalist, own-design furniture across Spain: mirrors, dressing tables, loft-style dressing tables, shelving, and a wide "other models" range (126 products across 5 categories at the time of writing). The site's job is to carry a visitor from a social-media impression to a confirmed order — which means presenting each piece convincingly enough that a stranger will hand over their phone number for a call-back.
+Makeup Muebles sells minimalist, own-design furniture across Spain: mirrors, dressing tables, loft-style dressing tables, shelving, and a wide "other models" range (126 products across 5 categories at the time of writing). The site's job is to carry a visitor from a social-media impression to a confirmed order — which means presenting each piece convincingly enough that a stranger will hand over their phone number for a call-back.
 
 Success is a submitted order form that survives the confirmation call.
 
@@ -38,7 +38,7 @@ Three things a neighboring reseller could not truthfully claim, confirmed by the
 4. Usual delivery is 3–5 days from order confirmation. Assembly happens at delivery.
 5. Returns: 14 days from receipt, packaging intact and product undamaged, initiated by phone or email.
 
-This means the phone call is part of the product, not a fallback. The site's contact points are real operating channels: phone 614 848 301, info@hsmuebles.es, WhatsApp catalog, Instagram @mirage_muebles, TikTok @hsmuebles.
+This means the phone call is part of the product, not a fallback. The site's contact points are real operating channels: phone 614 848 301, info@makeup-muebles.com, WhatsApp catalog, Instagram @mirage_muebles, TikTok @hsmuebles.
 
 Adjacent surfaces that are part of the operation but not the storefront: an `/admin` panel where the owner edits the live catalog, settings, and homepage blocks; a Wallapop panel used internally to prepare marketplace listings; and product feeds published to Google, Meta, and Pinterest.
 
@@ -53,7 +53,7 @@ Adjacent surfaces that are part of the operation but not the storefront: an `/ad
 
 ## Brand Commitments
 
-- **The binding brand name is "Mirage Muebles."** The `hsmuebles.es` domain and the `@hsmuebles` TikTok handle are historical and stay as they are; the name discrepancy is known and is not a bug to fix.
+- **The binding brand name is "Makeup Muebles"**, on `makeup-muebles.com`. It was "Mirage Muebles" on `hsmuebles.es`; the site does not mention the former name (owner's decision). The old domain redirects here. Name and domain live in `src/data/site.js`.
 - Typefaces in production: **Oswald** (display) and **Montserrat** (body), self-hosted via Fontsource.
 - The color system is tokenized in `src/index.css` (warm off-white ground, soft charcoal instead of pure black, muted gold accent, warm surface) and mapped into Tailwind in `tailwind.config.js`.
 - **`DESIGN_SYSTEM_TEMPLATE_EN.md` is the project's standing design authority**, alongside `CLAUDE.md` and `ENGINEERING_GUIDE.md`. It predates this file and governs UI work.

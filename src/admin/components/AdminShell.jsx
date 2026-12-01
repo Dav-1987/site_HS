@@ -89,7 +89,7 @@ export default function AdminShell({ onLogout }) {
   }, []);
 
   useEffect(() => {
-    if (section) document.title = `${section.title} — админка Mirage`;
+    if (section) document.title = `${section.title} — админка Makeup Muebles`;
   }, [section]);
 
   // One source for the toolbar note, in the row on desktop and on its own line
