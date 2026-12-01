@@ -4,6 +4,7 @@ import { passwordErrorText } from '../passwordErrors.js';
 import { BTN_SOLID } from '../ui.js';
 import ChangePasswordForm from './ChangePasswordForm.jsx';
 import { Field } from './Field.jsx';
+import { SITE_NAME } from '../../data/site.js';
 
 function LoginForm({ onSuccess, onWantChange }) {
   const [password, setPassword] = useState('');
@@ -48,7 +49,7 @@ export default function LoginScreen({ onSuccess }) {
   return (
     <div className="flex min-h-screen items-center justify-center bg-surface px-6">
       <div className="w-full max-w-sm border border-primary/10 bg-background p-10">
-        <p className="mb-2 text-xs uppercase tracking-[0.3em] text-accent-text">Mirage Muebles</p>
+        <p className="mb-2 text-xs uppercase tracking-[0.3em] text-accent-text">{SITE_NAME}</p>
         <h1 className="mb-8 font-serif text-3xl font-light text-primary">
           {mode === 'login' ? 'Панель управления' : 'Смена пароля'}
         </h1>

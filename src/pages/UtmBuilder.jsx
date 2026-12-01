@@ -11,6 +11,7 @@ import {
   orderPreview,
   parseLink,
 } from '../utm/spec.js';
+import { SITE, SITE_HOST, SITE_NAME } from '../data/site.js';
 
 /**
  * Генератор рекламных ссылок — внутренний инструмент, как /admin: без шапки
@@ -74,7 +75,7 @@ function CodeScreen({ onUnlock }) {
         onSubmit={submit}
         className="w-full max-w-xs border border-primary/10 bg-background p-6"
       >
-        <p className="text-xs uppercase tracking-[0.28em] text-accent-text">hsmuebles.es</p>
+        <p className="text-xs uppercase tracking-[0.28em] text-accent-text">{SITE_HOST}</p>
         <h1 className="mt-1 font-serif text-2xl font-light text-primary">Генератор ссылок</h1>
         <label htmlFor="utm-code" className="mt-4 block">
           <span className={LABEL}>Код доступа</span>
@@ -191,7 +192,7 @@ export default function UtmBuilder() {
   // Страница внутренняя: robots.txt её и так закрывает, но мета-тег отвечает и
   // за тот случай, когда до неё дошли по прямой ссылке из чужого браузера.
   useEffect(() => {
-    document.title = 'Генератор UTM — Mirage Muebles';
+    document.title = `Генератор UTM — ${SITE_NAME}`;
     const meta = document.createElement('meta');
     meta.name = 'robots';
     meta.content = 'noindex, nofollow';
@@ -251,7 +252,7 @@ export default function UtmBuilder() {
       </span>
     ) : (
       <>
-        {`https://hsmuebles.es${path}?`}
+        {`${SITE}${path}?`}
         {pairs.map(([key, value], i) => (
           <span key={key}>
             {i > 0 && '&'}
@@ -268,7 +269,7 @@ export default function UtmBuilder() {
     <div className="min-h-screen bg-background text-primary">
       <header className="border-b border-primary/10 px-4 py-5 sm:px-8">
         <p className="text-xs uppercase tracking-[0.28em] text-accent-text">
-          hsmuebles.es · инструмент
+          {SITE_HOST} · инструмент
         </p>
         <h1 className="mt-1 font-serif text-2xl font-light sm:text-3xl">
           Генератор ссылок с UTM-метками
@@ -321,7 +322,7 @@ export default function UtmBuilder() {
               className={INPUT}
               value={page}
               onChange={(e) => setPage(e.target.value)}
-              placeholder="https://hsmuebles.es/tocadores/Tocador-L-01"
+              placeholder={`${SITE}/tocadores/Tocador-L-01`}
               spellCheck={false}
               autoComplete="off"
               inputMode="url"
@@ -411,7 +412,7 @@ export default function UtmBuilder() {
                 className={`${INPUT} min-w-0 flex-1`}
                 value={source}
                 onChange={(e) => setSource(e.target.value)}
-                placeholder="https://hsmuebles.es/tocadores?utm_source=…"
+                placeholder={`${SITE}/tocadores?utm_source=…`}
                 aria-label="Готовая ссылка"
                 spellCheck={false}
                 inputMode="url"

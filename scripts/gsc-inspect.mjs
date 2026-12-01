@@ -3,9 +3,10 @@
 // сырые ответы в JSON — чтобы понять, что именно Google думает о каждой странице.
 import { createSign } from 'node:crypto';
 import { readFileSync, writeFileSync } from 'node:fs';
+import { SITE, SITE_HOST } from '../src/data/site.js';
 
 const KEY_PATH = 'secrets/winter-bridge-500219-n1-9517caecb488.json';
-const SITE = 'sc-domain:hsmuebles.es';
+const PROPERTY = `sc-domain:${SITE_HOST}`;
 const OUT = process.argv[2] || 'gsc-inspection.json';
 const CONCURRENCY = 4;
 
@@ -38,7 +39,7 @@ async function getToken() {
 }
 
 async function fetchSitemapUrls() {
-  const res = await fetch('https://hsmuebles.es/sitemap.xml');
+  const res = await fetch(`${SITE}/sitemap.xml`);
   const xml = await res.text();
   return [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].trim());
 }
@@ -47,7 +48,7 @@ async function inspect(token, url, attempt = 0) {
   const res = await fetch('https://searchconsole.googleapis.com/v1/urlInspection/index:inspect', {
     method: 'POST',
     headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
-    body: JSON.stringify({ inspectionUrl: url, siteUrl: SITE }),
+    body: JSON.stringify({ inspectionUrl: url, siteUrl: PROPERTY }),
   });
   if (res.status === 429 && attempt < 4) {
     await new Promise((r) => setTimeout(r, 2000 * (attempt + 1)));

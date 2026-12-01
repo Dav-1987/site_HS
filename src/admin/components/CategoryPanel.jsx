@@ -13,6 +13,7 @@ import RenameField from './RenameField.jsx';
 import SidePanel from './SidePanel.jsx';
 import { Chevron, CloseIcon } from './PanelIcons.jsx';
 import VisibilitySelect, { VisibilityNote } from './VisibilitySelect.jsx';
+import { SITE_HOST } from '../../data/site.js';
 
 function Group({ title, children }) {
   return (
@@ -210,7 +211,7 @@ export default function CategoryPanel({
         <section className="border-t border-primary/15 pt-6">
           <RenameField
             label="Адрес категории"
-            prefix="hsmuebles.es/"
+            prefix={`${SITE_HOST}/`}
             value={category.slug}
             normalize={(v) => urlSafe(v, { lower: true })}
             validate={slugError}

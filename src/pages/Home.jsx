@@ -23,6 +23,7 @@ import Lightbox from '../components/Lightbox.jsx';
 import { featuredLayouts, homeCatalogLayouts, toLightboxItems } from '../data/settings.js';
 import { CarouselArrows, CarouselTrack, useCarousel } from '../components/ProductCarousel.jsx';
 import BlackFridayHero from '../components/BlackFridayHero.jsx';
+import { SITE } from '../data/site.js';
 
 const FEATURED_CARD_CLASSNAME =
   'w-[calc(100%-80px)] flex-none snap-start sm:w-[calc(50%-18px)] md:w-[calc(50%-32px)] lg:w-[calc(33.333%-37px)]';
@@ -271,8 +272,6 @@ function CategoriesSection() {
     </section>
   );
 }
-
-const SITE = 'https://hsmuebles.es';
 
 export default function Home() {
   const { t, localize } = useLanguage();

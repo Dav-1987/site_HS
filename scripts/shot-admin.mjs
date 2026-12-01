@@ -22,6 +22,7 @@ import puppeteer from 'puppeteer';
 import { mkdir, writeFile, readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
+import { SITE } from '../src/data/site.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(__dirname, '..');
@@ -34,7 +35,7 @@ const VIEWPORT = args.includes('--desktop')
   ? { id: 'desktop', width: 1440, height: 900 }
   : { id: 'mobile', width: 390, height: 844 };
 
-const UPLOADS_HOST = 'https://hsmuebles.es';
+const UPLOADS_HOST = SITE;
 const stamp = new Date().toISOString().replace(/[:.]/g, '-').slice(0, 19);
 const readJson = async (p) => JSON.parse(await readFile(join(ROOT, p), 'utf8'));
 
@@ -75,8 +76,7 @@ const visitAt = (minutesBefore) => new Date(Date.now() - 36e5 - minutesBefore * 
 const DEMO_VISIT = {
   start: visitAt(6),
   orderAt: visitAt(0),
-  entryUrl:
-    'https://hsmuebles.es/?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=DEMOxEXAMPLExCLICKxIDx0123456789abcdefDEMOxEXAMPLExCLICKxIDx0123456789',
+  entryUrl: `${SITE}/?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=DEMOxEXAMPLExCLICKxIDx0123456789abcdefDEMOxEXAMPLExCLICKxIDx0123456789`,
   entryReferrer: 'https://l.instagram.com/',
   events: [
     { type: 'page', at: visitAt(6), path: '/', label: 'Главная' },

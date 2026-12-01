@@ -9,8 +9,9 @@
 import { writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { dirname, resolve } from 'node:path';
+import { SITE } from '../src/data/site.js';
 
-const DEFAULT_URL = 'https://hsmuebles.es';
+const DEFAULT_URL = SITE;
 
 const base = (process.argv[2] || DEFAULT_URL).replace(/\/$/, '');
 const target = resolve(dirname(fileURLToPath(import.meta.url)), '../src/data/catalog.default.json');

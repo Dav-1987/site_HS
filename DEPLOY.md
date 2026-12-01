@@ -95,7 +95,7 @@ npm run deploy:seo
 
 # 2. Скопировать изменённые файлы сервера
 scp server/index.js server/redirects.js server/store.js server/settings.js server/auth.js server/order.js server/notify.js server/feed.js server/uploads-cleanup.js root@185.202.172.59:/var/www/hs-muebles/server/
-scp src/data/catalog.js root@185.202.172.59:/var/www/hs-muebles/src/data/
+scp src/data/catalog.js src/data/site.js root@185.202.172.59:/var/www/hs-muebles/src/data/
 
 # 3. Перезапустить API
 ssh root@185.202.172.59 "pm2 restart hs-api"
@@ -177,8 +177,8 @@ gh workflow run deploy-server.yml --repo Dav-1987/site_HS
 
 - Проверки как у фронтенда: аудит зависимостей, lint и тесты.
 - Выкладывает **все** `server/*.js` (без тестов), `server/package*.json`,
-  `src/data/catalog.js`, `src/data/settings.default.json`, `src/data/guides.js` и
-  `src/data/guides.seed.json` (правила 8, 10 и 11 ниже).
+  `src/data/catalog.js`, `src/data/settings.default.json`, `src/data/guides.js`,
+  `src/data/guides.seed.json` и `src/data/site.js` (правила 8, 10, 11 и 12 ниже).
 - Перед распаковкой сохраняет текущие файлы в `server.rollback.tgz`. Если
   `server/package-lock.json` изменился — запускает `npm ci --omit=dev`.
 - После `pm2 restart hs-api` проверяет `/api/health` и `/api/settings`; при ошибке
@@ -385,3 +385,8 @@ console.log(await sweepVideos(dir, readdirSync(dir).filter(isVideoFile)));
    `src/data/guides.js`: если админка начинает слать новое поле (как «Ключевые запросы»),
    **сначала «Deploy Server», потом «Пересобрать сайт»** — иначе старый сервер молча
    отбросит поле при сохранении.
+
+12. **`src/data/site.js` тоже деплоится.** Название и адрес сайта заданы только там;
+   его импортируют `server/feed.js`, `order.js`, `order-handler.js` и `visit.js` — без
+   него API **не стартует**. `deploy-server.yml` возит его сам; вручную:
+   `scp src/data/site.js root@185.202.172.59:/var/www/hs-muebles/src/data/`

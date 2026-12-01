@@ -12,8 +12,8 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { GUIDES_SLUG } from '../src/data/guides.js';
 import { withLang } from '../src/i18n/routing.js';
+import { SITE } from '../src/data/site.js';
 
-const SITE = 'https://hsmuebles.es';
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 
 const HEADINGS = {

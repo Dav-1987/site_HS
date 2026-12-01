@@ -14,9 +14,8 @@ import {
   resolveImage,
 } from '../data/catalog.js';
 import { withLang } from '../i18n/routing.js';
+import { SITE, SITE_NAME } from '../data/site.js';
 
-export const SITE = 'https://hsmuebles.es';
-const ORG_NAME = 'Mirage Muebles';
 const LOGO = `${SITE}/logo-mirage.png`;
 
 /** Make any image/path absolute against the site origin. */
@@ -52,7 +51,7 @@ export function organizationSchema(contact = {}) {
   return clean({
     '@context': 'https://schema.org',
     '@type': 'Organization',
-    name: ORG_NAME,
+    name: SITE_NAME,
     url: SITE,
     logo: LOGO,
     ...(contact.email ? { email: contact.email } : {}),
@@ -66,7 +65,7 @@ export function websiteSchema(lang = 'es') {
   return {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
-    name: ORG_NAME,
+    name: SITE_NAME,
     url: SITE,
     inLanguage: lang,
   };
@@ -156,7 +155,7 @@ export function productSchema(product, category, lang = 'es') {
             : 'https://schema.org/OutOfStock',
           itemCondition: 'https://schema.org/NewCondition',
           url,
-          seller: { '@type': 'Organization', name: ORG_NAME },
+          seller: { '@type': 'Organization', name: SITE_NAME },
           shippingDetails: shippingDetails(),
           hasMerchantReturnPolicy: returnPolicy(lang),
         }
@@ -172,7 +171,7 @@ export function productSchema(product, category, lang = 'es') {
     mpn: sku,
     category: category.name[lang] ?? category.name.es,
     inLanguage: lang,
-    brand: { '@type': 'Brand', name: ORG_NAME },
+    brand: { '@type': 'Brand', name: SITE_NAME },
     offers,
   });
 }
@@ -209,10 +208,10 @@ export function articleSchema({ url, title, description, image, publishedAt, upd
     inLanguage: lang,
     url,
     mainEntityOfPage: url,
-    author: { '@type': 'Organization', name: ORG_NAME, url: SITE },
+    author: { '@type': 'Organization', name: SITE_NAME, url: SITE },
     publisher: {
       '@type': 'Organization',
-      name: ORG_NAME,
+      name: SITE_NAME,
       logo: { '@type': 'ImageObject', url: LOGO },
     },
   });

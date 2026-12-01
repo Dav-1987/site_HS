@@ -3,8 +3,7 @@ import { useSettings } from '../settings/SettingsContext.jsx';
 import Reveal from '../components/Reveal.jsx';
 import SocialMeta from '../components/SocialMeta.jsx';
 import HreflangLinks from '../components/HreflangLinks.jsx';
-
-const SITE = 'https://hsmuebles.es';
+import { SITE, SITE_HOST, SITE_NAME } from '../data/site.js';
 
 export default function LegalNotice() {
   const { t, localize } = useLanguage();
@@ -16,12 +15,12 @@ export default function LegalNotice() {
 
   return (
     <>
-      <title>{`${t('legal.title')} | Mirage Muebles`}</title>
+      <title>{`${t('legal.title')} | ${SITE_NAME}`}</title>
       <meta name="description" content={t('legal.p1')} />
       <link rel="canonical" href={canonicalUrl} />
       <HreflangLinks esPath={esPath} />
       <SocialMeta
-        title={`${t('legal.title')} | Mirage Muebles`}
+        title={`${t('legal.title')} | ${SITE_NAME}`}
         description={t('legal.p1')}
         url={canonicalUrl}
       />
@@ -38,7 +37,7 @@ export default function LegalNotice() {
               <dt className="w-28 shrink-0 text-xs uppercase tracking-[0.2em] text-secondary">
                 {t('legal.companyLabel')}
               </dt>
-              <dd className="text-sm text-primary">Mirage Muebles</dd>
+              <dd className="text-sm text-primary">{SITE_NAME}</dd>
             </div>
             <div className="flex items-center gap-5 py-4">
               <dt className="w-28 shrink-0 text-xs uppercase tracking-[0.2em] text-secondary">
@@ -46,7 +45,7 @@ export default function LegalNotice() {
               </dt>
               <dd className="text-sm">
                 <a href={SITE} className="text-primary transition-colors hover:text-accent-text">
-                  hsmuebles.es
+                  {SITE_HOST}
                 </a>
               </dd>
             </div>

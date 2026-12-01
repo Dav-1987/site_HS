@@ -7,6 +7,7 @@ import HreflangLinks from '../components/HreflangLinks.jsx';
 import IconWhatsApp from '../components/IconWhatsApp.jsx';
 import { trackPixel } from '../lib/track.js';
 import { handleFromUrl } from '../lib/contact.js';
+import { SITE, SITE_NAME } from '../data/site.js';
 
 function IconInstagram() {
   return (
@@ -66,8 +67,6 @@ function IconEmail() {
     </svg>
   );
 }
-
-const SITE = 'https://hsmuebles.es';
 
 export default function Contact() {
   const { t, localize } = useLanguage();
@@ -166,12 +165,12 @@ export default function Contact() {
 
   return (
     <>
-      <title>{`${t('contact.title')} | Mirage Muebles`}</title>
+      <title>{`${t('contact.title')} | ${SITE_NAME}`}</title>
       <meta name="description" content={t('contact.meta.description')} />
       <link rel="canonical" href={canonicalUrl} />
       <HreflangLinks esPath={esPath} />
       <SocialMeta
-        title={`${t('contact.title')} | Mirage Muebles`}
+        title={`${t('contact.title')} | ${SITE_NAME}`}
         description={t('contact.og.description')}
         url={canonicalUrl}
       />

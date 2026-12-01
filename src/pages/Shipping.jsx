@@ -3,8 +3,7 @@ import Reveal from '../components/Reveal.jsx';
 import SocialMeta from '../components/SocialMeta.jsx';
 import HreflangLinks from '../components/HreflangLinks.jsx';
 import PolicyContact from '../components/PolicyContact.jsx';
-
-const SITE = 'https://hsmuebles.es';
+import { SITE, SITE_NAME } from '../data/site.js';
 
 /**
  * Shipping policy. Required by Merchant Center: the delivery terms set in the
@@ -18,12 +17,12 @@ export default function Shipping() {
 
   return (
     <>
-      <title>{`${t('shipping.title')} | Mirage Muebles`}</title>
+      <title>{`${t('shipping.title')} | ${SITE_NAME}`}</title>
       <meta name="description" content={t('shipping.intro')} />
       <link rel="canonical" href={canonicalUrl} />
       <HreflangLinks esPath={esPath} />
       <SocialMeta
-        title={`${t('shipping.title')} | Mirage Muebles`}
+        title={`${t('shipping.title')} | ${SITE_NAME}`}
         description={t('shipping.intro')}
         url={canonicalUrl}
       />

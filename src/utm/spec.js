@@ -6,7 +6,9 @@
 // src/lib/attribution.js и как их подписывает server/attribution.js — если
 // когда-нибудь разойдётся, генератор начнёт советовать то, чего сайт не поймёт.
 
-export const SITE = 'https://hsmuebles.es';
+import { SITE } from '../data/site.js';
+
+export { SITE };
 
 /** Разделы сайта — то, на что имеет смысл вести рекламу. */
 export const PAGES = [

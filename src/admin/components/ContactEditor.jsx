@@ -1,5 +1,6 @@
 import { Field } from './Field.jsx';
 import Collapsible from './Collapsible.jsx';
+import { SITE_HOST } from '../../data/site.js';
 
 // Each channel shows as an icon in the footer; an empty field hides its icon.
 const CHANNELS = [
@@ -12,7 +13,7 @@ const CHANNELS = [
   { key: 'tiktok', label: 'TikTok (URL)', type: 'url', placeholder: 'https://www.tiktok.com/@…' },
   { key: 'whatsapp', label: 'WhatsApp (URL)', type: 'url', placeholder: 'https://wa.me/…' },
   { key: 'phone', label: 'Телефон', type: 'text', placeholder: '614848301' },
-  { key: 'email', label: 'Email', type: 'email', placeholder: 'info@hsmuebles.es' },
+  { key: 'email', label: 'Email', type: 'email', placeholder: `info@${SITE_HOST}` },
 ];
 
 export default function ContactEditor({ contact, onChange }) {

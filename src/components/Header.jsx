@@ -10,6 +10,7 @@ import { useSettings } from '../settings/SettingsContext.jsx';
 import { stripLangPrefix, withLang } from '../i18n/routing.js';
 import { homeCatalogLayouts } from '../data/settings.js';
 import PromoBar from './PromoBar.jsx';
+import { SITE_NAME } from '../data/site.js';
 
 function LangToggle({ className = '' }) {
   const { lang } = useLanguage();
@@ -122,7 +123,7 @@ export default function Header({ promo = false }) {
         <Link
           to="/"
           className="flex items-center gap-2.5 font-serif text-xl tracking-tight text-primary md:text-2xl"
-          aria-label="Mirage Muebles"
+          aria-label={SITE_NAME}
         >
           <img
             src="/logo-mirage.png"
@@ -131,7 +132,7 @@ export default function Header({ promo = false }) {
             height="339"
             className="h-7 w-auto object-contain md:h-9"
           />
-          <span className="text-accent-text">Mirage Muebles</span>
+          <span className="text-accent-text">{SITE_NAME}</span>
         </Link>
 
         {/* Desktop navigation */}

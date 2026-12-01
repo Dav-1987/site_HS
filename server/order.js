@@ -11,9 +11,7 @@ import {
   isValidPostalCode as isValidInternationalPostalCode,
   normalizeIsoCountryCode,
 } from './order-data.js';
-
-/** Канонический хост сайта — тот же, что в server/feed.js. */
-const SITE = 'https://hsmuebles.es';
+import { SITE, SITE_NAME } from '../src/data/site.js';
 
 const EVENT_ID_RE = /^[A-Za-z0-9._:-]+$/;
 
@@ -107,7 +105,7 @@ export function formatOrderText({
   attribution,
   userAgent,
 }) {
-  const out = ['🛒 Nueva solicitud — Mirage Muebles', ''];
+  const out = [`🛒 Nueva solicitud — ${SITE_NAME}`, ''];
   out.push(`Producto: ${productName}${productId ? ` [${productId}]` : ''}`);
   if (productUrl) out.push(productUrl);
   if (typeof price === 'number' && Number.isFinite(price)) out.push(`Precio: ${price} €`);

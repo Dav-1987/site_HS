@@ -15,15 +15,16 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { getRemotePaths, normalizeReleaseId, validateRemoteConfig } from './deploy-dist.mjs';
+import { SITE } from '../src/data/site.js';
 
 const DEFAULT_HOST = 'root@185.202.172.59';
 const DEFAULT_BASE = '/var/www/hs-muebles';
-const DEFAULT_SITE_URL = 'https://hsmuebles.es';
+const DEFAULT_SITE_URL = SITE;
 const PM2_APP = 'hs-api';
 const ARCHIVE = 'server-release.tgz';
 
 // Files outside server/ that the API reads at runtime (DEPLOY.md rules 8 and
-// 10): without catalog.js or guides.js the API does not start at all,
+// 10): without catalog.js, guides.js or site.js the API does not start at all,
 // settings.default.json is where a newly added setting gets its default, and
 // guides.seed.json carries the articles a release brings to /admin.
 const SHARED_FILES = [
@@ -31,6 +32,7 @@ const SHARED_FILES = [
   'src/data/guides.js',
   'src/data/guides.seed.json',
   'src/data/settings.default.json',
+  'src/data/site.js',
 ];
 
 /**

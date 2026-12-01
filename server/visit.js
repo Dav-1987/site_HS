@@ -16,6 +16,7 @@ import { Resolver } from 'node:dns/promises';
 
 import { productImages, productLabel } from '../src/data/catalog.js';
 import { cleanUserAgent } from './device.js';
+import { OWN_DOMAINS, SITE } from '../src/data/site.js';
 
 const gunzip = promisify(gunzipCallback);
 
@@ -35,8 +36,7 @@ const AUTO_LOAD_MS = 5_000;
 
 const EARLIER_VISITS_LISTED = 5;
 
-const SITE = 'https://hsmuebles.es';
-const SITE_HOSTS = new Set(['hsmuebles.es', 'www.hsmuebles.es']);
+const SITE_HOSTS = new Set(OWN_DOMAINS.flatMap((domain) => [domain, `www.${domain}`]));
 
 // nginx's default "combined" format.
 const LINE = /^(\S+) \S+ \S+ \[([^\]]+)\] "(\S+) (\S+)[^"]*" (\d{3}) \S+ "([^"]*)" "([^"]*)"/;

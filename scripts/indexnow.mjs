@@ -13,8 +13,9 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { SITE_HOST } from '../src/data/site.js';
 
-const HOST = 'hsmuebles.es';
+const HOST = SITE_HOST;
 // Not a secret: IndexNow checks it against public/<key>.txt on the site, which
 // proves the ping comes from whoever controls the site.
 export const INDEXNOW_KEY = '24b4b2973bc36477c6250c7580206467';

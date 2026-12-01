@@ -5,6 +5,7 @@ import { saveOrder, markOrderTelegramSent, markOrderEmailSent } from './orders.j
 import { metaCapiConfigured, sendLeadEvent } from './meta-capi.js';
 import { isShoppingBot } from './device.js';
 import { normalizePhone, normalizePostalCode, normalizeShippingCountry } from './order-data.js';
+import { SITE_NAME } from '../src/data/site.js';
 
 const DEFAULT_DEPENDENCIES = {
   readOrSeedCatalog,
@@ -117,7 +118,7 @@ export function createOrderHandler(overrides = {}) {
       if (dependencies.emailConfigured()) {
         try {
           await dependencies.sendOrderEmail(
-            'Nueva solicitud de pedido — Mirage Muebles',
+            `Nueva solicitud de pedido — ${SITE_NAME}`,
             dependencies.formatOrderText(durableOrder),
           );
           await dependencies.markOrderEmailSent(orderId);

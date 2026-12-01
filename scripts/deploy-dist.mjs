@@ -10,10 +10,11 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { SITE } from '../src/data/site.js';
 
 const DEFAULT_HOST = 'root@185.202.172.59';
 const DEFAULT_BASE = '/var/www/hs-muebles';
-const DEFAULT_SITE_URL = 'https://hsmuebles.es';
+const DEFAULT_SITE_URL = SITE;
 
 export function normalizeReleaseId(value) {
   const releaseId = String(value ?? '')

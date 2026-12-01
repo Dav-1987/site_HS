@@ -1,8 +1,9 @@
 import { useEffect } from 'react';
 import { useSettings } from '../settings/SettingsContext.jsx';
 import { isInStock, productDiscount, resolveImage } from '../data/catalog.js';
-import { SITE, absUrl } from '../seo/schema.js';
+import { absUrl } from '../seo/schema.js';
 import { shareDescription } from '../seo/description.js';
+import { SITE, SITE_NAME } from '../data/site.js';
 
 // Last-resort fallback when neither the page nor the admin set a preview image.
 const FALLBACK_IMAGE = `${SITE}/logo-mirage.png`;
@@ -64,7 +65,7 @@ export default function SocialMeta({
   const price = product ? productDiscount(product).price : 0;
   return (
     <>
-      <meta property="og:site_name" content="Mirage Muebles" />
+      <meta property="og:site_name" content={SITE_NAME} />
       <meta property="og:title" content={title} />
       {desc && <meta property="og:description" content={desc} />}
       <meta property="og:url" content={url} />
@@ -92,7 +93,7 @@ export default function SocialMeta({
             content={isInStock(product) ? 'instock' : 'out of stock'}
           />
           <meta property="product:condition" content="new" />
-          <meta property="product:brand" content="Mirage Muebles" />
+          <meta property="product:brand" content={SITE_NAME} />
           {/* Same identifier the feed uses as g:id, so the page and the catalog
               point at one another. */}
           <meta property="product:retailer_item_id" content={product.id} />
