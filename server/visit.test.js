@@ -46,7 +46,7 @@ const CATEGORIES = [
   },
 ];
 
-const PAGE = 'https://hsmuebles.es/espejos/Espejo-Alto-D02';
+const PAGE = 'https://makeup-muebles.com/espejos/Espejo-Alto-D02';
 
 // One access-log line in nginx's combined format, at `time` (UTC).
 function log(time, request, { status = 200, referrer = '-', ua = WINDOWS_CHROME, ip = IP } = {}) {
@@ -65,7 +65,7 @@ const ORDER_VISIT = [
   log('2026-10-01T05:06:47', `GET /uploads/${MIRROR_PHOTOS[0]}_1600.webp`, { referrer: PAGE }),
   log('2026-10-01T05:06:47', `GET /uploads/${MIRROR_PHOTOS[1]}_400.webp`, { referrer: PAGE }),
   log('2026-10-01T05:06:47', 'GET /assets/montserrat-latin-400.woff2', {
-    referrer: 'https://hsmuebles.es/assets/index-Crbmea0k.css',
+    referrer: 'https://makeup-muebles.com/assets/index-Crbmea0k.css',
   }),
   log('2026-10-01T05:06:48', 'GET /espejos/Espejo-Alto-D02?utm_source=chatgpt.com'),
   log('2026-10-01T05:06:48', `GET /uploads/${VANITY_PHOTO}_800.webp`, { referrer: PAGE }),
@@ -131,7 +131,7 @@ describe('describeVisit', () => {
     expect(visit.orderAt).toBe('2026-10-01T05:09:24.000Z');
     // ChatGPT sends no Referer, only its utm_source in the link.
     expect(visit.entryUrl).toBe(
-      'https://hsmuebles.es/espejos/Espejo-Alto-D02?utm_source=chatgpt.com',
+      'https://makeup-muebles.com/espejos/Espejo-Alto-D02?utm_source=chatgpt.com',
     );
     expect(visit.entryReferrer).toBeNull();
     expect(visit.events).toEqual([
@@ -151,10 +151,10 @@ describe('describeVisit', () => {
   });
 
   it('follows the SPA from page to page by the Referer', () => {
-    const category = 'https://hsmuebles.es/espejos';
+    const category = 'https://makeup-muebles.com/espejos';
     const parsed = lines([
       log('2026-10-01T05:00:00', 'GET /'),
-      log('2026-10-01T05:00:30', 'GET /api/catalog', { referrer: 'https://hsmuebles.es/' }),
+      log('2026-10-01T05:00:30', 'GET /api/catalog', { referrer: 'https://makeup-muebles.com/' }),
       log('2026-10-01T05:01:00', `GET /uploads/${MIRROR_PHOTOS[0]}_800.webp`, {
         referrer: category,
       }),
@@ -177,32 +177,32 @@ describe('describeVisit', () => {
     const link = '/tocadores/Tocador-L-05?utm_source=ig&utm_medium=social&fbclid=PAZXh0bgNhZW0';
     const parsed = lines([
       log('2026-10-01T05:00:00', `GET ${link}`, { referrer: 'https://l.instagram.com/' }),
-      log('2026-10-01T05:01:00', 'GET /tocadores', { referrer: 'https://hsmuebles.es/' }),
+      log('2026-10-01T05:01:00', 'GET /tocadores', { referrer: 'https://makeup-muebles.com/' }),
       log('2026-10-01T05:02:00', 'POST /api/order', {
-        referrer: 'https://hsmuebles.es/tocadores',
+        referrer: 'https://makeup-muebles.com/tocadores',
       }),
     ]);
     const visit = describeVisit(parsed, orderLineOf(parsed), CATEGORIES);
 
-    expect(visit.entryUrl).toBe(`https://hsmuebles.es${link}`);
+    expect(visit.entryUrl).toBe(`https://makeup-muebles.com${link}`);
     expect(visit.entryReferrer).toBe('https://l.instagram.com/');
   });
 
   it('names no outside page when the visit started from one of ours', () => {
     const parsed = lines([
-      log('2026-10-01T05:00:00', 'GET /tocadores', { referrer: 'https://hsmuebles.es/' }),
+      log('2026-10-01T05:00:00', 'GET /tocadores', { referrer: 'https://makeup-muebles.com/' }),
       log('2026-10-01T05:02:00', 'POST /api/order', {
-        referrer: 'https://hsmuebles.es/tocadores',
+        referrer: 'https://makeup-muebles.com/tocadores',
       }),
     ]);
     const visit = describeVisit(parsed, orderLineOf(parsed), CATEGORIES);
 
-    expect(visit.entryUrl).toBe('https://hsmuebles.es/tocadores');
+    expect(visit.entryUrl).toBe('https://makeup-muebles.com/tocadores');
     expect(visit.entryReferrer).toBeNull();
   });
 
   // The log keeps 14 days, so visits around the move carry both domains.
-  it.each(['makeup-muebles.com', 'www.makeup-muebles.com', 'www.hsmuebles.es'])(
+  it.each(['hsmuebles.es', 'www.hsmuebles.es', 'www.makeup-muebles.com'])(
     'treats %s as one of our own pages too',
     (host) => {
       const parsed = lines([
@@ -218,9 +218,13 @@ describe('describeVisit', () => {
   it('lists the earlier visits of the same browser, newest first', () => {
     const parsed = lines([
       log('2026-09-20T18:00:00', 'GET /tocadores'),
-      log('2026-09-20T18:05:00', 'POST /api/order', { referrer: 'https://hsmuebles.es/tocadores' }),
+      log('2026-09-20T18:05:00', 'POST /api/order', {
+        referrer: 'https://makeup-muebles.com/tocadores',
+      }),
       log('2026-09-28T10:00:00', 'GET /'),
-      log('2026-09-28T10:00:01', 'GET /assets/index.js', { referrer: 'https://hsmuebles.es/' }),
+      log('2026-09-28T10:00:01', 'GET /assets/index.js', {
+        referrer: 'https://makeup-muebles.com/',
+      }),
       ...ORDER_VISIT,
     ]);
     const visit = describeVisit(parsed, orderLineOf(parsed.slice(4)), CATEGORIES);

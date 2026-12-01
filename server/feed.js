@@ -1,5 +1,5 @@
 // ============================================================
-// Mirage Muebles — product feeds
+// Makeup Muebles — product feeds
 // Three feeds over one Spanish / Spain product set: RSS XML for Google Shopping
 // and Pinterest, plus CSV for Meta's catalog and dynamic ads. They share one
 // normalized product record — see commonItemData — and serialize only the

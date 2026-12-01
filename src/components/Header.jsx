@@ -126,7 +126,7 @@ export default function Header({ promo = false }) {
           aria-label={SITE_NAME}
         >
           <img
-            src="/logo-mirage.png"
+            src="/logo-makeup.png"
             alt=""
             width="438"
             height="339"

@@ -96,7 +96,7 @@
 }
 
 /* ============================================================
-   Mirage Muebles — Design tokens (RAW RGB for Tailwind opacity)
+   Makeup Muebles — Design tokens (RAW RGB for Tailwind opacity)
    Warm minimalist palette: beige + soft charcoal + gold
    ============================================================ */
 :root {
@@ -296,7 +296,7 @@ html.black-friday #site-shell .bf-lightbox-control {
   color: #f7f5f2;
 }
 
-html.black-friday #site-shell img[src='/logo-mirage.png'] {
+html.black-friday #site-shell img[src='/logo-makeup.png'] {
   filter: brightness(0) invert(1);
 }
 

@@ -54,18 +54,18 @@ describe('UtmBuilder — сборка ссылки', () => {
   // Ссылка на странице в двух местах: панель для широкого экрана и полоса внизу
   // для телефона — какое из них видно, решает CSS, а не разметка.
   it('открывается с готовой ссылкой, а не с пустой формой', () => {
-    expect(screen.getAllByText(/hsmuebles\.es\/tocadores/).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/makeup-muebles\.com\/tocadores/).length).toBeGreaterThan(0);
   });
 
   // Главное, ради чего страница и делалась: адрес товара вставляют из адресной
   // строки целиком, вместе с чужими параметрами.
   it('принимает в адрес полную ссылку товара и чистит её', () => {
     fireEvent.change(screen.getByLabelText(/Вставьте адрес страницы/), {
-      target: { value: 'https://hsmuebles.es/tocadores/Tocador-L-01?utm_source=old#top' },
+      target: { value: 'https://makeup-muebles.com/tocadores/Tocador-L-01?utm_source=old#top' },
     });
-    expect(screen.getAllByText(/hsmuebles\.es\/tocadores\/Tocador-L-01\?/).length).toBeGreaterThan(
-      0,
-    );
+    expect(
+      screen.getAllByText(/makeup-muebles\.com\/tocadores\/Tocador-L-01\?/).length,
+    ).toBeGreaterThan(0);
   });
 
   it('подписывает ошибку под тем полем, где она сделана', () => {

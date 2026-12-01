@@ -15,10 +15,10 @@ const page = (loc, lastmod) => `  <url>
 const sitemap = (...pages) =>
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.join('\n')}\n</urlset>`;
 
-const HOME = 'https://hsmuebles.es/';
-const MIRRORS = 'https://hsmuebles.es/espejos';
-const VANITY = 'https://hsmuebles.es/tocadores/Tocador-L-05';
-const GONE = 'https://hsmuebles.es/otros-modelos/Espejo-Alto-D02';
+const HOME = 'https://makeup-muebles.com/';
+const MIRRORS = 'https://makeup-muebles.com/espejos';
+const VANITY = 'https://makeup-muebles.com/tocadores/Tocador-L-05';
+const GONE = 'https://makeup-muebles.com/otros-modelos/Espejo-Alto-D02';
 
 const BEFORE = sitemap(
   page(HOME, '2026-10-25'),
@@ -33,7 +33,7 @@ const AFTER = sitemap(
 
 describe('the key file', () => {
   it('is published under the key the script sends', () => {
-    // IndexNow fetches https://hsmuebles.es/<key>.txt and rejects every ping
+    // IndexNow fetches https://makeup-muebles.com/<key>.txt and rejects every ping
     // whose key it does not find there.
     expect(readFileSync(`public/${INDEXNOW_KEY}.txt`, 'utf8').trim()).toBe(INDEXNOW_KEY);
   });
@@ -78,9 +78,9 @@ describe('submitUrls', () => {
     expect(url).toBe('https://api.indexnow.org/indexnow');
     expect(init.method).toBe('POST');
     expect(JSON.parse(init.body)).toEqual({
-      host: 'hsmuebles.es',
+      host: 'makeup-muebles.com',
       key: INDEXNOW_KEY,
-      keyLocation: `https://hsmuebles.es/${INDEXNOW_KEY}.txt`,
+      keyLocation: `https://makeup-muebles.com/${INDEXNOW_KEY}.txt`,
       urlList: [MIRRORS],
     });
   });

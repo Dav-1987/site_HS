@@ -18,12 +18,12 @@ describe('buildLeadEvent', () => {
       phone: '612345678',
       country: 'ES',
       eventId: 'abc-123',
-      eventSourceUrl: 'https://hsmuebles.es/x',
+      eventSourceUrl: 'https://makeup-muebles.com/x',
     });
     expect(ev.event_name).toBe('Lead');
     expect(ev.action_source).toBe('website');
     expect(ev.event_id).toBe('abc-123');
-    expect(ev.event_source_url).toBe('https://hsmuebles.es/x');
+    expect(ev.event_source_url).toBe('https://makeup-muebles.com/x');
     expect(typeof ev.event_time).toBe('number');
   });
 

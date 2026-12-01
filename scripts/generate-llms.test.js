@@ -9,16 +9,16 @@ const guide = (slug) => ({
 
 describe('withGuides', () => {
   const base =
-    '# Mirage Muebles\n\n## Productos\n\n- [Tocadores](https://hsmuebles.es/tocadores)\n';
+    '# Makeup Muebles\n\n## Productos\n\n- [Tocadores](https://makeup-muebles.com/tocadores)\n';
 
   it('adds a list per language after the hand-written part', () => {
     const out = withGuides(base, [guide('medidas-tocador')]);
     expect(out.startsWith(base.trimEnd())).toBe(true);
     expect(out).toContain(
-      '## Guías\n\n- [Todas las guías](https://hsmuebles.es/guias)\n- [Título medidas-tocador](https://hsmuebles.es/guias/medidas-tocador): Descripción medidas-tocador',
+      '## Guías\n\n- [Todas las guías](https://makeup-muebles.com/guias)\n- [Título medidas-tocador](https://makeup-muebles.com/guias/medidas-tocador): Descripción medidas-tocador',
     );
     expect(out).toContain(
-      '- [Title medidas-tocador](https://hsmuebles.es/en/guias/medidas-tocador): Description medidas-tocador',
+      '- [Title medidas-tocador](https://makeup-muebles.com/en/guias/medidas-tocador): Description medidas-tocador',
     );
     expect(out.endsWith('\n')).toBe(true);
   });

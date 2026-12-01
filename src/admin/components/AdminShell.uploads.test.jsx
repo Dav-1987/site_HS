@@ -216,7 +216,7 @@ describe('Admin — edits made while an upload runs', () => {
     );
     goTo('Настройки');
     click(/Превью при отправке ссылки/);
-    type(screen.getByPlaceholderText('Mirage Muebles — Mobiliario minimalista'), 'Nuevo título');
+    type(screen.getByPlaceholderText('Makeup Muebles — Mobiliario minimalista'), 'Nuevo título');
 
     await finish(0, '/uploads/hero.jpg');
     click('Сохранить');

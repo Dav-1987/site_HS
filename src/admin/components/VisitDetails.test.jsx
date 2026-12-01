@@ -32,7 +32,7 @@ const at = (h, m, s) => new Date(2026, 9, 21, h, m, s).toISOString();
 const VISIT = {
   start: at(7, 6, 46),
   orderAt: at(7, 9, 24),
-  entryUrl: 'https://hsmuebles.es/otros-modelos/Espejo-Alto-D02?utm_source=chatgpt.com',
+  entryUrl: 'https://makeup-muebles.com/otros-modelos/Espejo-Alto-D02?utm_source=chatgpt.com',
   entryReferrer: null,
   events: [
     {

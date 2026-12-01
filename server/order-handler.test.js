@@ -10,7 +10,7 @@ const validBody = {
   eventId: 'event-123',
   fbp: 'fb.1.2.3',
   fbc: 'fb.1.9.xyz',
-  eventSourceUrl: 'https://hsmuebles.es/product/p1',
+  eventSourceUrl: 'https://makeup-muebles.com/product/p1',
 };
 
 function response() {

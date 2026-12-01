@@ -65,7 +65,7 @@ jobs:
       # The sitemap still live, to tell IndexNow only what this release changes.
       # A failed fetch leaves no file, and the IndexNow step then sends every page.
       - name: Remember the live sitemap
-        run: curl -fsS --max-time 20 https://hsmuebles.es/sitemap.xml -o "$RUNNER_TEMP/previous-sitemap.xml" || rm -f "$RUNNER_TEMP/previous-sitemap.xml"
+        run: curl -fsS --max-time 20 https://makeup-muebles.com/sitemap.xml -o "$RUNNER_TEMP/previous-sitemap.xml" || rm -f "$RUNNER_TEMP/previous-sitemap.xml"
 
       - name: Deploy with smoke-check and automatic rollback
         env:

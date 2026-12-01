@@ -9,7 +9,7 @@
  *
  *   - every non-GET /api/* request is answered in-process, so a screenshot run
  *     can never write to the live catalog;
- *   - /uploads/* is re-pointed at https://hsmuebles.es, so the photos are the
+ *   - /uploads/* is re-pointed at https://makeup-muebles.com, so the photos are the
  *     real ones (the dev proxy reaches the VPS by IP, and nginx there routes by
  *     host, so uploads 404 through it).
  *

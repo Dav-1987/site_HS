@@ -17,9 +17,9 @@ function renderMeta(props) {
   return render(
     <SettingsProvider>
       <SocialMeta
-        title="Espejo 80 × 180 cm | Mirage Muebles"
+        title="Espejo 80 × 180 cm | Makeup Muebles"
         description="Un espejo."
-        url="https://hsmuebles.es/espejos/Espejo-Alto-F-07"
+        url="https://makeup-muebles.com/espejos/Espejo-Alto-F-07"
         {...props}
       />
     </SettingsProvider>,
@@ -42,8 +42,8 @@ beforeEach(() => {
 describe('SocialMeta — the tags every page gets', () => {
   it('emits the Open Graph basics', () => {
     renderMeta({});
-    expect(meta('og:site_name')).toBe('Mirage Muebles');
-    expect(meta('og:url')).toBe('https://hsmuebles.es/espejos/Espejo-Alto-F-07');
+    expect(meta('og:site_name')).toBe('Makeup Muebles');
+    expect(meta('og:url')).toBe('https://makeup-muebles.com/espejos/Espejo-Alto-F-07');
     expect(meta('og:type')).toBe('website');
   });
 
@@ -58,7 +58,7 @@ describe('SocialMeta — the tags every page gets', () => {
 
   it('falls back to a single og:image when no gallery is passed', () => {
     renderMeta({ image: '/uploads/a_1600.webp' });
-    expect(metaAll('og:image')).toEqual(['https://hsmuebles.es/uploads/a_1600.webp']);
+    expect(metaAll('og:image')).toEqual(['https://makeup-muebles.com/uploads/a_1600.webp']);
   });
 });
 
@@ -74,7 +74,7 @@ describe('SocialMeta — product tags', () => {
     expect(meta('product:price:currency')).toBe('EUR');
     expect(meta('product:availability')).toBe('in stock');
     expect(meta('product:condition')).toBe('new');
-    expect(meta('product:brand')).toBe('Mirage Muebles');
+    expect(meta('product:brand')).toBe('Makeup Muebles');
     expect(meta('product:retailer_item_id')).toBe('Espejo-Alto-F-07');
   });
 
@@ -98,7 +98,9 @@ describe('SocialMeta — product tags', () => {
     const images = Array.from({ length: 8 }, (_, i) => `/uploads/p${i}.jpg`);
     renderMeta({ type: 'product', product, images });
     expect(metaAll('og:image')).toEqual(
-      images.slice(0, 6).map((src) => `https://hsmuebles.es${src.replace('.jpg', '_1600.webp')}`),
+      images
+        .slice(0, 6)
+        .map((src) => `https://makeup-muebles.com${src.replace('.jpg', '_1600.webp')}`),
     );
   });
 

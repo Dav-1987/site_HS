@@ -6,6 +6,8 @@ import { LanguageProvider } from '../i18n/LanguageContext.jsx';
 import { CatalogProvider } from '../catalog/CatalogContext.jsx';
 import Header from './Header.jsx';
 import Footer from './Footer.jsx';
+import { defaultSettings } from '../data/settings.js';
+import { handleFromUrl } from '../lib/contact.js';
 
 const catalog = [
   {
@@ -37,17 +39,19 @@ describe('home navigation and contacts', () => {
   it('shows every contact in the homepage footer', () => {
     const { footer } = renderNavigation();
     expect(footer.id).toBe('home-contacts');
-    expect(within(footer).getByText('@mirage_muebles').closest('a').href).toContain(
-      'instagram.com',
-    );
-    expect(within(footer).getByText('@hsmuebles').closest('a').href).toContain('tiktok.com');
+    // The values are the pulled snapshot of the admin settings, so they are read
+    // from it: a rename there must not fail the rebuild.
+    const { instagram, tiktok, email } = defaultSettings.contact;
+    for (const url of [instagram, tiktok]) {
+      expect(within(footer).getByText(handleFromUrl(url)).closest('a').href).toBe(url);
+    }
     expect(within(footer).getByText('WhatsApp').parentElement.querySelector('a').href).toContain(
       'wa.me',
     );
     expect(within(footer).getByText('+34 614 848 301').closest('a').getAttribute('href')).toBe(
       'tel:+34614848301',
     );
-    expect(within(footer).getByRole('button', { name: 'info@hsmuebles.es' })).toBeTruthy();
+    expect(within(footer).getByRole('button', { name: email })).toBeTruthy();
     expect(within(footer).queryByText('Lun–Vie · 9:00–18:00')).toBeNull();
   });
 

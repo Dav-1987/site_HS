@@ -53,7 +53,7 @@ describe('productSchema — availability', () => {
     const { offers } = productSchema({ ...product, inStock: false }, category);
     expect(offers.price).toBe(499);
     expect(offers.priceCurrency).toBe('EUR');
-    expect(offers.url).toBe('https://hsmuebles.es/tocadores/Tocador-M-01');
+    expect(offers.url).toBe('https://makeup-muebles.com/tocadores/Tocador-M-01');
   });
 
   it('has no offer at all for a product with no price', () => {
@@ -86,14 +86,14 @@ describe('productSchema — delivery and returns', () => {
       merchantReturnDays: 14,
       returnMethod: 'https://schema.org/ReturnByMail',
       returnFees: 'https://schema.org/FreeReturn',
-      merchantReturnLink: 'https://hsmuebles.es/devoluciones',
+      merchantReturnLink: 'https://makeup-muebles.com/devoluciones',
     });
   });
 
   it('links the returns page in the language of the product page', () => {
     expect(
       productSchema(product, category, 'en').offers.hasMerchantReturnPolicy.merchantReturnLink,
-    ).toBe('https://hsmuebles.es/en/devoluciones');
+    ).toBe('https://makeup-muebles.com/en/devoluciones');
   });
 
   it('keeps them on an offer that is out of stock', () => {
@@ -134,7 +134,7 @@ describe('structured data never carries the display bar', () => {
 
 describe('guide structured data', () => {
   const base = {
-    url: 'https://hsmuebles.es/guias/medidas-tocador',
+    url: 'https://makeup-muebles.com/guias/medidas-tocador',
     title: 'Medidas de un tocador',
     description: 'Ancho, fondo y altura.',
     image: '/uploads/a_1600.webp',
@@ -150,13 +150,13 @@ describe('guide structured data', () => {
     expect(node).toMatchObject({
       '@type': 'Article',
       headline: 'Medidas de un tocador',
-      image: ['https://hsmuebles.es/uploads/a_1600.webp'],
+      image: ['https://makeup-muebles.com/uploads/a_1600.webp'],
       datePublished: '2026-10-01T10:00:00.000Z',
       dateModified: '2026-10-20T10:00:00.000Z',
       inLanguage: 'es',
       mainEntityOfPage: base.url,
-      author: { '@type': 'Organization', name: 'Mirage Muebles' },
-      publisher: { '@type': 'Organization', name: 'Mirage Muebles' },
+      author: { '@type': 'Organization', name: 'Makeup Muebles' },
+      publisher: { '@type': 'Organization', name: 'Makeup Muebles' },
     });
   });
 
@@ -196,7 +196,7 @@ describe('guide structured data', () => {
         '@type': 'ListItem',
         position: 1,
         name: 'Dimensions',
-        url: 'https://hsmuebles.es/en/guias/medidas-tocador',
+        url: 'https://makeup-muebles.com/en/guias/medidas-tocador',
       },
     ]);
   });

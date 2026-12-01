@@ -152,7 +152,7 @@ describe('a guide page', () => {
     const types = jsonLd(container).map((node) => node['@type']);
     expect(types).toEqual(expect.arrayContaining(['BreadcrumbList', 'Article', 'FAQPage']));
     const article = jsonLd(container).find((node) => node['@type'] === 'Article');
-    expect(article.url).toBe('https://hsmuebles.es/guias/medidas-tocador');
+    expect(article.url).toBe('https://makeup-muebles.com/guias/medidas-tocador');
     expect(article.dateModified).toBe('2026-10-29T10:00:00.000Z');
   });
 
