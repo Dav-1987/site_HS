@@ -6,11 +6,14 @@ import {
   mergeSettings,
   posterFor,
 } from './settings.js';
+// The pulled snapshot of the admin settings: read from it, so a new campaign
+// photo there does not fail the test.
+import snapshot from './settings.default.json';
 
 describe('mergeSettings — Black Friday images', () => {
   it('fills settings saved before the campaign and keeps separately selected photos', () => {
     expect(mergeSettings({}).blackFridayHero).toEqual({
-      image: '/uploads/178863f09e500b897ac832bf4bf8e289.jpg',
+      image: snapshot.blackFridayHero.image,
       imageMobile: '',
     });
     expect(
