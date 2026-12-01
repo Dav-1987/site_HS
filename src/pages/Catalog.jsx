@@ -7,8 +7,7 @@ import SocialMeta from '../components/SocialMeta.jsx';
 import HreflangLinks from '../components/HreflangLinks.jsx';
 import { resolveImage } from '../data/catalog.js';
 import { breadcrumbSchema, categoryListSchema } from '../seo/schema.js';
-
-const SITE = 'https://hsmuebles.es';
+import { SITE } from '../data/site.js';
 
 export default function Catalog() {
   const { t, lang, localize } = useLanguage();

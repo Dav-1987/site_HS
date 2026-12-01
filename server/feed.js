@@ -30,9 +30,9 @@ import {
   productMedia,
   resolveImage,
 } from '../src/data/catalog.js';
+import { SITE, SITE_NAME } from '../src/data/site.js';
 
-const SITE = 'https://hsmuebles.es';
-const BRAND = 'Mirage Muebles';
+const BRAND = SITE_NAME;
 const CURRENCY = 'EUR';
 const LANG = 'es';
 

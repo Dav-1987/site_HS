@@ -201,6 +201,20 @@ describe('describeVisit', () => {
     expect(visit.entryReferrer).toBeNull();
   });
 
+  // The log keeps 14 days, so visits around the move carry both domains.
+  it.each(['makeup-muebles.com', 'www.makeup-muebles.com', 'www.hsmuebles.es'])(
+    'treats %s as one of our own pages too',
+    (host) => {
+      const parsed = lines([
+        log('2026-10-01T05:00:00', 'GET /tocadores', { referrer: `https://${host}/` }),
+        log('2026-10-01T05:02:00', 'POST /api/order', { referrer: `https://${host}/espejos` }),
+      ]);
+      const visit = describeVisit(parsed, orderLineOf(parsed), CATEGORIES);
+
+      expect(visit.entryReferrer).toBeNull();
+    },
+  );
+
   it('lists the earlier visits of the same browser, newest first', () => {
     const parsed = lines([
       log('2026-09-20T18:00:00', 'GET /tocadores'),

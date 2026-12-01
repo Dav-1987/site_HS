@@ -1,3 +1,5 @@
+import { SITE } from '../data/site.js';
+
 function safePart(value) {
   return (
     String(value || 'producto')
@@ -11,7 +13,7 @@ function safePart(value) {
 
 export function wallapopMediaUrl(value) {
   if (typeof value !== 'string') return '';
-  if (value.startsWith('/')) return `https://hsmuebles.es${value}`;
+  if (value.startsWith('/')) return `${SITE}${value}`;
   return value;
 }
 

@@ -1,6 +1,7 @@
 import { NavLink } from 'react-router-dom';
 import { ADMIN_SECTIONS, newOrdersLabel } from '../adminSections.js';
 import AdminIcon from './AdminIcon.jsx';
+import { SITE_NAME } from '../../data/site.js';
 
 const FOCUS =
   'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent';
@@ -22,7 +23,7 @@ const SIDE_LINK = `flex min-h-11 items-center gap-3 px-3 text-sm transition-colo
 export function AdminSidebar({ newOrders, onLogout }) {
   return (
     <aside className="sticky top-0 flex h-screen w-60 shrink-0 flex-col gap-8 overflow-y-auto border-r border-primary/10 bg-surface px-3 py-7">
-      <p className="px-3 font-serif text-2xl font-light leading-tight">Mirage Muebles</p>
+      <p className="px-3 font-serif text-2xl font-light leading-tight">{SITE_NAME}</p>
 
       <nav aria-label="Разделы админки">
         <ul className="space-y-0.5">

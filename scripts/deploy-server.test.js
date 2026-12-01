@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { readdirSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import {
   buildInstallCommand,
   buildRestartCommand,
@@ -32,6 +32,20 @@ describe('which files a server release carries', () => {
     expect(files).toContain('src/data/settings.default.json');
     expect(files).toContain('src/data/guides.js');
     expect(files).toContain('src/data/guides.seed.json');
+    expect(files).toContain('src/data/site.js');
+  });
+
+  // Guards the real tree: a new import from src/data that is not shipped would
+  // leave the API unable to start on the VPS.
+  it('ships every src/data module the server code imports', () => {
+    const shipped = listServerFiles(readdirSync('server'));
+    const imported = shipped
+      .filter((file) => file.startsWith('server/') && file.endsWith('.js'))
+      .flatMap((file) => [...readFileSync(file, 'utf8').matchAll(/from '\.\.\/(src\/[^']+)'/g)])
+      .map((match) => match[1]);
+
+    expect(imported).toContain('src/data/site.js');
+    expect(shipped).toEqual(expect.arrayContaining(imported));
   });
 
   it('ships the manifests so a dependency change can be installed', () => {

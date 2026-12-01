@@ -19,6 +19,7 @@ import RenameField from './RenameField.jsx';
 import { urlSafe } from '../urlSafe.js';
 import { IMAGE_SPECS } from '../imageSpecs.js';
 import { applyUpdate } from '../update.js';
+import { SITE_HOST } from '../../data/site.js';
 
 // The tabs of a product opened in the catalog (see ProductPanel). Each gets the
 // product and `set(patch)`, which merges into the product as it is when the
@@ -203,7 +204,7 @@ export function MainTab({ product, set, categorySlug, idError, onRename, onShowM
       <section className="border-t border-primary/15 pt-6">
         <RenameField
           label="Адрес страницы (ID)"
-          prefix={`hsmuebles.es/${categorySlug}/`}
+          prefix={`${SITE_HOST}/${categorySlug}/`}
           value={product.id}
           normalize={(v) => urlSafe(v)}
           validate={idError}

@@ -22,8 +22,9 @@ import { fileURLToPath } from 'node:url';
 import { dirname, join, resolve } from 'node:path';
 import { GUIDE_LANGS, sanitizeGuide } from '../src/data/guides.js';
 import { renderGuideMarkdown } from '../src/guides/markdown.js';
+import { SITE } from '../src/data/site.js';
 
-const DEFAULT_URL = 'https://hsmuebles.es';
+const DEFAULT_URL = SITE;
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const SEED_PATH = join(ROOT, 'src/data/guides.seed.json');
 export const INDEX_PATH = join(ROOT, 'src/data/guides.default.json');

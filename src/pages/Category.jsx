@@ -13,8 +13,7 @@ import SocialMeta from '../components/SocialMeta.jsx';
 import HreflangLinks from '../components/HreflangLinks.jsx';
 import { listedProducts, OTHER_MODELS_SLUG, resolveImage } from '../data/catalog.js';
 import { breadcrumbSchema, productListSchema } from '../seo/schema.js';
-
-const SITE = 'https://hsmuebles.es';
+import { SITE, SITE_NAME } from '../data/site.js';
 
 export default function Category() {
   const { slug } = useParams();
@@ -45,7 +44,7 @@ export default function Category() {
       <link rel="canonical" href={canonicalUrl} />
       <HreflangLinks esPath={esPath} />
       <SocialMeta
-        title={`${catName} | Mirage Muebles`}
+        title={`${catName} | ${SITE_NAME}`}
         description={catDesc}
         url={canonicalUrl}
         image={resolveImage(category.image, 1600)}

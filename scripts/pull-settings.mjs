@@ -17,8 +17,9 @@
 import { writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { dirname, resolve } from 'node:path';
+import { SITE } from '../src/data/site.js';
 
-const DEFAULT_URL = 'https://hsmuebles.es';
+const DEFAULT_URL = SITE;
 
 // Every group /api/settings is expected to return. The bundled defaults are the
 // last-resort fallback for both the client and server merge helpers, so a

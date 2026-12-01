@@ -8,6 +8,7 @@ import { GUIDES } from '../guides/content.js';
 import { GUIDES_SLUG } from '../data/guides.js';
 import { stripLangPrefix } from '../i18n/routing.js';
 import { handleFromUrl } from '../lib/contact.js';
+import { SITE_NAME } from '../data/site.js';
 
 function IconInstagram() {
   return (
@@ -109,7 +110,7 @@ export default function Footer() {
                 height="339"
                 className="h-9 w-auto object-contain"
               />
-              <span className="text-accent-text">Mirage Muebles</span>
+              <span className="text-accent-text">{SITE_NAME}</span>
             </Link>
             <p className="mt-5 max-w-sm text-sm leading-relaxed text-secondary">
               {t('footer.tagline')}
@@ -198,7 +199,9 @@ export default function Footer() {
         {/* Bottom bar */}
         <div className="mt-16 flex flex-col items-start justify-between gap-4 border-t border-primary/10 pt-8 text-xs text-secondary md:flex-row md:items-center">
           <p>
-            © {year} Mirage Muebles. {t('footer.rights')}
+            © {year}
+            {` ${SITE_NAME}. `}
+            {t('footer.rights')}
           </p>
           {/* Shipping and returns sit here, not only in the sitemap: a buyer has
               to be able to find what delivery costs and how to return a piece

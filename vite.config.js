@@ -1,6 +1,7 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import { localWallapopStore } from './scripts/local-wallapop-store.mjs';
+import { SITE } from './src/data/site.js';
 
 // Dev server runs on :3000 (matches the screenshot workflow, screenshot.mjs).
 // `/api` and `/uploads` are proxied to the VPS backend.
@@ -11,8 +12,8 @@ export default defineConfig({
     port: parseInt(process.env.PORT) || 3000,
     host: true,
     proxy: {
-      '/api': { target: 'https://hsmuebles.es', changeOrigin: true },
-      '/uploads': { target: 'https://hsmuebles.es', changeOrigin: true },
+      '/api': { target: SITE, changeOrigin: true },
+      '/uploads': { target: SITE, changeOrigin: true },
     },
   },
 });

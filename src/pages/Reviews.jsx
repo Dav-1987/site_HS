@@ -9,8 +9,7 @@ import Lightbox from '../components/Lightbox.jsx';
 import { resolveImage } from '../data/catalog.js';
 import { toLightboxItems } from '../data/settings.js';
 import NotFound from './NotFound.jsx';
-
-const SITE = 'https://hsmuebles.es';
+import { SITE, SITE_NAME } from '../data/site.js';
 
 /**
  * Стена отзывов: скриншоты реальных переписок и ролики клиентов, без оценок,
@@ -36,12 +35,12 @@ export default function Reviews() {
 
   return (
     <>
-      <title>{`${t('reviews.title')} | Mirage Muebles`}</title>
+      <title>{`${t('reviews.title')} | ${SITE_NAME}`}</title>
       <meta name="description" content={t('reviews.intro')} />
       <link rel="canonical" href={canonicalUrl} />
       <HreflangLinks esPath={esPath} />
       <SocialMeta
-        title={`${t('reviews.title')} | Mirage Muebles`}
+        title={`${t('reviews.title')} | ${SITE_NAME}`}
         description={t('reviews.intro')}
         url={canonicalUrl}
         image={firstImage ? resolveImage(firstImage, 1600) : undefined}

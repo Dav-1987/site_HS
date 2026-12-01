@@ -8,7 +8,8 @@ import NotFound from './NotFound.jsx';
 import { GUIDES } from '../guides/content.js';
 import { GUIDE_TOPICS, GUIDES_SLUG } from '../data/guides.js';
 import { resolveImage } from '../data/catalog.js';
-import { SITE, breadcrumbSchema, guideListSchema } from '../seo/schema.js';
+import { breadcrumbSchema, guideListSchema } from '../seo/schema.js';
+import { SITE, SITE_NAME } from '../data/site.js';
 
 /**
  * /guias — every published article, grouped by topic. With nothing published
@@ -20,7 +21,7 @@ export default function Guides() {
 
   const esPath = `/${GUIDES_SLUG}`;
   const canonicalUrl = `${SITE}${localize(esPath)}`;
-  const title = `${t('guides.meta.title')} | Mirage Muebles`;
+  const title = `${t('guides.meta.title')} | ${SITE_NAME}`;
   const topics = GUIDE_TOPICS.map((topic) => ({
     topic,
     guides: GUIDES.filter((g) => g.topic === topic),

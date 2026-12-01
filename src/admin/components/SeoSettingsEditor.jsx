@@ -2,6 +2,7 @@ import ImageField from './ImageField.jsx';
 import { Field, TextArea } from './Field.jsx';
 import Collapsible from './Collapsible.jsx';
 import { IMAGE_SPECS } from '../imageSpecs.js';
+import { SITE_NAME } from '../../data/site.js';
 
 const EMPTY_SEO = { image: '', title: '', description: '' };
 
@@ -34,7 +35,7 @@ export default function SeoSettingsEditor({ settings, onChange }) {
         label="Заголовок превью"
         value={seo.title}
         onChange={(v) => set({ title: v })}
-        placeholder="Mirage Muebles — Mobiliario minimalista"
+        placeholder={`${SITE_NAME} — Mobiliario minimalista`}
       />
       <TextArea
         label="Описание превью"

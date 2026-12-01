@@ -13,7 +13,8 @@ import { GUIDES, findGuide, guideDate, loadGuideArticle } from '../guides/conten
 import { GUIDES_SLUG } from '../data/guides.js';
 import { GUIDE_PROSE } from '../guides/prose.js';
 import { resolveImage } from '../data/catalog.js';
-import { SITE, articleSchema, breadcrumbSchema, faqSchema } from '../seo/schema.js';
+import { articleSchema, breadcrumbSchema, faqSchema } from '../seo/schema.js';
+import { SITE, SITE_NAME } from '../data/site.js';
 
 const MORE_GUIDES = 3;
 
@@ -57,7 +58,7 @@ function GuideArticle({ article }) {
 
   return (
     <>
-      <title>{`${text.title} | Mirage Muebles`}</title>
+      <title>{`${text.title} | ${SITE_NAME}`}</title>
       <meta name="description" content={text.description} />
       <link rel="canonical" href={canonicalUrl} />
       <HreflangLinks esPath={esPath} />

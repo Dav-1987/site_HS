@@ -1,4 +1,4 @@
-import { SITE } from '../seo/schema.js';
+import { SITE } from '../data/site.js';
 import { withLang } from '../i18n/routing.js';
 
 /**

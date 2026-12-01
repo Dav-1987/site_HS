@@ -3,8 +3,7 @@ import { useSettings } from '../settings/SettingsContext.jsx';
 import Reveal from '../components/Reveal.jsx';
 import SocialMeta from '../components/SocialMeta.jsx';
 import HreflangLinks from '../components/HreflangLinks.jsx';
-
-const SITE = 'https://hsmuebles.es';
+import { SITE, SITE_NAME } from '../data/site.js';
 
 export default function PrivacyPolicy() {
   const { t, localize } = useLanguage();
@@ -16,12 +15,12 @@ export default function PrivacyPolicy() {
 
   return (
     <>
-      <title>{`${t('privacy.title')} | Mirage Muebles`}</title>
+      <title>{`${t('privacy.title')} | ${SITE_NAME}`}</title>
       <meta name="description" content={t('privacy.intro')} />
       <link rel="canonical" href={canonicalUrl} />
       <HreflangLinks esPath={esPath} />
       <SocialMeta
-        title={`${t('privacy.title')} | Mirage Muebles`}
+        title={`${t('privacy.title')} | ${SITE_NAME}`}
         description={t('privacy.intro')}
         url={canonicalUrl}
       />

@@ -4,10 +4,10 @@ import { fileURLToPath } from 'url';
 import { buildRoutes } from '../src/routes.js';
 import { withLang } from '../src/i18n/routing.js';
 import { assertSeoBuild } from './seo-build-check.js';
+import { SITE } from '../src/data/site.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const DIST = join(__dirname, '../dist');
-const SITE = 'https://hsmuebles.es';
 
 const catalog = JSON.parse(
   readFileSync(join(__dirname, '../src/data/catalog.default.json'), 'utf8'),

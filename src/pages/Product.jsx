@@ -29,8 +29,6 @@ import JsonLd from '../components/JsonLd.jsx';
 import SocialMeta from '../components/SocialMeta.jsx';
 import HreflangLinks from '../components/HreflangLinks.jsx';
 import { productSchema, breadcrumbSchema } from '../seo/schema.js';
-
-const SITE = 'https://hsmuebles.es';
 import Media from '../components/Media.jsx';
 import ProductBadge, { SOLD_OUT_MEDIA } from '../components/ProductBadge.jsx';
 import Reveal from '../components/Reveal.jsx';
@@ -43,6 +41,7 @@ import { GiftInset, GiftLine, GiftWithNote } from '../components/Gift.jsx';
 import GiftModal from '../components/GiftModal.jsx';
 import ExpandableText from '../components/ExpandableText.jsx';
 import NotFound from './NotFound.jsx';
+import { SITE, SITE_NAME } from '../data/site.js';
 
 function IconTruck({ className = '' }) {
   return (
@@ -340,12 +339,12 @@ export default function Product() {
           — spent 15 of them on a word that means nothing to a searcher and
           distinguishes nothing. The breadcrumb schema still tells Google where
           the product sits. */}
-      <title>{`${pageTitle} | Mirage Muebles`}</title>
+      <title>{`${pageTitle} | ${SITE_NAME}`}</title>
       <meta name="description" content={metaDesc} />
       <link rel="canonical" href={canonicalUrl} />
       <HreflangLinks esPath={esPath} />
       <SocialMeta
-        title={`${pageTitle} | Mirage Muebles`}
+        title={`${pageTitle} | ${SITE_NAME}`}
         description={metaDesc}
         url={canonicalUrl}
         type="product"
