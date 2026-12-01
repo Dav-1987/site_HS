@@ -90,9 +90,20 @@ describe('home page blocks', () => {
   // empty, and an empty collections section doesn't render at all.
   const catalog = [makeCategory('c1', 'Colección uno')];
 
-  it('renders the promo line and the collections grid by default', () => {
+  // Which blocks are on is the owner's choice in /admin and arrives with the
+  // pulled snapshot, so the saved state is compared, not assumed.
+  it('shows what the saved admin settings switch on', () => {
     renderPage(<Home />, '/', { catalog });
-    expect(screen.getByText(promo)).toBeTruthy();
+    expect(Boolean(screen.queryByText(promo))).toBe(defaultSettings.blocks.heroPromo);
+    expect(Boolean(screen.queryByText(collections))).toBe(defaultSettings.blocks.collections);
+  });
+
+  it('renders the promo line and the collections grid when both are on', () => {
+    renderPage(<Home />, '/', {
+      catalog,
+      settings: { blocks: { heroPromo: true, collections: true } },
+    });
+    expect(screen.getByText(promoPlain)).toBeTruthy();
     expect(screen.getByText(collections)).toBeTruthy();
   });
 

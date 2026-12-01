@@ -21,10 +21,122 @@
     "updatedAt": "2026-09-05T09:26:34.237Z",
     "products": [
       {
+        "id": "Espejo-Alto-F-06",
+        "name": "Espejo | Blanco con bombillas LED y base de pie (estilo Hollywood)",
+        "nameEn": "Mirror | With LED bulbs and a freestanding base, white (Hollywood style)",
+        "price": 389,
+        "oldPrice": 430,
+        "image": "/uploads/20fd7a9b018ecbe997fd5effa856bffa.jpg",
+        "imageMobile": "",
+        "images": [
+          "/uploads/20fd7a9b018ecbe997fd5effa856bffa.jpg",
+          "/uploads/16c45b90baae50744af08e3aa9c749bc.jpg",
+          "/uploads/d4a0534c2e1889b52c0a1fd5e594d313.jpg",
+          "/uploads/b7ac42e53d525d870bd23a65d5c7c034.jpg",
+          "/uploads/db1eb869f8852905c29906ba3d880f69.jpg",
+          "/uploads/d06b789eccfa06ee2ac1d809ca79c18a.jpg",
+          "/uploads/1de4780d7fcf55660ec7e4f7da36a0b6.jpg",
+          "/uploads/6dcf11aaf9714fef0f9894384a99b445.jpg",
+          "/uploads/417a4af7b21a7bee4a5679be1e2237f1.jpg",
+          "/uploads/6ad6e4ad73f4cbf45b4ec723359ccf6f.jpg",
+          "/uploads/6b9f02778140be75085a280dd74ab8cf.jpg",
+          "/uploads/2b28b952b8d4b5071266635c46845c2d.jpg",
+          "/uploads/0ba3cc2bdb9c8d870a9bd7267b6f1246.jpg",
+          "/uploads/0bd1296bb724d005b21c17dba5226a95.jpg",
+          "/uploads/d603698878cd854b406e8f87e6787c4b.jpg"
+        ],
+        "video": "",
+        "videoFirst": false,
+        "media": [
+          {
+            "src": "/uploads/20fd7a9b018ecbe997fd5effa856bffa.jpg",
+            "type": "image"
+          },
+          {
+            "src": "/uploads/16c45b90baae50744af08e3aa9c749bc.jpg",
+            "type": "image"
+          },
+          {
+            "src": "/uploads/d4a0534c2e1889b52c0a1fd5e594d313.jpg",
+            "type": "image"
+          },
+          {
+            "src": "/uploads/b7ac42e53d525d870bd23a65d5c7c034.jpg",
+            "type": "image"
+          },
+          {
+            "src": "/uploads/db1eb869f8852905c29906ba3d880f69.jpg",
+            "type": "image"
+          },
+          {
+            "src": "/uploads/d06b789eccfa06ee2ac1d809ca79c18a.jpg",
+            "type": "image"
+          },
+          {
+            "src": "/uploads/1de4780d7fcf55660ec7e4f7da36a0b6.jpg",
+            "type": "image"
+          },
+          {
+            "src": "/uploads/6dcf11aaf9714fef0f9894384a99b445.jpg",
+            "type": "image"
+          },
+          {
+            "src": "/uploads/417a4af7b21a7bee4a5679be1e2237f1.jpg",
+            "type": "image"
+          },
+          {
+            "src": "/uploads/6ad6e4ad73f4cbf45b4ec723359ccf6f.jpg",
+            "type": "image"
+          },
+          {
+            "src": "/uploads/6b9f02778140be75085a280dd74ab8cf.jpg",
+            "type": "image"
+          },
+          {
+            "src": "/uploads/2b28b952b8d4b5071266635c46845c2d.jpg",
+            "type": "image"
+          },
+          {
+            "src": "/uploads/0ba3cc2bdb9c8d870a9bd7267b6f1246.jpg",
+            "type": "image"
+          },
+          {
+            "src": "/uploads/0bd1296bb724d005b21c17dba5226a95.jpg",
+            "type": "image"
+          },
+          {
+            "src": "/uploads/d603698878cd854b406e8f87e6787c4b.jpg",
+            "type": "image"
+          }
+        ],
+        "material": {
+          "es": "Latón",
+          "en": "Brass"
+        },
+        "size": "80 × 185 cm",
+        "mirrorSize": "",
+        "shelvesSize": "",
+        "reference": "F-06",
+        "subtitle": "80 × 185 cm",
+        "description": {
+          "es": "Espejo Hollywood de cuerpo entero con marco blanco, base estable y bombillas LED perimetrales para una iluminación frontal homogénea. Su gran formato ofrece una visión completa y cómoda, perfecta para maquillaje, peluquería, pruebas de vestuario y cuidado personal. El acabado blanco aporta luminosidad y combina con dormitorios, vestidores, recibidores y espacios de estilo moderno o romántico. También es una excelente opción como espejo profesional para camerino, boutique, estudio de belleza, peluquería o centro de estética. Elegante, funcional y decorativo.\n\n🎁 Bombillas LED de regalo",
+          "en": "A full-length Hollywood mirror with a white frame, stable base and LED bulbs positioned around the perimeter for balanced front lighting. Its generous format provides a clear head-to-toe reflection, ideal for makeup, hairstyling, outfit checks and daily personal care. The white finish brightens the room and works beautifully in bedrooms, dressing rooms, hallways and modern or romantic interiors. It is also an excellent professional mirror for backstage dressing rooms, boutiques, beauty studios, hair salons and makeup areas. Elegant, functional and decorative.\n\n🎁 Free LED bulbs"
+        },
+        "related": [],
+        "gift": {},
+        "perks": "bulbs",
+        "visibility": "public",
+        "onHomeCatalog": true,
+        "showDiscountBadge": true,
+        "showBulbsBadge": null,
+        "inStock": true,
+        "updatedAt": "2026-11-25T20:19:06.903Z"
+      },
+      {
         "id": "Espejo-Alto-F-05",
         "name": "Espejo | De cuerpo entero con bombillas LED y marco blanco ancho (estilo Hollywood)",
         "nameEn": "Mirror | With LED bulbs and a wide white frame, full-length (Hollywood style)",
-        "price": 279,
+        "price": 289,
         "oldPrice": 390,
         "image": "/uploads/3611a23d86e72c7bf209810bfdd9a592.jpg",
         "imageMobile": "",
@@ -85,11 +197,12 @@
         "related": [],
         "gift": {},
         "perks": "bulbs",
-        "visibility": "public",
+        "visibility": "off",
+        "onHomeCatalog": true,
         "showDiscountBadge": true,
         "showBulbsBadge": null,
         "inStock": true,
-        "updatedAt": "2026-10-30T10:31:53.717Z"
+        "updatedAt": "2026-11-21T21:07:16.421Z"
       },
       {
         "id": "Espejo-Alto-F-03",
@@ -146,17 +259,18 @@
         "related": [],
         "gift": {},
         "perks": "bulbs",
-        "visibility": "public",
+        "visibility": "off",
+        "onHomeCatalog": false,
         "showDiscountBadge": true,
         "showBulbsBadge": null,
         "inStock": true,
-        "updatedAt": "2026-10-30T10:31:53.717Z"
+        "updatedAt": "2026-11-20T07:15:16.108Z"
       },
       {
         "id": "Espejo-Alto-F-07",
         "name": "Espejo | De gran formato con bombillas LED y perfil plateado (estilo Hollywood)",
         "nameEn": "Mirror | With LED bulbs and a silver-effect frame, large format (Hollywood style)",
-        "price": 349,
+        "price": 389,
         "oldPrice": 490,
         "image": "/uploads/66efc3b8287f3bd90ea766667f9bfc86.jpg",
         "imageMobile": "",
@@ -197,87 +311,12 @@
         "related": [],
         "gift": {},
         "perks": "bulbs",
-        "visibility": "public",
+        "visibility": "off",
+        "onHomeCatalog": true,
         "showDiscountBadge": true,
         "showBulbsBadge": null,
         "inStock": true,
-        "updatedAt": "2026-10-30T10:31:53.717Z"
-      },
-      {
-        "id": "Espejo-Alto-F-06",
-        "name": "Espejo | Blanco con bombillas LED y base de pie (estilo Hollywood)",
-        "nameEn": "Mirror | With LED bulbs and a freestanding base, white (Hollywood style)",
-        "price": 299,
-        "oldPrice": 430,
-        "image": "/uploads/16c45b90baae50744af08e3aa9c749bc.jpg",
-        "imageMobile": "",
-        "images": [
-          "/uploads/16c45b90baae50744af08e3aa9c749bc.jpg",
-          "/uploads/b7ac42e53d525d870bd23a65d5c7c034.jpg",
-          "/uploads/db1eb869f8852905c29906ba3d880f69.jpg",
-          "/uploads/1de4780d7fcf55660ec7e4f7da36a0b6.jpg",
-          "/uploads/417a4af7b21a7bee4a5679be1e2237f1.jpg",
-          "/uploads/6ad6e4ad73f4cbf45b4ec723359ccf6f.jpg",
-          "/uploads/6b9f02778140be75085a280dd74ab8cf.jpg",
-          "/uploads/2b28b952b8d4b5071266635c46845c2d.jpg"
-        ],
-        "video": "",
-        "videoFirst": false,
-        "media": [
-          {
-            "src": "/uploads/16c45b90baae50744af08e3aa9c749bc.jpg",
-            "type": "image"
-          },
-          {
-            "src": "/uploads/b7ac42e53d525d870bd23a65d5c7c034.jpg",
-            "type": "image"
-          },
-          {
-            "src": "/uploads/db1eb869f8852905c29906ba3d880f69.jpg",
-            "type": "image"
-          },
-          {
-            "src": "/uploads/1de4780d7fcf55660ec7e4f7da36a0b6.jpg",
-            "type": "image"
-          },
-          {
-            "src": "/uploads/417a4af7b21a7bee4a5679be1e2237f1.jpg",
-            "type": "image"
-          },
-          {
-            "src": "/uploads/6ad6e4ad73f4cbf45b4ec723359ccf6f.jpg",
-            "type": "image"
-          },
-          {
-            "src": "/uploads/6b9f02778140be75085a280dd74ab8cf.jpg",
-            "type": "image"
-          },
-          {
-            "src": "/uploads/2b28b952b8d4b5071266635c46845c2d.jpg",
-            "type": "image"
-          }
-        ],
-        "material": {
-          "es": "Latón",
-          "en": "Brass"
-        },
-        "size": "80 × 185 cm",
-        "mirrorSize": "",
-        "shelvesSize": "",
-        "reference": "F-06",
-        "subtitle": "80 × 185 cm",
-        "description": {
-          "es": "Espejo Hollywood de cuerpo entero con marco blanco, base estable y bombillas LED perimetrales para una iluminación frontal homogénea. Su gran formato ofrece una visión completa y cómoda, perfecta para maquillaje, peluquería, pruebas de vestuario y cuidado personal. El acabado blanco aporta luminosidad y combina con dormitorios, vestidores, recibidores y espacios de estilo moderno o romántico. También es una excelente opción como espejo profesional para camerino, boutique, estudio de belleza, peluquería o centro de estética. Elegante, funcional y decorativo.\n\n🎁 Bombillas LED de regalo",
-          "en": "A full-length Hollywood mirror with a white frame, stable base and LED bulbs positioned around the perimeter for balanced front lighting. Its generous format provides a clear head-to-toe reflection, ideal for makeup, hairstyling, outfit checks and daily personal care. The white finish brightens the room and works beautifully in bedrooms, dressing rooms, hallways and modern or romantic interiors. It is also an excellent professional mirror for backstage dressing rooms, boutiques, beauty studios, hair salons and makeup areas. Elegant, functional and decorative.\n\n🎁 Free LED bulbs"
-        },
-        "related": [],
-        "gift": {},
-        "perks": "bulbs",
-        "visibility": "public",
-        "showDiscountBadge": true,
-        "showBulbsBadge": null,
-        "inStock": true,
-        "updatedAt": "2026-10-30T10:31:53.717Z"
+        "updatedAt": "2026-11-21T21:07:16.421Z"
       },
       {
         "id": "Espejo-Alto-F-01",
@@ -334,11 +373,12 @@
         "related": [],
         "gift": {},
         "perks": "bulbs",
-        "visibility": "public",
+        "visibility": "off",
+        "onHomeCatalog": false,
         "showDiscountBadge": true,
         "showBulbsBadge": null,
         "inStock": true,
-        "updatedAt": "2026-10-30T10:31:53.717Z"
+        "updatedAt": "2026-11-20T07:15:16.108Z"
       },
       {
         "id": "Espejo-Alto-F-04",
@@ -400,33 +440,54 @@
         "related": [],
         "gift": {},
         "perks": "bulbs",
-        "visibility": "public",
+        "visibility": "off",
+        "onHomeCatalog": false,
         "showDiscountBadge": true,
         "showBulbsBadge": null,
         "inStock": true,
-        "updatedAt": "2026-10-30T10:31:53.717Z"
+        "updatedAt": "2026-11-20T07:15:16.108Z"
       },
       {
         "id": "Espejo-Alto-F-08",
         "name": "Espejo | De pie sin marco con bombillas LED y base amplia (estilo Hollywood)",
         "nameEn": "Mirror | With LED bulbs and a wide base, frameless freestanding design (Hollywood style)",
-        "price": 379,
+        "price": 439,
         "oldPrice": 520,
-        "image": "/uploads/756f8c6ff6502724e6947db02769de1b.jpg",
+        "image": "/uploads/67cb91c668e350b90060e8847ce0ba7b.jpg",
         "imageMobile": "",
         "images": [
+          "/uploads/67cb91c668e350b90060e8847ce0ba7b.jpg",
+          "/uploads/66efc3b8287f3bd90ea766667f9bfc86.jpg",
           "/uploads/756f8c6ff6502724e6947db02769de1b.jpg",
-          "/uploads/a01d5c0e56751aa12ad432df6065b234.jpg"
+          "/uploads/d4c575b8ed3c10b660dc535132129844.jpg",
+          "/uploads/a01d5c0e56751aa12ad432df6065b234.jpg",
+          "/uploads/dd5760fb735fb2231d2df2eab2f538be.jpg"
         ],
         "video": "",
         "videoFirst": false,
         "media": [
           {
+            "src": "/uploads/67cb91c668e350b90060e8847ce0ba7b.jpg",
+            "type": "image"
+          },
+          {
+            "src": "/uploads/66efc3b8287f3bd90ea766667f9bfc86.jpg",
+            "type": "image"
+          },
+          {
             "src": "/uploads/756f8c6ff6502724e6947db02769de1b.jpg",
             "type": "image"
           },
           {
+            "src": "/uploads/d4c575b8ed3c10b660dc535132129844.jpg",
+            "type": "image"
+          },
+          {
             "src": "/uploads/a01d5c0e56751aa12ad432df6065b234.jpg",
+            "type": "image"
+          },
+          {
+            "src": "/uploads/dd5760fb735fb2231d2df2eab2f538be.jpg",
             "type": "image"
           }
         ],
@@ -447,16 +508,17 @@
         "gift": {},
         "perks": "bulbs",
         "visibility": "public",
+        "onHomeCatalog": true,
         "showDiscountBadge": true,
         "showBulbsBadge": null,
         "inStock": true,
-        "updatedAt": "2026-10-30T10:31:53.717Z"
+        "updatedAt": "2026-11-25T20:19:06.903Z"
       },
       {
         "id": "Espejo-Alto-F-02",
         "name": "Espejo | Blanco con bombillas LED y ruedas (estilo Hollywood)",
         "nameEn": "Mirror | With LED bulbs and wheels, white (Hollywood style)",
-        "price": 219,
+        "price": 239,
         "oldPrice": 330,
         "image": "/uploads/3f17f75401458f2be6e6e8fd3035521b.jpg",
         "imageMobile": "",
@@ -513,10 +575,11 @@
         "gift": {},
         "perks": "bulbs",
         "visibility": "public",
+        "onHomeCatalog": true,
         "showDiscountBadge": true,
         "showBulbsBadge": null,
         "inStock": true,
-        "updatedAt": "2026-10-30T10:31:53.717Z"
+        "updatedAt": "2026-11-25T20:19:06.903Z"
       },
       {
         "id": "Espejo-Alto-F-09",
@@ -563,11 +626,12 @@
         "related": [],
         "gift": {},
         "perks": "bulbs",
-        "visibility": "public",
+        "visibility": "off",
+        "onHomeCatalog": false,
         "showDiscountBadge": true,
         "showBulbsBadge": null,
         "inStock": true,
-        "updatedAt": "2026-10-30T10:31:53.717Z"
+        "updatedAt": "2026-11-20T07:15:16.108Z"
       },
       {
         "id": "Espejo-Alto-D11",
@@ -670,6 +734,7 @@
         "gift": {},
         "perks": "quality",
         "visibility": "off",
+        "onHomeCatalog": false,
         "showDiscountBadge": true,
         "showBulbsBadge": null,
         "inStock": true,
@@ -724,6 +789,7 @@
         "gift": {},
         "perks": "quality",
         "visibility": "off",
+        "onHomeCatalog": false,
         "showDiscountBadge": true,
         "showBulbsBadge": null,
         "inStock": true,
@@ -795,6 +861,7 @@
         "gift": {},
         "perks": "led",
         "visibility": "off",
+        "onHomeCatalog": false,
         "showDiscountBadge": true,
         "showBulbsBadge": null,
         "inStock": true,
@@ -846,6 +913,7 @@
         "gift": {},
         "perks": "led",
         "visibility": "off",
+        "onHomeCatalog": false,
         "showDiscountBadge": true,
         "showBulbsBadge": null,
         "inStock": true,
@@ -897,6 +965,7 @@
         "gift": {},
         "perks": "led",
         "visibility": "off",
+        "onHomeCatalog": false,
         "showDiscountBadge": true,
         "showBulbsBadge": null,
         "inStock": true,
@@ -958,6 +1027,7 @@
         "gift": {},
         "perks": "led",
         "visibility": "off",
+        "onHomeCatalog": false,
         "showDiscountBadge": true,
         "showBulbsBadge": null,
         "inStock": true,
@@ -987,71 +1057,10 @@
     "updatedAt": "2026-08-06T11:17:56.452Z",
     "products": [
       {
-        "id": "Tocador-L-23",
-        "name": "Tocador | Blanco con espejo y bombillas, tapa de cristal y dos cajones (estilo Hollywood)",
-        "nameEn": "Dressing Table | With mirror, bulbs, glass top and two drawers, white (Hollywood style)",
-        "price": 429,
-        "oldPrice": 610,
-        "image": "/uploads/27986c9e03927f5c5ce4684a2559c8e0.jpg",
-        "imageMobile": "",
-        "images": [
-          "/uploads/27986c9e03927f5c5ce4684a2559c8e0.jpg",
-          "/uploads/912b8c65b43d71670d59433516ec7df5.jpg",
-          "/uploads/6975cab921bd2f0aa26d835a0c6bd6f5.jpg",
-          "/uploads/093184be97a8674be606f8781770a343.jpg"
-        ],
-        "video": "",
-        "videoFirst": false,
-        "media": [
-          {
-            "src": "/uploads/27986c9e03927f5c5ce4684a2559c8e0.jpg",
-            "type": "image"
-          },
-          {
-            "src": "/uploads/912b8c65b43d71670d59433516ec7df5.jpg",
-            "type": "image"
-          },
-          {
-            "src": "/uploads/6975cab921bd2f0aa26d835a0c6bd6f5.jpg",
-            "type": "image"
-          },
-          {
-            "src": "/uploads/093184be97a8674be606f8781770a343.jpg",
-            "type": "image"
-          }
-        ],
-        "material": {
-          "es": "Lacado mate",
-          "en": "Matte lacquer"
-        },
-        "size": "100 × 40 × 160 cm",
-        "mirrorSize": "100 × 80 cm",
-        "shelvesSize": "",
-        "reference": "L-23",
-        "subtitle": "100 × 40 × 160 cm",
-        "description": {
-          "es": "Tocador de maquillaje blanco con espejo Hollywood, bombillas visibles y una tapa de vidrio que deja ver los compartimentos interiores para localizar rápidamente cosméticos y accesorios. Los dos cajones superiores ayudan a separar maquillaje, brochas, perfumes, joyas y productos de cuidado personal, manteniendo la superficie despejada. Su diseño compacto y contemporáneo aprovecha el espacio y ofrece una posición cómoda para maquillarse, peinarse o preparar la rutina facial. Encaja en dormitorios, vestidores, habitaciones juveniles, salones de belleza y estudios de maquillaje con una estética limpia y luminosa.\n\n🎁 Bombillas LED de regalo",
-          "en": "White makeup vanity with a Hollywood mirror, exposed bulbs and a glass top that displays the internal compartments, making cosmetics and accessories easy to find. Two upper drawers help separate makeup, brushes, perfumes, jewellery and personal care products while keeping the worktop tidy. Its compact contemporary design makes efficient use of space and provides a comfortable position for applying makeup, styling hair or following a skincare routine. Ideal for bedrooms, dressing rooms, teenage rooms, beauty salons and makeup studios seeking a clean and bright appearance.\n\n🎁 Free LED bulbs"
-        },
-        "related": [
-          "toc-alba",
-          "toc-vera",
-          "toc-mara",
-          "toc-lina"
-        ],
-        "gift": {},
-        "perks": "bulbs",
-        "visibility": "public",
-        "showDiscountBadge": true,
-        "showBulbsBadge": null,
-        "inStock": true,
-        "updatedAt": "2026-10-30T10:31:53.717Z"
-      },
-      {
         "id": "Tocador-L-22",
         "name": "Tocador | Blanco con espejo y bombillas, tapa de cristal y tiradores transparentes (estilo Hollywood)",
         "nameEn": "Dressing Table | With mirror, bulbs, glass top and clear handles, white (Hollywood style)",
-        "price": 649,
+        "price": 729,
         "oldPrice": 820,
         "image": "/uploads/0a76bec7e753c9ac40000fa3ab903c00.png",
         "imageMobile": "",
@@ -1115,82 +1124,17 @@
         },
         "perks": "bulbs",
         "visibility": "public",
+        "onHomeCatalog": true,
         "showDiscountBadge": true,
         "showBulbsBadge": null,
         "inStock": true,
-        "updatedAt": "2026-10-30T10:31:53.717Z"
-      },
-      {
-        "id": "Tocador-L-08",
-        "name": "Tocador | Blanco con espejo, bombillas y gran capacidad de almacenaje (estilo Hollywood)",
-        "nameEn": "Dressing Table | With mirror, bulbs and ample storage, white (Hollywood style)",
-        "price": 699,
-        "oldPrice": 880,
-        "image": "/uploads/0f6a9d65f0833e4f64c04982e32007fe.jpg",
-        "imageMobile": "",
-        "images": [
-          "/uploads/0f6a9d65f0833e4f64c04982e32007fe.jpg",
-          "/uploads/8ee3496582b269374d611e94c9cd8d0d.jpg",
-          "/uploads/43c168d0b071b89ef8b4043e4d2dcb0c.jpg",
-          "/uploads/aabb351e2f4dab134dc270307be07a7d.jpg",
-          "/uploads/5739026ccb514d3da9b71c58348bbe41.jpg"
-        ],
-        "video": "",
-        "videoFirst": false,
-        "media": [
-          {
-            "src": "/uploads/0f6a9d65f0833e4f64c04982e32007fe.jpg",
-            "type": "image"
-          },
-          {
-            "src": "/uploads/8ee3496582b269374d611e94c9cd8d0d.jpg",
-            "type": "image"
-          },
-          {
-            "src": "/uploads/43c168d0b071b89ef8b4043e4d2dcb0c.jpg",
-            "type": "image"
-          },
-          {
-            "src": "/uploads/aabb351e2f4dab134dc270307be07a7d.jpg",
-            "type": "image"
-          },
-          {
-            "src": "/uploads/5739026ccb514d3da9b71c58348bbe41.jpg",
-            "type": "image"
-          }
-        ],
-        "material": {
-          "es": "Lacado mate",
-          "en": "Matte lacquer"
-        },
-        "size": "130 × 40 × 160 cm",
-        "mirrorSize": "120 × 80 cm",
-        "shelvesSize": "",
-        "reference": "L-08",
-        "subtitle": "130 × 40 × 160 cm",
-        "description": {
-          "es": "Tocador de maquillaje blanco con espejo Hollywood, bombillas alrededor del cristal y una amplia zona de trabajo protegida con superficie de vidrio. Su distribución con cajones superiores y dos módulos laterales ofrece gran capacidad para organizar maquillaje, cosméticos, joyas, brochas, secadores y productos de belleza. Los tiradores transparentes realzan su estilo elegante y contemporáneo. Ideal como tocador con espejo y luces para dormitorio, vestidor, peluquería, centro de estética o estudio profesional, combina orden, comodidad y una presencia sofisticada.\n\n🎁 Bombillas LED de regalo",
-          "en": "White makeup vanity with a Hollywood mirror, bulbs surrounding the glass and a spacious glass-covered worktop. Upper drawers and two side storage units provide plenty of room for makeup, cosmetics, jewellery, brushes, hair tools and beauty products. Crystal-style handles enhance its elegant contemporary look. Ideal as a dressing table with mirror and lights for a bedroom, dressing room, hair salon, beauty centre or professional makeup studio, this vanity combines generous storage, everyday comfort and sophisticated design.\n\n🎁 Free LED bulbs"
-        },
-        "related": [
-          "toc-alba",
-          "toc-vera",
-          "toc-mara",
-          "toc-lina"
-        ],
-        "gift": {},
-        "perks": "bulbs",
-        "visibility": "public",
-        "showDiscountBadge": true,
-        "showBulbsBadge": null,
-        "inStock": true,
-        "updatedAt": "2026-10-30T10:31:53.717Z"
+        "updatedAt": "2026-11-25T20:19:06.903Z"
       },
       {
         "id": "Tocador-L-06",
         "name": "Tocador | Blanco con espejo, bombillas y doble cajonera (estilo Hollywood)",
         "nameEn": "Dressing Table | With mirror, bulbs and twin drawer units, white (Hollywood style)",
-        "price": 599,
+        "price": 699,
         "oldPrice": 790,
         "image": "/uploads/0a1128c2018c997ff3dd871a210b1fe7.jpg",
         "imageMobile": "",
@@ -1247,77 +1191,17 @@
         "gift": {},
         "perks": "bulbs",
         "visibility": "public",
+        "onHomeCatalog": true,
         "showDiscountBadge": true,
         "showBulbsBadge": null,
         "inStock": true,
-        "updatedAt": "2026-10-30T10:31:53.717Z"
-      },
-      {
-        "id": "Tocador-T-04-2",
-        "name": "Tocador | Blanco Plegable con Espejo LED",
-        "nameEn": "Dressing Table | White Folding Vanity with LED Mirror",
-        "price": 599,
-        "oldPrice": 920,
-        "image": "/uploads/637738566b7222a756164af442c19dfd.png",
-        "imageMobile": "",
-        "images": [
-          "/uploads/637738566b7222a756164af442c19dfd.png",
-          "/uploads/3880b7877440246f485fce6434b0a446.jpg",
-          "/uploads/047394f33c389daa5c6c213fd3415857.jpg",
-          "/uploads/1c2eca8c8be99ed903e0d4519bcda28e.jpg"
-        ],
-        "video": "",
-        "videoFirst": false,
-        "media": [
-          {
-            "src": "/uploads/637738566b7222a756164af442c19dfd.png",
-            "type": "image"
-          },
-          {
-            "src": "/uploads/3880b7877440246f485fce6434b0a446.jpg",
-            "type": "image"
-          },
-          {
-            "src": "/uploads/047394f33c389daa5c6c213fd3415857.jpg",
-            "type": "image"
-          },
-          {
-            "src": "/uploads/1c2eca8c8be99ed903e0d4519bcda28e.jpg",
-            "type": "image"
-          }
-        ],
-        "material": {
-          "es": "Lacado mate",
-          "en": "Matte lacquer"
-        },
-        "size": "140 × 60 × 76 cm",
-        "mirrorSize": "70 × 80 cm",
-        "shelvesSize": "",
-        "reference": "T-04-2",
-        "subtitle": "140 × 60 × 76 cm",
-        "description": {
-          "es": "Tocador de maquillaje blanco con espejo abatible e iluminación LED integrada, pensado para aprovechar cada elemento del mueble. Al levantar la tapa aparece un organizador interior con compartimentos que ayuda a separar maquillaje, brochas, joyas, perfumes y pequeños accesorios. El módulo lateral de cajones amplía el espacio de almacenaje y mantiene el dormitorio o vestidor ordenado. Cerrado, ofrece una superficie limpia y versátil; abierto, se transforma en una cómoda estación de belleza. Su acabado blanco y sus líneas minimalistas combinan con interiores modernos, elegantes y luminosos.",
-          "en": "White makeup vanity with a folding mirror and integrated LED lighting, designed to make excellent use of every part of the furniture. Lifting the top reveals an internal organiser with compartments for separating makeup, brushes, jewellery, perfumes and small accessories. The side drawer unit provides additional storage and helps keep the bedroom or dressing room tidy. When closed, it offers a clean and versatile surface; when open, it becomes a comfortable beauty station. Its white finish and minimalist lines complement modern, elegant and bright interiors."
-        },
-        "related": [
-          "toc-alba",
-          "toc-vera",
-          "toc-mara",
-          "toc-lina"
-        ],
-        "gift": {},
-        "perks": "led",
-        "visibility": "public",
-        "showDiscountBadge": true,
-        "showBulbsBadge": null,
-        "inStock": true,
-        "updatedAt": "2026-10-28T22:16:38.383Z"
+        "updatedAt": "2026-11-25T20:19:06.903Z"
       },
       {
         "id": "Tocador-L-07",
         "name": "Tocador | Blanco con espejo enmarcado, bombillas y tapa de cristal (estilo Hollywood)",
         "nameEn": "Dressing Table | With framed mirror, bulbs and glass top, white (Hollywood style)",
-        "price": 659,
+        "price": 719,
         "oldPrice": 830,
         "image": "/uploads/b9d5084f27248439f6416003c9dbe954.jpg",
         "imageMobile": "",
@@ -1359,16 +1243,260 @@
         "gift": {},
         "perks": "bulbs",
         "visibility": "public",
+        "onHomeCatalog": true,
         "showDiscountBadge": true,
         "showBulbsBadge": null,
         "inStock": true,
-        "updatedAt": "2026-10-30T10:31:53.717Z"
+        "updatedAt": "2026-11-25T20:19:06.903Z"
+      },
+      {
+        "id": "Tocador-T-04",
+        "name": "Tocador | Nogal con Espejo LED Abatible",
+        "nameEn": "Dressing Table | Walnut Vanity with Folding LED Mirror",
+        "price": 639,
+        "oldPrice": 950,
+        "image": "/uploads/178863f09e500b897ac832bf4bf8e289.jpg",
+        "imageMobile": "",
+        "images": [
+          "/uploads/178863f09e500b897ac832bf4bf8e289.jpg",
+          "/uploads/b011dc7f47235e8d7dceeee6ffe839ef.jpg",
+          "/uploads/ccf0b80bcc929e963fb6311541022905.jpg",
+          "/uploads/69e509cd596e0c3c732fbc03a07e7dcd.jpg"
+        ],
+        "video": "",
+        "videoFirst": false,
+        "media": [
+          {
+            "src": "/uploads/178863f09e500b897ac832bf4bf8e289.jpg",
+            "type": "image"
+          },
+          {
+            "src": "/uploads/b011dc7f47235e8d7dceeee6ffe839ef.jpg",
+            "type": "image"
+          },
+          {
+            "src": "/uploads/ccf0b80bcc929e963fb6311541022905.jpg",
+            "type": "image"
+          },
+          {
+            "src": "/uploads/69e509cd596e0c3c732fbc03a07e7dcd.jpg",
+            "type": "image"
+          }
+        ],
+        "material": {
+          "es": "Lacado mate",
+          "en": "Matte lacquer"
+        },
+        "size": "140 × 60 × 76 cm",
+        "mirrorSize": "70 × 80 cm",
+        "shelvesSize": "",
+        "reference": "T-04",
+        "subtitle": "140 × 60 × 76 cm",
+        "description": {
+          "es": "Tocador de maquillaje en tono nogal con veta de madera, espejo abatible e iluminación LED integrada que aporta un ambiente cálido y elegante. Bajo la tapa se encuentra un organizador interior con compartimentos para separar cosméticos, brochas, joyas, perfumes y accesorios de belleza. El módulo lateral de cajones amplía el almacenaje y mantiene cada producto en su sitio. Cerrado, funciona como una superficie discreta y decorativa; abierto, ofrece una estación de maquillaje completa. Su diseño contemporáneo combina especialmente bien con dormitorios, vestidores e interiores en tonos naturales.",
+          "en": "Makeup vanity in a warm walnut tone with visible wood grain, a folding mirror and integrated LED lighting that creates an elegant and welcoming atmosphere. Beneath the lifting top is an internal organiser with compartments for separating cosmetics, brushes, jewellery, perfumes and beauty accessories. The side drawer unit provides additional storage and keeps every product neatly arranged. When closed, it becomes a discreet decorative surface; when open, it offers a complete makeup station. Its contemporary design complements bedrooms, dressing rooms and interiors with natural colour schemes."
+        },
+        "related": [
+          "toc-alba",
+          "toc-vera",
+          "toc-mara",
+          "toc-lina"
+        ],
+        "gift": {},
+        "perks": "led",
+        "visibility": "public",
+        "onHomeCatalog": true,
+        "showDiscountBadge": true,
+        "showBulbsBadge": null,
+        "inStock": true,
+        "updatedAt": "2026-11-25T20:19:06.903Z"
+      },
+      {
+        "id": "Tocador-T-04-2",
+        "name": "Tocador | Blanco Plegable con Espejo LED",
+        "nameEn": "Dressing Table | White Folding Vanity with LED Mirror",
+        "price": 629,
+        "oldPrice": 920,
+        "image": "/uploads/3880b7877440246f485fce6434b0a446.jpg",
+        "imageMobile": "",
+        "images": [
+          "/uploads/3880b7877440246f485fce6434b0a446.jpg",
+          "/uploads/047394f33c389daa5c6c213fd3415857.jpg",
+          "/uploads/1c2eca8c8be99ed903e0d4519bcda28e.jpg"
+        ],
+        "video": "",
+        "videoFirst": false,
+        "media": [
+          {
+            "src": "/uploads/3880b7877440246f485fce6434b0a446.jpg",
+            "type": "image"
+          },
+          {
+            "src": "/uploads/047394f33c389daa5c6c213fd3415857.jpg",
+            "type": "image"
+          },
+          {
+            "src": "/uploads/1c2eca8c8be99ed903e0d4519bcda28e.jpg",
+            "type": "image"
+          }
+        ],
+        "material": {
+          "es": "Lacado mate",
+          "en": "Matte lacquer"
+        },
+        "size": "140 × 60 × 76 cm",
+        "mirrorSize": "70 × 80 cm",
+        "shelvesSize": "",
+        "reference": "T-04-2",
+        "subtitle": "140 × 60 × 76 cm",
+        "description": {
+          "es": "Tocador de maquillaje blanco con espejo abatible e iluminación LED integrada, pensado para aprovechar cada elemento del mueble. Al levantar la tapa aparece un organizador interior con compartimentos que ayuda a separar maquillaje, brochas, joyas, perfumes y pequeños accesorios. El módulo lateral de cajones amplía el espacio de almacenaje y mantiene el dormitorio o vestidor ordenado. Cerrado, ofrece una superficie limpia y versátil; abierto, se transforma en una cómoda estación de belleza. Su acabado blanco y sus líneas minimalistas combinan con interiores modernos, elegantes y luminosos.",
+          "en": "White makeup vanity with a folding mirror and integrated LED lighting, designed to make excellent use of every part of the furniture. Lifting the top reveals an internal organiser with compartments for separating makeup, brushes, jewellery, perfumes and small accessories. The side drawer unit provides additional storage and helps keep the bedroom or dressing room tidy. When closed, it offers a clean and versatile surface; when open, it becomes a comfortable beauty station. Its white finish and minimalist lines complement modern, elegant and bright interiors."
+        },
+        "related": [
+          "toc-alba",
+          "toc-vera",
+          "toc-mara",
+          "toc-lina"
+        ],
+        "gift": {},
+        "perks": "led",
+        "visibility": "public",
+        "onHomeCatalog": true,
+        "showDiscountBadge": true,
+        "showBulbsBadge": null,
+        "inStock": true,
+        "updatedAt": "2026-11-25T20:19:06.903Z"
+      },
+      {
+        "id": "Tocador-L-08",
+        "name": "Tocador | Blanco con espejo, bombillas y gran capacidad de almacenaje (estilo Hollywood)",
+        "nameEn": "Dressing Table | With mirror, bulbs and ample storage, white (Hollywood style)",
+        "price": 799,
+        "oldPrice": 880,
+        "image": "/uploads/0f6a9d65f0833e4f64c04982e32007fe.jpg",
+        "imageMobile": "",
+        "images": [
+          "/uploads/0f6a9d65f0833e4f64c04982e32007fe.jpg",
+          "/uploads/8ee3496582b269374d611e94c9cd8d0d.jpg",
+          "/uploads/43c168d0b071b89ef8b4043e4d2dcb0c.jpg",
+          "/uploads/aabb351e2f4dab134dc270307be07a7d.jpg",
+          "/uploads/5739026ccb514d3da9b71c58348bbe41.jpg"
+        ],
+        "video": "",
+        "videoFirst": false,
+        "media": [
+          {
+            "src": "/uploads/0f6a9d65f0833e4f64c04982e32007fe.jpg",
+            "type": "image"
+          },
+          {
+            "src": "/uploads/8ee3496582b269374d611e94c9cd8d0d.jpg",
+            "type": "image"
+          },
+          {
+            "src": "/uploads/43c168d0b071b89ef8b4043e4d2dcb0c.jpg",
+            "type": "image"
+          },
+          {
+            "src": "/uploads/aabb351e2f4dab134dc270307be07a7d.jpg",
+            "type": "image"
+          },
+          {
+            "src": "/uploads/5739026ccb514d3da9b71c58348bbe41.jpg",
+            "type": "image"
+          }
+        ],
+        "material": {
+          "es": "Lacado mate",
+          "en": "Matte lacquer"
+        },
+        "size": "130 × 40 × 160 cm",
+        "mirrorSize": "120 × 80 cm",
+        "shelvesSize": "",
+        "reference": "L-08",
+        "subtitle": "130 × 40 × 160 cm",
+        "description": {
+          "es": "Tocador de maquillaje blanco con espejo Hollywood, bombillas alrededor del cristal y una amplia zona de trabajo protegida con superficie de vidrio. Su distribución con cajones superiores y dos módulos laterales ofrece gran capacidad para organizar maquillaje, cosméticos, joyas, brochas, secadores y productos de belleza. Los tiradores transparentes realzan su estilo elegante y contemporáneo. Ideal como tocador con espejo y luces para dormitorio, vestidor, peluquería, centro de estética o estudio profesional, combina orden, comodidad y una presencia sofisticada.\n\n🎁 Bombillas LED de regalo",
+          "en": "White makeup vanity with a Hollywood mirror, bulbs surrounding the glass and a spacious glass-covered worktop. Upper drawers and two side storage units provide plenty of room for makeup, cosmetics, jewellery, brushes, hair tools and beauty products. Crystal-style handles enhance its elegant contemporary look. Ideal as a dressing table with mirror and lights for a bedroom, dressing room, hair salon, beauty centre or professional makeup studio, this vanity combines generous storage, everyday comfort and sophisticated design.\n\n🎁 Free LED bulbs"
+        },
+        "related": [
+          "toc-alba",
+          "toc-vera",
+          "toc-mara",
+          "toc-lina"
+        ],
+        "gift": {},
+        "perks": "bulbs",
+        "visibility": "public",
+        "onHomeCatalog": true,
+        "showDiscountBadge": true,
+        "showBulbsBadge": null,
+        "inStock": true,
+        "updatedAt": "2026-11-25T20:19:06.903Z"
+      },
+      {
+        "id": "Tocador-L-23",
+        "name": "Tocador | Blanco con espejo y bombillas, tapa de cristal y dos cajones (estilo Hollywood)",
+        "nameEn": "Dressing Table | With mirror, bulbs, glass top and two drawers, white (Hollywood style)",
+        "price": 429,
+        "oldPrice": 610,
+        "image": "/uploads/912b8c65b43d71670d59433516ec7df5.jpg",
+        "imageMobile": "",
+        "images": [
+          "/uploads/912b8c65b43d71670d59433516ec7df5.jpg",
+          "/uploads/6975cab921bd2f0aa26d835a0c6bd6f5.jpg",
+          "/uploads/093184be97a8674be606f8781770a343.jpg"
+        ],
+        "video": "",
+        "videoFirst": false,
+        "media": [
+          {
+            "src": "/uploads/912b8c65b43d71670d59433516ec7df5.jpg",
+            "type": "image"
+          },
+          {
+            "src": "/uploads/6975cab921bd2f0aa26d835a0c6bd6f5.jpg",
+            "type": "image"
+          },
+          {
+            "src": "/uploads/093184be97a8674be606f8781770a343.jpg",
+            "type": "image"
+          }
+        ],
+        "material": {
+          "es": "Lacado mate",
+          "en": "Matte lacquer"
+        },
+        "size": "100 × 40 × 160 cm",
+        "mirrorSize": "100 × 80 cm",
+        "shelvesSize": "",
+        "reference": "L-23",
+        "subtitle": "100 × 40 × 160 cm",
+        "description": {
+          "es": "Tocador de maquillaje blanco con espejo Hollywood, bombillas visibles y una tapa de vidrio que deja ver los compartimentos interiores para localizar rápidamente cosméticos y accesorios. Los dos cajones superiores ayudan a separar maquillaje, brochas, perfumes, joyas y productos de cuidado personal, manteniendo la superficie despejada. Su diseño compacto y contemporáneo aprovecha el espacio y ofrece una posición cómoda para maquillarse, peinarse o preparar la rutina facial. Encaja en dormitorios, vestidores, habitaciones juveniles, salones de belleza y estudios de maquillaje con una estética limpia y luminosa.\n\n🎁 Bombillas LED de regalo",
+          "en": "White makeup vanity with a Hollywood mirror, exposed bulbs and a glass top that displays the internal compartments, making cosmetics and accessories easy to find. Two upper drawers help separate makeup, brushes, perfumes, jewellery and personal care products while keeping the worktop tidy. Its compact contemporary design makes efficient use of space and provides a comfortable position for applying makeup, styling hair or following a skincare routine. Ideal for bedrooms, dressing rooms, teenage rooms, beauty salons and makeup studios seeking a clean and bright appearance.\n\n🎁 Free LED bulbs"
+        },
+        "related": [
+          "toc-alba",
+          "toc-vera",
+          "toc-mara",
+          "toc-lina"
+        ],
+        "gift": {},
+        "perks": "bulbs",
+        "visibility": "off",
+        "onHomeCatalog": true,
+        "showDiscountBadge": true,
+        "showBulbsBadge": null,
+        "inStock": true,
+        "updatedAt": "2026-11-21T06:39:19.131Z"
       },
       {
         "id": "Tocador-L-02",
         "name": "Tocador | Blanco con espejo, bombillas y cajonera izquierda (estilo Hollywood)",
         "nameEn": "Dressing Table | With mirror, bulbs and left-hand drawer unit, white (Hollywood style)",
-        "price": 499,
+        "price": 599,
         "oldPrice": 680,
         "image": "/uploads/d4f530592022cc614b12b2dbdee02e76.jpg",
         "imageMobile": "",
@@ -1410,16 +1538,17 @@
         "gift": {},
         "perks": "bulbs",
         "visibility": "public",
+        "onHomeCatalog": true,
         "showDiscountBadge": true,
         "showBulbsBadge": null,
         "inStock": true,
-        "updatedAt": "2026-10-30T10:31:53.717Z"
+        "updatedAt": "2026-11-25T20:19:06.903Z"
       },
       {
         "id": "Tocador-L-11",
         "name": "Tocador | Blanco con Espejo LED y Estantes",
         "nameEn": "Dressing Table | White Vanity with LED Mirror and Shelves",
-        "price": 799,
+        "price": 899,
         "oldPrice": 990,
         "image": "/uploads/5d62ce9c4b521050eea08da62fe173b7.jpg",
         "imageMobile": "",
@@ -1471,10 +1600,11 @@
         "gift": {},
         "perks": "led",
         "visibility": "public",
+        "onHomeCatalog": true,
         "showDiscountBadge": true,
         "showBulbsBadge": null,
         "inStock": true,
-        "updatedAt": "2026-10-07T07:57:53.061Z"
+        "updatedAt": "2026-11-25T20:19:06.903Z"
       },
       {
         "id": "Tocador-L-10",
@@ -1531,11 +1661,12 @@
         ],
         "gift": {},
         "perks": "bulbs",
-        "visibility": "public",
+        "visibility": "off",
+        "onHomeCatalog": true,
         "showDiscountBadge": true,
         "showBulbsBadge": null,
         "inStock": true,
-        "updatedAt": "2026-10-30T10:31:53.717Z"
+        "updatedAt": "2026-11-21T06:39:19.131Z"
       },
       {
         "id": "Tocador-L-01",
@@ -1591,11 +1722,12 @@
         ],
         "gift": {},
         "perks": "bulbs",
-        "visibility": "public",
+        "visibility": "off",
+        "onHomeCatalog": true,
         "showDiscountBadge": true,
         "showBulbsBadge": null,
         "inStock": true,
-        "updatedAt": "2026-10-30T10:31:53.717Z"
+        "updatedAt": "2026-11-21T06:39:19.131Z"
       },
       {
         "id": "Tocador-L-05",
@@ -1657,77 +1789,12 @@
         ],
         "gift": {},
         "perks": "bulbs",
-        "visibility": "public",
+        "visibility": "off",
+        "onHomeCatalog": true,
         "showDiscountBadge": true,
         "showBulbsBadge": null,
         "inStock": true,
-        "updatedAt": "2026-10-30T10:31:53.717Z"
-      },
-      {
-        "id": "Tocador-T-04",
-        "name": "Tocador | Nogal con Espejo LED Abatible",
-        "nameEn": "Dressing Table | Walnut Vanity with Folding LED Mirror",
-        "price": 599,
-        "oldPrice": 950,
-        "image": "/uploads/9d382c510fb1aed89a89e6599d991c23.png",
-        "imageMobile": "",
-        "images": [
-          "/uploads/9d382c510fb1aed89a89e6599d991c23.png",
-          "/uploads/178863f09e500b897ac832bf4bf8e289.jpg",
-          "/uploads/b011dc7f47235e8d7dceeee6ffe839ef.jpg",
-          "/uploads/ccf0b80bcc929e963fb6311541022905.jpg",
-          "/uploads/69e509cd596e0c3c732fbc03a07e7dcd.jpg"
-        ],
-        "video": "",
-        "videoFirst": false,
-        "media": [
-          {
-            "src": "/uploads/9d382c510fb1aed89a89e6599d991c23.png",
-            "type": "image"
-          },
-          {
-            "src": "/uploads/178863f09e500b897ac832bf4bf8e289.jpg",
-            "type": "image"
-          },
-          {
-            "src": "/uploads/b011dc7f47235e8d7dceeee6ffe839ef.jpg",
-            "type": "image"
-          },
-          {
-            "src": "/uploads/ccf0b80bcc929e963fb6311541022905.jpg",
-            "type": "image"
-          },
-          {
-            "src": "/uploads/69e509cd596e0c3c732fbc03a07e7dcd.jpg",
-            "type": "image"
-          }
-        ],
-        "material": {
-          "es": "Lacado mate",
-          "en": "Matte lacquer"
-        },
-        "size": "140 × 60 × 76 cm",
-        "mirrorSize": "70 × 80 cm",
-        "shelvesSize": "",
-        "reference": "T-04",
-        "subtitle": "140 × 60 × 76 cm",
-        "description": {
-          "es": "Tocador de maquillaje en tono nogal con veta de madera, espejo abatible e iluminación LED integrada que aporta un ambiente cálido y elegante. Bajo la tapa se encuentra un organizador interior con compartimentos para separar cosméticos, brochas, joyas, perfumes y accesorios de belleza. El módulo lateral de cajones amplía el almacenaje y mantiene cada producto en su sitio. Cerrado, funciona como una superficie discreta y decorativa; abierto, ofrece una estación de maquillaje completa. Su diseño contemporáneo combina especialmente bien con dormitorios, vestidores e interiores en tonos naturales.",
-          "en": "Makeup vanity in a warm walnut tone with visible wood grain, a folding mirror and integrated LED lighting that creates an elegant and welcoming atmosphere. Beneath the lifting top is an internal organiser with compartments for separating cosmetics, brushes, jewellery, perfumes and beauty accessories. The side drawer unit provides additional storage and keeps every product neatly arranged. When closed, it becomes a discreet decorative surface; when open, it offers a complete makeup station. Its contemporary design complements bedrooms, dressing rooms and interiors with natural colour schemes."
-        },
-        "related": [
-          "toc-alba",
-          "toc-vera",
-          "toc-mara",
-          "toc-lina"
-        ],
-        "gift": {},
-        "perks": "led",
-        "visibility": "public",
-        "showDiscountBadge": true,
-        "showBulbsBadge": null,
-        "inStock": true,
-        "updatedAt": "2026-10-28T22:17:12.579Z"
+        "updatedAt": "2026-11-21T06:39:19.131Z"
       },
       {
         "id": "Tocador-L-04",
@@ -1769,11 +1836,12 @@
         ],
         "gift": {},
         "perks": "bulbs",
-        "visibility": "public",
+        "visibility": "off",
+        "onHomeCatalog": true,
         "showDiscountBadge": true,
         "showBulbsBadge": null,
         "inStock": true,
-        "updatedAt": "2026-10-30T10:31:53.717Z"
+        "updatedAt": "2026-11-21T06:39:19.131Z"
       },
       {
         "id": "Tocador-L-09",
@@ -1825,17 +1893,18 @@
         ],
         "gift": {},
         "perks": "bulbs",
-        "visibility": "public",
+        "visibility": "off",
+        "onHomeCatalog": true,
         "showDiscountBadge": true,
         "showBulbsBadge": null,
         "inStock": true,
-        "updatedAt": "2026-10-30T10:31:53.717Z"
+        "updatedAt": "2026-11-21T06:39:19.131Z"
       },
       {
         "id": "Tocador-L-03",
         "name": "Tocador | Blanco compacto con espejo sin marco, bombillas y cajones (estilo Hollywood)",
         "nameEn": "Dressing Table | With frameless mirror, bulbs and drawers, compact white design (Hollywood style)",
-        "price": 559,
+        "price": 659,
         "oldPrice": 700,
         "image": "/uploads/7b44912ac79ddaa2942c9a339e2f0706.jpg",
         "imageMobile": "",
@@ -1882,10 +1951,11 @@
         "gift": {},
         "perks": "bulbs",
         "visibility": "public",
+        "onHomeCatalog": true,
         "showDiscountBadge": true,
         "showBulbsBadge": null,
         "inStock": true,
-        "updatedAt": "2026-10-30T10:31:53.717Z"
+        "updatedAt": "2026-11-25T20:19:06.903Z"
       },
       {
         "id": "Tocador-T-01-2",
@@ -1957,6 +2027,7 @@
         "gift": {},
         "perks": "bulbs",
         "visibility": "off",
+        "onHomeCatalog": false,
         "showDiscountBadge": true,
         "showBulbsBadge": null,
         "inStock": true,
@@ -2023,6 +2094,7 @@
         "gift": {},
         "perks": "bulbs",
         "visibility": "off",
+        "onHomeCatalog": false,
         "showDiscountBadge": true,
         "showBulbsBadge": null,
         "inStock": true,
@@ -2089,6 +2161,7 @@
         "gift": {},
         "perks": "bulbs",
         "visibility": "off",
+        "onHomeCatalog": false,
         "showDiscountBadge": true,
         "showBulbsBadge": null,
         "inStock": true,
@@ -2149,6 +2222,7 @@
         "gift": {},
         "perks": "bulbs",
         "visibility": "off",
+        "onHomeCatalog": false,
         "showDiscountBadge": true,
         "showBulbsBadge": null,
         "inStock": false,
@@ -2194,18 +2268,19 @@
         ],
         "gift": {},
         "perks": "led",
-        "visibility": "public",
+        "visibility": "off",
+        "onHomeCatalog": true,
         "showDiscountBadge": true,
         "showBulbsBadge": null,
         "inStock": true,
-        "updatedAt": "2026-10-07T10:14:29.617Z"
+        "updatedAt": "2026-11-21T06:39:19.131Z"
       },
       {
         "id": "Tocador-L-98",
         "name": "Tocador | Blanco",
         "nameEn": "Dressing Table | White Vanity",
-        "price": 619,
-        "oldPrice": 720,
+        "price": 699,
+        "oldPrice": 820,
         "image": "/uploads/8e9aaed9f1689d6439d20c9e0169db53.jpg",
         "imageMobile": "",
         "images": [
@@ -2241,10 +2316,11 @@
         "gift": {},
         "perks": "led",
         "visibility": "public",
+        "onHomeCatalog": true,
         "showDiscountBadge": true,
         "showBulbsBadge": null,
         "inStock": true,
-        "updatedAt": "2026-10-07T10:16:32.858Z"
+        "updatedAt": "2026-11-25T20:19:06.903Z"
       },
       {
         "id": "Tocador-L-97",
@@ -2296,11 +2372,12 @@
         ],
         "gift": {},
         "perks": "led",
-        "visibility": "public",
+        "visibility": "off",
+        "onHomeCatalog": true,
         "showDiscountBadge": true,
         "showBulbsBadge": null,
         "inStock": true,
-        "updatedAt": "2026-10-07T10:19:36.981Z"
+        "updatedAt": "2026-11-21T06:39:19.131Z"
       },
       {
         "id": "Estanteria-E-002",
@@ -2343,6 +2420,7 @@
         "gift": {},
         "perks": "quality",
         "visibility": "unlisted",
+        "onHomeCatalog": false,
         "showDiscountBadge": true,
         "showBulbsBadge": null,
         "inStock": true,
@@ -2399,6 +2477,7 @@
         "gift": {},
         "perks": "quality",
         "visibility": "unlisted",
+        "onHomeCatalog": false,
         "showDiscountBadge": true,
         "showBulbsBadge": null,
         "inStock": true,
@@ -2472,6 +2551,7 @@
         "gift": {},
         "perks": "bulbs",
         "visibility": "public",
+        "onHomeCatalog": false,
         "showDiscountBadge": true,
         "showBulbsBadge": null,
         "inStock": true,
@@ -2527,6 +2607,7 @@
         "gift": {},
         "perks": "bulbs",
         "visibility": "off",
+        "onHomeCatalog": false,
         "showDiscountBadge": true,
         "showBulbsBadge": null,
         "inStock": true,
@@ -2593,6 +2674,7 @@
         "gift": {},
         "perks": "bulbs",
         "visibility": "public",
+        "onHomeCatalog": false,
         "showDiscountBadge": true,
         "showBulbsBadge": null,
         "inStock": true,
@@ -2644,6 +2726,7 @@
         "gift": {},
         "perks": "bulbs",
         "visibility": "off",
+        "onHomeCatalog": false,
         "showDiscountBadge": true,
         "showBulbsBadge": null,
         "inStock": true,
@@ -2714,6 +2797,7 @@
         "gift": {},
         "perks": "bulbs",
         "visibility": "off",
+        "onHomeCatalog": false,
         "showDiscountBadge": true,
         "showBulbsBadge": null,
         "inStock": true,
@@ -2780,6 +2864,7 @@
         "gift": {},
         "perks": "bulbs",
         "visibility": "off",
+        "onHomeCatalog": false,
         "showDiscountBadge": true,
         "showBulbsBadge": null,
         "inStock": true,
@@ -2826,6 +2911,7 @@
         "gift": {},
         "perks": "bulbs",
         "visibility": "public",
+        "onHomeCatalog": false,
         "showDiscountBadge": true,
         "showBulbsBadge": null,
         "inStock": true,
@@ -2886,6 +2972,7 @@
         "gift": {},
         "perks": "bulbs",
         "visibility": "off",
+        "onHomeCatalog": false,
         "showDiscountBadge": true,
         "showBulbsBadge": null,
         "inStock": true,
@@ -2947,6 +3034,7 @@
         "gift": {},
         "perks": "bulbs",
         "visibility": "off",
+        "onHomeCatalog": false,
         "showDiscountBadge": true,
         "showBulbsBadge": null,
         "inStock": true,
@@ -3003,6 +3091,7 @@
         "gift": {},
         "perks": "bulbs",
         "visibility": "public",
+        "onHomeCatalog": false,
         "showDiscountBadge": true,
         "showBulbsBadge": null,
         "inStock": true,
@@ -3068,6 +3157,7 @@
         "gift": {},
         "perks": "bulbs",
         "visibility": "public",
+        "onHomeCatalog": false,
         "showDiscountBadge": true,
         "showBulbsBadge": null,
         "inStock": true,
@@ -3129,6 +3219,7 @@
         "gift": {},
         "perks": "bulbs",
         "visibility": "off",
+        "onHomeCatalog": false,
         "showDiscountBadge": true,
         "showBulbsBadge": null,
         "inStock": true,
@@ -3190,6 +3281,7 @@
         "gift": {},
         "perks": "bulbs",
         "visibility": "off",
+        "onHomeCatalog": false,
         "showDiscountBadge": true,
         "showBulbsBadge": null,
         "inStock": true,
@@ -3241,6 +3333,7 @@
         "gift": {},
         "perks": "bulbs",
         "visibility": "off",
+        "onHomeCatalog": false,
         "showDiscountBadge": true,
         "showBulbsBadge": null,
         "inStock": true,
@@ -3329,6 +3422,7 @@
         "gift": {},
         "perks": "quality",
         "visibility": "public",
+        "onHomeCatalog": false,
         "showDiscountBadge": true,
         "showBulbsBadge": null,
         "inStock": true,
@@ -3408,6 +3502,7 @@
         "gift": {},
         "perks": "quality",
         "visibility": "public",
+        "onHomeCatalog": false,
         "showDiscountBadge": true,
         "showBulbsBadge": null,
         "inStock": true,
@@ -3454,6 +3549,7 @@
         "gift": {},
         "perks": "quality",
         "visibility": "public",
+        "onHomeCatalog": false,
         "showDiscountBadge": true,
         "showBulbsBadge": null,
         "inStock": true,
@@ -3504,6 +3600,7 @@
         "gift": {},
         "perks": "quality",
         "visibility": "public",
+        "onHomeCatalog": false,
         "showDiscountBadge": true,
         "showBulbsBadge": null,
         "inStock": true,
@@ -3569,6 +3666,7 @@
         "gift": {},
         "perks": "quality",
         "visibility": "public",
+        "onHomeCatalog": false,
         "showDiscountBadge": true,
         "showBulbsBadge": null,
         "inStock": true,
@@ -3630,6 +3728,7 @@
         "gift": {},
         "perks": "quality",
         "visibility": "public",
+        "onHomeCatalog": false,
         "showDiscountBadge": true,
         "showBulbsBadge": null,
         "inStock": true,
@@ -3690,6 +3789,7 @@
         "gift": {},
         "perks": "quality",
         "visibility": "public",
+        "onHomeCatalog": false,
         "showDiscountBadge": true,
         "showBulbsBadge": null,
         "inStock": true,
@@ -3755,6 +3855,7 @@
         "gift": {},
         "perks": "quality",
         "visibility": "public",
+        "onHomeCatalog": false,
         "showDiscountBadge": true,
         "showBulbsBadge": null,
         "inStock": true,
@@ -3801,6 +3902,7 @@
         "gift": {},
         "perks": "quality",
         "visibility": "unlisted",
+        "onHomeCatalog": false,
         "showDiscountBadge": true,
         "showBulbsBadge": null,
         "inStock": true,
@@ -3851,6 +3953,7 @@
         "gift": {},
         "perks": "quality",
         "visibility": "public",
+        "onHomeCatalog": false,
         "showDiscountBadge": true,
         "showBulbsBadge": null,
         "inStock": true,
@@ -3940,6 +4043,7 @@
         "gift": {},
         "perks": "bulbs",
         "visibility": "public",
+        "onHomeCatalog": false,
         "showDiscountBadge": true,
         "showBulbsBadge": null,
         "inStock": true,
@@ -4001,6 +4105,7 @@
         "gift": {},
         "perks": "bulbs",
         "visibility": "public",
+        "onHomeCatalog": false,
         "showDiscountBadge": true,
         "showBulbsBadge": null,
         "inStock": true,
@@ -4062,6 +4167,7 @@
         "gift": {},
         "perks": "bulbs",
         "visibility": "public",
+        "onHomeCatalog": false,
         "showDiscountBadge": true,
         "showBulbsBadge": null,
         "inStock": true,
@@ -4103,6 +4209,7 @@
         "gift": {},
         "perks": "bulbs",
         "visibility": "public",
+        "onHomeCatalog": false,
         "showDiscountBadge": true,
         "showBulbsBadge": null,
         "inStock": true,
@@ -4154,6 +4261,7 @@
         "gift": {},
         "perks": "bulbs",
         "visibility": "public",
+        "onHomeCatalog": false,
         "showDiscountBadge": true,
         "showBulbsBadge": null,
         "inStock": true,
@@ -4239,6 +4347,7 @@
         "gift": {},
         "perks": "bulbs",
         "visibility": "public",
+        "onHomeCatalog": false,
         "showDiscountBadge": true,
         "showBulbsBadge": null,
         "inStock": true,
@@ -4319,6 +4428,7 @@
         "gift": {},
         "perks": "bulbs",
         "visibility": "public",
+        "onHomeCatalog": false,
         "showDiscountBadge": true,
         "showBulbsBadge": null,
         "inStock": true,
@@ -4379,6 +4489,7 @@
         "gift": {},
         "perks": "bulbs",
         "visibility": "public",
+        "onHomeCatalog": false,
         "showDiscountBadge": true,
         "showBulbsBadge": null,
         "inStock": true,
@@ -4425,6 +4536,7 @@
         "gift": {},
         "perks": "led",
         "visibility": "public",
+        "onHomeCatalog": false,
         "showDiscountBadge": true,
         "showBulbsBadge": null,
         "inStock": true,
@@ -4480,6 +4592,7 @@
         "gift": {},
         "perks": "led",
         "visibility": "public",
+        "onHomeCatalog": false,
         "showDiscountBadge": true,
         "showBulbsBadge": null,
         "inStock": true,
@@ -4531,6 +4644,7 @@
         "gift": {},
         "perks": "led",
         "visibility": "public",
+        "onHomeCatalog": false,
         "showDiscountBadge": true,
         "showBulbsBadge": null,
         "inStock": true,
@@ -4591,6 +4705,7 @@
         "gift": {},
         "perks": "led",
         "visibility": "public",
+        "onHomeCatalog": false,
         "showDiscountBadge": true,
         "showBulbsBadge": null,
         "inStock": true,
@@ -4632,6 +4747,7 @@
         "gift": {},
         "perks": "bulbs",
         "visibility": "public",
+        "onHomeCatalog": false,
         "showDiscountBadge": true,
         "showBulbsBadge": null,
         "inStock": true,
@@ -4698,6 +4814,7 @@
         "gift": {},
         "perks": "bulbs",
         "visibility": "public",
+        "onHomeCatalog": false,
         "showDiscountBadge": true,
         "showBulbsBadge": null,
         "inStock": true,
@@ -4759,6 +4876,7 @@
         "gift": {},
         "perks": "bulbs",
         "visibility": "public",
+        "onHomeCatalog": false,
         "showDiscountBadge": true,
         "showBulbsBadge": null,
         "inStock": true,
@@ -4820,6 +4938,7 @@
         "gift": {},
         "perks": "bulbs",
         "visibility": "public",
+        "onHomeCatalog": false,
         "showDiscountBadge": true,
         "showBulbsBadge": null,
         "inStock": true,
@@ -4886,6 +5005,7 @@
         "gift": {},
         "perks": "bulbs",
         "visibility": "public",
+        "onHomeCatalog": false,
         "showDiscountBadge": true,
         "showBulbsBadge": null,
         "inStock": true,
@@ -4957,6 +5077,7 @@
         "gift": {},
         "perks": "bulbs",
         "visibility": "public",
+        "onHomeCatalog": false,
         "showDiscountBadge": true,
         "showBulbsBadge": null,
         "inStock": true,
@@ -5028,6 +5149,7 @@
         "gift": {},
         "perks": "bulbs",
         "visibility": "public",
+        "onHomeCatalog": false,
         "showDiscountBadge": true,
         "showBulbsBadge": null,
         "inStock": true,
@@ -5079,6 +5201,7 @@
         "gift": {},
         "perks": "quality",
         "visibility": "public",
+        "onHomeCatalog": false,
         "showDiscountBadge": true,
         "showBulbsBadge": null,
         "inStock": true,
@@ -5240,6 +5363,7 @@
         "gift": {},
         "perks": "quality",
         "visibility": "public",
+        "onHomeCatalog": false,
         "showDiscountBadge": true,
         "showBulbsBadge": null,
         "inStock": true,
@@ -5296,6 +5420,7 @@
         "gift": {},
         "perks": "quality",
         "visibility": "public",
+        "onHomeCatalog": false,
         "showDiscountBadge": true,
         "showBulbsBadge": null,
         "inStock": true,
@@ -5337,6 +5462,7 @@
         "gift": {},
         "perks": "quality",
         "visibility": "public",
+        "onHomeCatalog": false,
         "showDiscountBadge": true,
         "showBulbsBadge": null,
         "inStock": true,
@@ -5378,6 +5504,7 @@
         "gift": {},
         "perks": "quality",
         "visibility": "public",
+        "onHomeCatalog": false,
         "showDiscountBadge": true,
         "showBulbsBadge": null,
         "inStock": true,
@@ -5424,6 +5551,7 @@
         "gift": {},
         "perks": "quality",
         "visibility": "public",
+        "onHomeCatalog": false,
         "showDiscountBadge": true,
         "showBulbsBadge": null,
         "inStock": true,
@@ -5498,6 +5626,7 @@
         "gift": {},
         "perks": "quality",
         "visibility": "public",
+        "onHomeCatalog": false,
         "showDiscountBadge": true,
         "showBulbsBadge": null,
         "inStock": true,
@@ -5568,6 +5697,7 @@
         "gift": {},
         "perks": "quality",
         "visibility": "public",
+        "onHomeCatalog": false,
         "showDiscountBadge": true,
         "showBulbsBadge": null,
         "inStock": true,
@@ -5618,6 +5748,7 @@
         "gift": {},
         "perks": "quality",
         "visibility": "public",
+        "onHomeCatalog": false,
         "showDiscountBadge": true,
         "showBulbsBadge": null,
         "inStock": true,
@@ -5678,6 +5809,7 @@
         "gift": {},
         "perks": "quality",
         "visibility": "public",
+        "onHomeCatalog": false,
         "showDiscountBadge": true,
         "showBulbsBadge": null,
         "inStock": true,
@@ -5744,6 +5876,7 @@
         "gift": {},
         "perks": "quality",
         "visibility": "public",
+        "onHomeCatalog": false,
         "showDiscountBadge": true,
         "showBulbsBadge": null,
         "inStock": true,
@@ -5795,6 +5928,7 @@
         "gift": {},
         "perks": "quality",
         "visibility": "public",
+        "onHomeCatalog": false,
         "showDiscountBadge": true,
         "showBulbsBadge": null,
         "inStock": true,
@@ -5836,6 +5970,7 @@
         "gift": {},
         "perks": "quality",
         "visibility": "public",
+        "onHomeCatalog": false,
         "showDiscountBadge": true,
         "showBulbsBadge": null,
         "inStock": true,
@@ -5887,6 +6022,7 @@
         "gift": {},
         "perks": "led",
         "visibility": "public",
+        "onHomeCatalog": false,
         "showDiscountBadge": true,
         "showBulbsBadge": null,
         "inStock": true,
@@ -5943,6 +6079,7 @@
         "gift": {},
         "perks": "bulbs",
         "visibility": "public",
+        "onHomeCatalog": false,
         "showDiscountBadge": true,
         "showBulbsBadge": null,
         "inStock": true,
@@ -6034,6 +6171,7 @@
         "gift": {},
         "perks": "quality",
         "visibility": "public",
+        "onHomeCatalog": false,
         "showDiscountBadge": true,
         "showBulbsBadge": null,
         "inStock": true,
@@ -6105,6 +6243,7 @@
         "gift": {},
         "perks": "led",
         "visibility": "public",
+        "onHomeCatalog": false,
         "showDiscountBadge": true,
         "showBulbsBadge": null,
         "inStock": true,
@@ -6166,6 +6305,7 @@
         "gift": {},
         "perks": "bulbs",
         "visibility": "public",
+        "onHomeCatalog": false,
         "showDiscountBadge": true,
         "showBulbsBadge": null,
         "inStock": true,
@@ -6257,6 +6397,7 @@
         "gift": {},
         "perks": "led",
         "visibility": "public",
+        "onHomeCatalog": false,
         "showDiscountBadge": true,
         "showBulbsBadge": null,
         "inStock": true,
@@ -6323,6 +6464,7 @@
         "gift": {},
         "perks": "led",
         "visibility": "public",
+        "onHomeCatalog": false,
         "showDiscountBadge": true,
         "showBulbsBadge": null,
         "inStock": true,
@@ -6389,6 +6531,7 @@
         "gift": {},
         "perks": "bulbs",
         "visibility": "public",
+        "onHomeCatalog": false,
         "showDiscountBadge": true,
         "showBulbsBadge": null,
         "inStock": true,
@@ -6485,6 +6628,7 @@
         "gift": {},
         "perks": "led",
         "visibility": "public",
+        "onHomeCatalog": false,
         "showDiscountBadge": true,
         "showBulbsBadge": null,
         "inStock": true,
@@ -6571,6 +6715,7 @@
         "gift": {},
         "perks": "quality",
         "visibility": "public",
+        "onHomeCatalog": false,
         "showDiscountBadge": true,
         "showBulbsBadge": null,
         "inStock": true,
@@ -6642,6 +6787,7 @@
         "gift": {},
         "perks": "bulbs",
         "visibility": "public",
+        "onHomeCatalog": false,
         "showDiscountBadge": true,
         "showBulbsBadge": null,
         "inStock": true,
@@ -6733,6 +6879,7 @@
         "gift": {},
         "perks": "quality",
         "visibility": "public",
+        "onHomeCatalog": false,
         "showDiscountBadge": true,
         "showBulbsBadge": null,
         "inStock": true,
@@ -6804,6 +6951,7 @@
         "gift": {},
         "perks": "bulbs",
         "visibility": "public",
+        "onHomeCatalog": false,
         "showDiscountBadge": true,
         "showBulbsBadge": null,
         "inStock": true,
@@ -6885,6 +7033,7 @@
         "gift": {},
         "perks": "quality",
         "visibility": "public",
+        "onHomeCatalog": false,
         "showDiscountBadge": true,
         "showBulbsBadge": null,
         "inStock": true,
@@ -6981,6 +7130,7 @@
         "gift": {},
         "perks": "quality",
         "visibility": "public",
+        "onHomeCatalog": false,
         "showDiscountBadge": true,
         "showBulbsBadge": null,
         "inStock": true,
@@ -7036,6 +7186,7 @@
         "gift": {},
         "perks": "quality",
         "visibility": "public",
+        "onHomeCatalog": false,
         "showDiscountBadge": true,
         "showBulbsBadge": null,
         "inStock": true,
@@ -7092,6 +7243,7 @@
         "gift": {},
         "perks": "quality",
         "visibility": "public",
+        "onHomeCatalog": false,
         "showDiscountBadge": true,
         "showBulbsBadge": null,
         "inStock": true,
@@ -7148,6 +7300,7 @@
         "gift": {},
         "perks": "quality",
         "visibility": "public",
+        "onHomeCatalog": false,
         "showDiscountBadge": true,
         "showBulbsBadge": null,
         "inStock": true,
@@ -7208,6 +7361,7 @@
         "gift": {},
         "perks": "quality",
         "visibility": "public",
+        "onHomeCatalog": false,
         "showDiscountBadge": true,
         "showBulbsBadge": null,
         "inStock": true,
@@ -7273,6 +7427,7 @@
         "gift": {},
         "perks": "quality",
         "visibility": "public",
+        "onHomeCatalog": false,
         "showDiscountBadge": true,
         "showBulbsBadge": null,
         "inStock": true,
@@ -7363,6 +7518,7 @@
         "gift": {},
         "perks": "quality",
         "visibility": "public",
+        "onHomeCatalog": false,
         "showDiscountBadge": true,
         "showBulbsBadge": null,
         "inStock": true,
@@ -7464,6 +7620,7 @@
         "gift": {},
         "perks": "quality",
         "visibility": "public",
+        "onHomeCatalog": false,
         "showDiscountBadge": true,
         "showBulbsBadge": null,
         "inStock": true,
@@ -7590,6 +7747,7 @@
         "gift": {},
         "perks": "quality",
         "visibility": "public",
+        "onHomeCatalog": false,
         "showDiscountBadge": true,
         "showBulbsBadge": null,
         "inStock": true,
@@ -7691,6 +7849,7 @@
         "gift": {},
         "perks": "quality",
         "visibility": "public",
+        "onHomeCatalog": false,
         "showDiscountBadge": true,
         "showBulbsBadge": null,
         "inStock": true,
@@ -7761,6 +7920,7 @@
         "gift": {},
         "perks": "quality",
         "visibility": "public",
+        "onHomeCatalog": false,
         "showDiscountBadge": true,
         "showBulbsBadge": null,
         "inStock": true,
@@ -7822,6 +7982,7 @@
         "gift": {},
         "perks": "quality",
         "visibility": "public",
+        "onHomeCatalog": false,
         "showDiscountBadge": true,
         "showBulbsBadge": null,
         "inStock": true,
@@ -7887,6 +8048,7 @@
         "gift": {},
         "perks": "quality",
         "visibility": "public",
+        "onHomeCatalog": false,
         "showDiscountBadge": true,
         "showBulbsBadge": null,
         "inStock": true,
@@ -7943,6 +8105,7 @@
         "gift": {},
         "perks": "quality",
         "visibility": "public",
+        "onHomeCatalog": false,
         "showDiscountBadge": true,
         "showBulbsBadge": null,
         "inStock": true,
@@ -8004,6 +8167,7 @@
         "gift": {},
         "perks": "quality",
         "visibility": "public",
+        "onHomeCatalog": false,
         "showDiscountBadge": true,
         "showBulbsBadge": null,
         "inStock": true,
@@ -8054,6 +8218,7 @@
         "gift": {},
         "perks": "quality",
         "visibility": "public",
+        "onHomeCatalog": false,
         "showDiscountBadge": true,
         "showBulbsBadge": null,
         "inStock": true,
@@ -8110,6 +8275,7 @@
         "gift": {},
         "perks": "quality",
         "visibility": "public",
+        "onHomeCatalog": false,
         "showDiscountBadge": true,
         "showBulbsBadge": null,
         "inStock": true,
@@ -8185,6 +8351,7 @@
         "gift": {},
         "perks": "quality",
         "visibility": "public",
+        "onHomeCatalog": false,
         "showDiscountBadge": true,
         "showBulbsBadge": null,
         "inStock": true,
@@ -8236,6 +8403,7 @@
         "gift": {},
         "perks": "quality",
         "visibility": "public",
+        "onHomeCatalog": false,
         "showDiscountBadge": true,
         "showBulbsBadge": null,
         "inStock": true,
@@ -8282,6 +8450,7 @@
         "gift": {},
         "perks": "quality",
         "visibility": "public",
+        "onHomeCatalog": false,
         "showDiscountBadge": true,
         "showBulbsBadge": null,
         "inStock": true,
@@ -8333,6 +8502,7 @@
         "gift": {},
         "perks": "quality",
         "visibility": "public",
+        "onHomeCatalog": false,
         "showDiscountBadge": true,
         "showBulbsBadge": null,
         "inStock": true,
@@ -8399,6 +8569,7 @@
         "gift": {},
         "perks": "quality",
         "visibility": "public",
+        "onHomeCatalog": false,
         "showDiscountBadge": true,
         "showBulbsBadge": null,
         "inStock": true,

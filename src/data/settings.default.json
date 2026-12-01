@@ -5,8 +5,8 @@
     "video": ""
   },
   "blackFridayHero": {
-    "image": "/uploads/178863f09e500b897ac832bf4bf8e289.jpg",
-    "imageMobile": ""
+    "image": "/uploads/b1a3c60e7083dae9eb6ab5977761697c.png",
+    "imageMobile": "/uploads/1f3ad67b9226145a73b0d160ae824a03.png"
   },
   "featured": [
     "Tocador-T-20",
@@ -17,10 +17,34 @@
     "Estanteria-E-07"
   ],
   "featuredCards": [],
-  "homeCatalogOrder": [],
+  "homeCatalogOrder": [
+    "Tocador-L-22",
+    "Tocador-L-06",
+    "Tocador-L-07",
+    "Espejo-Alto-F-07",
+    "Tocador-T-04",
+    "Espejo-Alto-F-06",
+    "Tocador-T-04-2",
+    "Espejo-Alto-F-05",
+    "Espejo-Alto-F-08",
+    "Espejo-Alto-F-02",
+    "Tocador-L-08",
+    "Tocador-L-23",
+    "Tocador-L-02",
+    "Tocador-L-11",
+    "Tocador-L-10",
+    "Tocador-L-01",
+    "Tocador-L-05",
+    "Tocador-L-04",
+    "Tocador-L-09",
+    "Tocador-L-03",
+    "Tocador-L-99",
+    "Tocador-L-98",
+    "Tocador-L-97"
+  ],
   "homeNavigation": {
-    "catalogScroll": false,
-    "contactsScroll": false
+    "catalogScroll": true,
+    "contactsScroll": true
   },
   "reviews": [],
   "texts": {
@@ -28,7 +52,7 @@
       "hero.promo": "¡Grandes descuentos de otoño en toda la colección!",
       "hero.title.2": "para su hogar",
       "nav.giftBadge": "+ Regalo",
-      "home.meta.title": "Mirage Muebles | Tu hogar, tu estilo. Nosotros ponemos la calidez",
+      "home.meta.title": "Makeup Muebles | Tu hogar, tu estilo. Nosotros ponemos la calidez",
       "product.sizeLabel": "Medidas (total)",
       "home.meta.description": "Espejos, tocadores, estanterías, consolas y cómodas de diseño\nminimalista. Envío a toda España, montaje incluido"
     },
@@ -36,20 +60,20 @@
       "hero.promo": "Big autumn discounts across the entire collection!",
       "hero.title.2": "for your home",
       "nav.giftBadge": "+ Gift",
-      "home.meta.title": "Mirage Muebles | Your home, your style. We bring the warmth.",
+      "home.meta.title": "Makeup Muebles | Your home, your style. We bring the warmth.",
       "home.meta.description": "Mirrors, dressing tables, shelving, consoles and chests of drawers\nin minimalist design. Delivery across Spain, assembly included"
     }
   },
   "contact": {
-    "instagram": "https://www.instagram.com/mirage_muebles",
+    "instagram": "https://www.instagram.com/makeup_muebles",
     "tiktok": "https://www.tiktok.com/@hsmuebles",
     "whatsapp": "https://wa.me/c/34614848301",
     "phone": "614 848 301",
-    "email": "info@hsmuebles.es"
+    "email": "info@makeup-muebles.com"
   },
   "seo": {
     "image": "",
-    "title": "Mirage Muebles | Tu hogar, tu estilo. Nosotros ponemos la calidez",
+    "title": "Makeup Muebles | Tu hogar, tu estilo. Nosotros ponemos la calidez",
     "description": "Espejos, tocadores, estanterías, consolas y cómodas de diseño minimalista. Envío a toda España, montaje incluido."
   },
   "blocks": {
@@ -57,7 +81,7 @@
     "featuredDesktop": false,
     "homeCatalog": true,
     "homeCatalogDesktop": true,
-    "collections": true,
+    "collections": false,
     "heroPromo": true,
     "reviews": false,
     "reviewsHome": true
