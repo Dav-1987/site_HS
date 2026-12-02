@@ -113,13 +113,17 @@ export default function Header({ promo = false }) {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 text-primary transition-colors duration-500 ${
+      className={`site-header fixed inset-x-0 top-0 z-50 text-primary transition-colors duration-500 ${
         transparent
           ? 'bg-transparent'
           : 'border-b border-primary/10 bg-background/90 backdrop-blur-md'
       }`}
     >
-      <div className="flex h-14 items-center justify-between px-6 md:px-12 lg:h-20 lg:px-20">
+      {/* Christmas strip above the menu; shown only under html.navidad. */}
+      <div className="xmas-strip">
+        <p>{t('navidad.strip')}</p>
+      </div>
+      <div className="site-header-row flex h-14 items-center justify-between px-6 md:px-12 lg:h-20 lg:px-20">
         <Link
           to="/"
           className="flex items-center gap-2.5 font-serif text-xl tracking-tight text-primary md:text-2xl"
@@ -132,7 +136,7 @@ export default function Header({ promo = false }) {
             height="339"
             className="h-7 w-auto object-contain md:h-9"
           />
-          <span className="text-accent-text">{SITE_NAME}</span>
+          <span className="site-logo-name text-accent-text">{SITE_NAME}</span>
         </Link>
 
         {/* Desktop navigation */}

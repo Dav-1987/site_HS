@@ -93,7 +93,7 @@ export default function Footer() {
   return (
     <footer
       id={isHome ? 'home-contacts' : undefined}
-      className="scroll-mt-[calc(5rem+var(--promo-h,0px))] border-t border-primary/10 bg-background"
+      className="site-footer relative scroll-mt-[calc(5rem+var(--promo-h,0px))] overflow-hidden border-t border-primary/10 bg-background"
     >
       <div className="px-6 pb-10 pt-20 md:px-12 md:pb-12 md:pt-28 lg:px-20">
         <div className="grid gap-12 lg:grid-cols-2 lg:gap-20">
@@ -110,11 +110,16 @@ export default function Footer() {
                 height="339"
                 className="h-9 w-auto object-contain"
               />
-              <span className="text-accent-text">{SITE_NAME}</span>
+              <span className="site-logo-name text-accent-text">{SITE_NAME}</span>
             </Link>
             <p className="mt-5 max-w-sm text-sm leading-relaxed text-secondary">
               {t('footer.tagline')}
             </p>
+            {/* Seasonal lettering and gifts; shown only under html.navidad. */}
+            <p className="xmas-footer-greeting" aria-hidden="true">
+              {t('navidad.footer')}
+            </p>
+            <span className="xmas-footer-gifts" aria-hidden="true" />
           </div>
           <section aria-label={t('nav.contact')} className="max-w-lg">
             <h2 className="font-serif text-3xl font-light text-primary">{t('nav.contact')}</h2>

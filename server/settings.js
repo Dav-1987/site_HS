@@ -141,6 +141,21 @@ function sanitizeReviews(input) {
   return out;
 }
 
+// Background music. Mirrors sanitizeMusic in src/data/settings.js — the two
+// must agree, or a field the admin sends is silently dropped on save.
+function sanitizeMusic(m) {
+  const def = defaultSettings.music || {};
+  const volume = Number(m?.volume);
+  return {
+    enabled: typeof m?.enabled === 'boolean' ? m.enabled : def.enabled !== false,
+    src: typeof m?.src === 'string' ? m.src.trim().slice(0, MAX_TEXT_LEN) : def.src || '',
+    volume: Number.isFinite(volume)
+      ? Math.min(100, Math.max(0, Math.round(volume)))
+      : (def.volume ?? 40),
+    loop: typeof m?.loop === 'boolean' ? m.loop : def.loop !== false,
+  };
+}
+
 export function mergeSettings(input) {
   const image = input?.hero?.image;
   const imageMobile = input?.hero?.imageMobile;
@@ -170,6 +185,7 @@ export function mergeSettings(input) {
     contact: sanitizeContact(input?.contact),
     seo: sanitizeSeo(input?.seo),
     blocks: sanitizeBlocks(input?.blocks),
+    music: sanitizeMusic(input?.music),
   };
 }
 

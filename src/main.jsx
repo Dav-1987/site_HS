@@ -7,6 +7,11 @@ import '@fontsource/oswald/600.css';
 import '@fontsource/montserrat/400.css';
 import '@fontsource/montserrat/500.css';
 import '@fontsource/montserrat/700.css';
+// Christmas look (until 7 Jan 2027). Only the @font-face rules ship here; the
+// font files download only while something on the page uses them.
+import '@fontsource-variable/newsreader/opsz.css';
+import '@fontsource-variable/figtree/wght.css';
+import '@fontsource/allura/latin-400.css';
 import './index.css';
 import App from './App.jsx';
 import { SettingsProvider } from './settings/SettingsContext.jsx';

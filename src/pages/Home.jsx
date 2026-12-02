@@ -23,6 +23,7 @@ import Lightbox from '../components/Lightbox.jsx';
 import { featuredLayouts, homeCatalogLayouts, toLightboxItems } from '../data/settings.js';
 import { CarouselArrows, CarouselTrack, useCarousel } from '../components/ProductCarousel.jsx';
 import BlackFridayHero from '../components/BlackFridayHero.jsx';
+import { ChristmasGifts, ChristmasHero } from '../components/Christmas.jsx';
 import { SITE } from '../data/site.js';
 
 const FEATURED_CARD_CLASSNAME =
@@ -293,10 +294,12 @@ export default function Home() {
       />
       <Hero />
       <BlackFridayHero />
+      <ChristmasHero />
       <FeaturedSection />
       <HomeCatalogSection />
       <CategoriesSection />
       <ReviewsSection />
+      <ChristmasGifts />
     </>
   );
 }

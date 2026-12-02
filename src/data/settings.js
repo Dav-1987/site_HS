@@ -200,6 +200,26 @@ function sanitizeBlocks(blocks) {
   return out;
 }
 
+/**
+ * Фоновая музыка сайта (до 7 января вместе с рождественским оформлением).
+ * `src` — путь к /uploads/…; пустая строка значит «трек убран», и тогда она
+ * не подменяется трековым умолчанием. Громкость — целые проценты 0–100.
+ * Зеркало sanitizeMusic в server/settings.js: поле, которого нет там, сервер
+ * молча выбросит при сохранении.
+ */
+export function sanitizeMusic(m) {
+  const def = defaultSettings.music || {};
+  const volume = Number(m?.volume);
+  return {
+    enabled: typeof m?.enabled === 'boolean' ? m.enabled : def.enabled !== false,
+    src: typeof m?.src === 'string' ? m.src.trim() : def.src || '',
+    volume: Number.isFinite(volume)
+      ? Math.min(100, Math.max(0, Math.round(volume)))
+      : (def.volume ?? 40),
+    loop: typeof m?.loop === 'boolean' ? m.loop : def.loop !== false,
+  };
+}
+
 export function mergeSettings(input) {
   const image = input?.hero?.image;
   const imageMobile = input?.hero?.imageMobile;
@@ -229,5 +249,6 @@ export function mergeSettings(input) {
     contact: sanitizeContact(input?.contact),
     seo: sanitizeSeo(input?.seo),
     blocks: sanitizeBlocks(input?.blocks),
+    music: sanitizeMusic(input?.music),
   };
 }

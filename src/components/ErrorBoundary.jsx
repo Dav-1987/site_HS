@@ -34,7 +34,11 @@ export default class ErrorBoundary extends Component {
   }
 
   render() {
-    if (this.state.hasError) return <ErrorFallback />;
+    // `fallback` lets a small add-on (the music player) fail silently instead
+    // of covering the page with the error screen.
+    if (this.state.hasError) {
+      return this.props.fallback !== undefined ? this.props.fallback : <ErrorFallback />;
+    }
     return this.props.children;
   }
 }

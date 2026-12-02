@@ -4,6 +4,7 @@ import { useCatalog } from './catalog/CatalogContext.jsx';
 import Layout from './components/Layout.jsx';
 import ErrorBoundary from './components/ErrorBoundary.jsx';
 import RouteFallback from './components/RouteFallback.jsx';
+import BackgroundMusic from './components/BackgroundMusic.jsx';
 import { trackPixel } from './lib/track.js';
 import { GUIDES_SLUG } from './data/guides.js';
 
@@ -26,6 +27,9 @@ const WallapopPanel = import.meta.env.DEV ? lazy(() => import('./pages/WallapopP
 
 /** /admin and its sections (/admin/catalog, /admin/orders…). */
 const isAdminPath = (pathname) => pathname === '/admin' || pathname.startsWith('/admin/');
+// Internal tools with no shop around them: no music there.
+const isToolPath = (pathname) =>
+  isAdminPath(pathname) || pathname === '/utm' || pathname === '/wallapop';
 
 /** Old /categoria/:slug URLs → canonical /:slug (kept so saved links survive).
  *  Spanish-only: this legacy URL form never existed under /en. */
@@ -104,56 +108,66 @@ export default function App() {
   }, [location.pathname, location.search, location.hash]);
 
   return (
-    // Reset on every navigation (key=pathname) so a crash on one page doesn't
-    // permanently brick the rest of the SPA session — the boundary remounts
-    // fresh as soon as the user moves to a different route. Except inside the
-    // admin: its sections are addresses of their own, and remounting it on
-    // every switch would throw away the edits not saved yet.
-    <ErrorBoundary key={isAdminPath(location.pathname) ? '/admin' : location.pathname}>
-      <Routes>
-        {/* Admin lives outside the marketing Layout (no header/footer). Its
+    <>
+      {/* Outside the boundary below on purpose: that one remounts on every
+          navigation, which would restart the music on each page. It has a
+          boundary of its own, so a fault in the player never takes the page. */}
+      {!isToolPath(location.pathname) && (
+        <ErrorBoundary fallback={null}>
+          <BackgroundMusic />
+        </ErrorBoundary>
+      )}
+      {/* Reset on every navigation (key=pathname) so a crash on one page doesn't
+          permanently brick the rest of the SPA session — the boundary remounts
+          fresh as soon as the user moves to a different route. Except inside the
+          admin: its sections are addresses of their own, and remounting it on
+          every switch would throw away the edits not saved yet. */}
+      <ErrorBoundary key={isAdminPath(location.pathname) ? '/admin' : location.pathname}>
+        <Routes>
+          {/* Admin lives outside the marketing Layout (no header/footer). Its
             sections are routes of its own, under /admin/* (AdminRoutes.jsx). */}
-        <Route
-          path="/admin/*"
-          element={
-            <Suspense fallback={<RouteFallback fullPage />}>
-              <Admin />
-            </Suspense>
-          }
-        />
-        {/* Внутренний инструмент: закрыт от индексации (robots.txt + noindex в
-            самой странице) и не входит ни в prerender, ни в карту сайта. */}
-        <Route
-          path="/utm"
-          element={
-            <Suspense fallback={<RouteFallback fullPage />}>
-              <UtmBuilder />
-            </Suspense>
-          }
-        />
-        {WallapopPanel && (
           <Route
-            path="/wallapop"
+            path="/admin/*"
             element={
               <Suspense fallback={<RouteFallback fullPage />}>
-                <WallapopPanel />
+                <Admin />
               </Suspense>
             }
           />
-        )}
+          {/* Внутренний инструмент: закрыт от индексации (robots.txt + noindex в
+            самой странице) и не входит ни в prerender, ни в карту сайта. */}
+          <Route
+            path="/utm"
+            element={
+              <Suspense fallback={<RouteFallback fullPage />}>
+                <UtmBuilder />
+              </Suspense>
+            }
+          />
+          {WallapopPanel && (
+            <Route
+              path="/wallapop"
+              element={
+                <Suspense fallback={<RouteFallback fullPage />}>
+                  <WallapopPanel />
+                </Suspense>
+              }
+            />
+          )}
 
-        {/* Spanish — default, unprefixed. */}
-        <Route path="/" element={<Layout />}>
-          <Route path="categoria/:slug" element={<LegacyCategoryRedirect />} />
-          <Route path="producto/:id" element={<LegacyProductRedirect />} />
-          {marketingRoutes}
-        </Route>
+          {/* Spanish — default, unprefixed. */}
+          <Route path="/" element={<Layout />}>
+            <Route path="categoria/:slug" element={<LegacyCategoryRedirect />} />
+            <Route path="producto/:id" element={<LegacyProductRedirect />} />
+            {marketingRoutes}
+          </Route>
 
-        {/* English mirror — same paths under /en (see src/i18n/routing.js). */}
-        <Route path="/en" element={<Layout />}>
-          {marketingRoutes}
-        </Route>
-      </Routes>
-    </ErrorBoundary>
+          {/* English mirror — same paths under /en (see src/i18n/routing.js). */}
+          <Route path="/en" element={<Layout />}>
+            {marketingRoutes}
+          </Route>
+        </Routes>
+      </ErrorBoundary>
+    </>
   );
 }

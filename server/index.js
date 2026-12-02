@@ -131,7 +131,7 @@ app.post('/api/admin/change-password', loginRateLimit, handleChangePassword);
 
 // ─── Orphaned-upload cleanup ──────────────────────────────────────────────────
 
-function extractSettingsKeys(settings) {
+export function extractSettingsKeys(settings) {
   const keys = new Set();
   const add = (url) => {
     if (typeof url === 'string' && url.startsWith('/uploads/')) keys.add(url.slice(9));
@@ -141,6 +141,7 @@ function extractSettingsKeys(settings) {
   add(settings?.hero?.video);
   add(settings?.blackFridayHero?.image);
   add(settings?.blackFridayHero?.imageMobile);
+  add(settings?.music?.src);
   for (const card of settings?.featuredCards ?? []) {
     add(card?.cover);
     add(card?.video);
@@ -606,7 +607,7 @@ app.delete('/api/guides/:id', async (req, res) => {
   }
 });
 
-// ─── /api/upload — стриминг, изображения (5 МБ) + видео (200 МБ) ─────────────
+// ─── /api/upload — стриминг: изображения (5 МБ), видео (200 МБ), музыка (30 МБ) ─
 
 const WEBP_SIZES = [400, 800, 1600];
 
@@ -636,9 +637,20 @@ const VIDEO_TYPES = {
   'video/ogg': 'ogv',
   'video/quicktime': 'mov',
 };
-const ALL_TYPES = { ...IMAGE_TYPES, ...VIDEO_TYPES };
+// Background music for the site (see settings.music). Stored as uploaded: no
+// WebP variants, no transcoding — the sweep in video.js only touches videos.
+const AUDIO_TYPES = {
+  'audio/mpeg': 'mp3',
+  'audio/mp3': 'mp3',
+  'audio/mp4': 'm4a',
+  'audio/x-m4a': 'm4a',
+  'audio/aac': 'aac',
+  'audio/ogg': 'ogg',
+};
+const ALL_TYPES = { ...IMAGE_TYPES, ...VIDEO_TYPES, ...AUDIO_TYPES };
 const MAX_IMAGE = 5 * 1024 * 1024;
 const MAX_VIDEO = 200 * 1024 * 1024;
+const MAX_AUDIO = 30 * 1024 * 1024;
 
 app.post('/api/upload', (req, res) => {
   if (!isAuthenticated(req)) return res.status(401).json({ error: 'Unauthorized' });
@@ -648,9 +660,12 @@ app.post('/api/upload', (req, res) => {
   if (!ext) return res.status(400).json({ error: 'Unsupported file type' });
 
   const isVideo = contentType.startsWith('video/');
-  const maxBytes = isVideo ? MAX_VIDEO : MAX_IMAGE;
+  const isAudio = contentType.startsWith('audio/');
+  const isImage = !isVideo && !isAudio;
+  const maxBytes = isVideo ? MAX_VIDEO : isAudio ? MAX_AUDIO : MAX_IMAGE;
+  const maxLabel = isVideo ? '200' : isAudio ? '30' : '5';
   // ?original=discard — keep only the generated WebP variants (reviews).
-  const discardOriginal = req.query?.original === 'discard' && !isVideo;
+  const discardOriginal = req.query?.original === 'discard' && isImage;
   const tmpPath = join(UPLOADS_DIR, `tmp-${Date.now()}-${Math.random().toString(36).slice(2)}`);
   const ws = createWriteStream(tmpPath);
   const hash = createHash('sha256');
@@ -672,7 +687,7 @@ app.post('/api/upload', (req, res) => {
     if (done) return;
     size += chunk.length;
     if (size > maxBytes) {
-      fail(413, `File too large (max ${isVideo ? '200' : '5'} MB)`);
+      fail(413, `File too large (max ${maxLabel} MB)`);
       return;
     }
     hash.update(chunk);
@@ -700,7 +715,7 @@ app.post('/api/upload', (req, res) => {
         if (!res.headersSent) res.status(500).json({ error: 'Failed to store file' });
         return;
       }
-      if (!isVideo && ext !== 'gif') {
+      if (isImage && ext !== 'gif') {
         await generateWebpVariants(finalPath, base);
         // Review screenshots are the one upload nothing ever serves in its
         // original form: the site and the lightbox both read the WebP

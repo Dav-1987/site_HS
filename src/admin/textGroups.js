@@ -8,6 +8,7 @@ export const TEXT_GROUPS = Object.freeze([
   { prefix: 'promo', title: 'Полоска акции под меню (11.11 Shopping Days)' },
   { prefix: 'hero', title: 'Главный экран' },
   { prefix: 'blackFriday', title: 'Black Friday: главный экран и подписи' },
+  { prefix: 'navidad', title: 'Рождество (до 7 января): главный экран, подарки, музыка' },
   { prefix: 'section', title: 'Секции главной' },
   { prefix: 'home', title: 'SEO главной страницы (заголовок вкладки, Google, превью)' },
   { prefix: 'catalog', title: 'Страница каталога' },

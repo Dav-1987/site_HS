@@ -132,6 +132,24 @@
         document.addEventListener('visibilitychange', update);
       })();
     </script>
+    <!-- Christmas look (variant 7) until 7 January 2027 inclusive. Runs after the
+         Black Friday script so its theme colour wins; the date must match
+         src/data/navidad.js. -->
+    <script id="navidad-schedule" data-end="2027-01-08T00:00:00+01:00">
+      (() => {
+        const end = Date.parse(document.currentScript.dataset.end);
+        const update = () => {
+          const active = Date.now() < end;
+          document.documentElement.classList.toggle('navidad', active);
+          if (active) document.querySelector('meta[name="theme-color"]').content = '#1b2d20';
+        };
+        update();
+        // setTimeout overflows past ~24.8 days and would fire at once.
+        const left = end - Date.now();
+        if (left > 0 && left < 2147483647) window.setTimeout(update, left + 10);
+        document.addEventListener('visibilitychange', update);
+      })();
+    </script>
     <!-- Domain verification for the Meta business portfolio, the one whose pixel
          fires here. The code was issued for the previous domain; the current domain is
          verified in Meta itself (a DNS record or a new code). -->

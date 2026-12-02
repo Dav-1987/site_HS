@@ -105,6 +105,17 @@ export function uploadVideo(file) {
   }).then(asJson);
 }
 
+/** Upload a music track (mp3/m4a/ogg, max 30 MB); resolves to { url }. */
+export function uploadAudio(file) {
+  // Some systems report an .mp3 with an empty type; the server needs one.
+  const type = file.type || (/\.m4a$/i.test(file.name) ? 'audio/mp4' : 'audio/mpeg');
+  return fetch('/api/upload', {
+    method: 'POST',
+    headers: { 'content-type': type },
+    body: file,
+  }).then(asJson);
+}
+
 /** List catalog snapshots (newest first). */
 export function listVersions() {
   return fetch('/api/versions', { method: 'GET' }).then(asJson);

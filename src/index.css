@@ -510,3 +510,731 @@ html.black-friday .bf-hero {
     color: CanvasText;
   }
 }
+
+/* ─── Christmas look, variant 7 (until 7 January 2027) ───────────────────────
+   Everything below waits for html.navidad, which the schedule script in
+   index.html sets before this file loads and drops at midnight on 8 January in
+   Madrid. Photos are CSS backgrounds on purpose: a hidden block never downloads
+   them, so the page carries no Christmas weight once the season is over.
+   Palette from the owner's reference: warm beige, deep green, wine, gold. */
+
+.xmas-strip,
+.xmas-hero,
+.xmas-gifts,
+.xmas-footer-greeting,
+.xmas-footer-gifts {
+  display: none;
+}
+
+html.navidad body {
+  background: #f4e6d7;
+}
+
+html.navidad #site-shell {
+  --color-background: 244 230 215; /* #F4E6D7 warm beige */
+  --color-primary: 28 42 34; /* #1C2A22 deep green-black */
+  --color-secondary: 110 98 86; /* #6E6256, 4.7:1 on the beige */
+  --color-accent: 185 141 79; /* #B98D4F gold */
+  --color-accent-text: 122 24 34; /* #7A1822 wine, prices and accents */
+  --color-surface: 240 225 207;
+  --color-sale: 122 24 34;
+  --color-promo: 142 26 38;
+  --promo-h: 2.75rem; /* the green strip above the menu */
+  position: relative;
+  isolation: isolate;
+  font-family: 'Figtree Variable', 'Montserrat', sans-serif;
+  /* Scattered gold sparkles over the whole page, the motif of the reference. */
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='480' fill='%23bd9250'%3E%3Cpath transform='translate(169 81) scale(0.25)' opacity='0.74' d='M20 0Q20.8 17.6 25 18.6L40 20 25 21.4Q20.8 22.4 20 40 19.2 22.4 15 21.4L0 20 15 18.6Q19.2 17.6 20 0Z'/%3E%3Cpath transform='translate(52 191) scale(0.2)' opacity='0.53' d='M20 0Q20.8 17.6 25 18.6L40 20 25 21.4Q20.8 22.4 20 40 19.2 22.4 15 21.4L0 20 15 18.6Q19.2 17.6 20 0Z'/%3E%3Cpath transform='translate(286 221) scale(0.175)' opacity='0.67' d='M20 0Q20.8 17.6 25 18.6L40 20 25 21.4Q20.8 22.4 20 40 19.2 22.4 15 21.4L0 20 15 18.6Q19.2 17.6 20 0Z'/%3E%3Cpath transform='translate(302 35) scale(0.275)' opacity='0.79' d='M20 0Q20.8 17.6 25 18.6L40 20 25 21.4Q20.8 22.4 20 40 19.2 22.4 15 21.4L0 20 15 18.6Q19.2 17.6 20 0Z'/%3E%3Cpath transform='translate(27 289) scale(0.2)' opacity='0.5' d='M20 0Q20.8 17.6 25 18.6L40 20 25 21.4Q20.8 22.4 20 40 19.2 22.4 15 21.4L0 20 15 18.6Q19.2 17.6 20 0Z'/%3E%3Cpath transform='translate(161 290) scale(0.25)' opacity='0.65' d='M20 0Q20.8 17.6 25 18.6L40 20 25 21.4Q20.8 22.4 20 40 19.2 22.4 15 21.4L0 20 15 18.6Q19.2 17.6 20 0Z'/%3E%3Cpath transform='translate(320 109) scale(0.25)' opacity='0.72' d='M20 0Q20.8 17.6 25 18.6L40 20 25 21.4Q20.8 22.4 20 40 19.2 22.4 15 21.4L0 20 15 18.6Q19.2 17.6 20 0Z'/%3E%3Cpath transform='translate(242 303) scale(0.25)' opacity='0.54' d='M20 0Q20.8 17.6 25 18.6L40 20 25 21.4Q20.8 22.4 20 40 19.2 22.4 15 21.4L0 20 15 18.6Q19.2 17.6 20 0Z'/%3E%3Cpath transform='translate(96 361) scale(0.225)' opacity='0.56' d='M20 0Q20.8 17.6 25 18.6L40 20 25 21.4Q20.8 22.4 20 40 19.2 22.4 15 21.4L0 20 15 18.6Q19.2 17.6 20 0Z'/%3E%3Cpath transform='translate(377 233) scale(0.225)' opacity='0.63' d='M20 0Q20.8 17.6 25 18.6L40 20 25 21.4Q20.8 22.4 20 40 19.2 22.4 15 21.4L0 20 15 18.6Q19.2 17.6 20 0Z'/%3E%3Cpath transform='translate(164 178) scale(0.55)' opacity='0.73' d='M20 0Q20.8 17.6 25 18.6L40 20 25 21.4Q20.8 22.4 20 40 19.2 22.4 15 21.4L0 20 15 18.6Q19.2 17.6 20 0Z'/%3E%3Cpath transform='translate(39 434) scale(0.175)' opacity='0.69' d='M20 0Q20.8 17.6 25 18.6L40 20 25 21.4Q20.8 22.4 20 40 19.2 22.4 15 21.4L0 20 15 18.6Q19.2 17.6 20 0Z'/%3E%3Cpath transform='translate(37 35) scale(0.225)' opacity='0.7' d='M20 0Q20.8 17.6 25 18.6L40 20 25 21.4Q20.8 22.4 20 40 19.2 22.4 15 21.4L0 20 15 18.6Q19.2 17.6 20 0Z'/%3E%3Cpath transform='translate(224 446) scale(0.375)' opacity='0.6' d='M20 0Q20.8 17.6 25 18.6L40 20 25 21.4Q20.8 22.4 20 40 19.2 22.4 15 21.4L0 20 15 18.6Q19.2 17.6 20 0Z'/%3E%3Cpath transform='translate(94 81) scale(0.2)' opacity='0.62' d='M20 0Q20.8 17.6 25 18.6L40 20 25 21.4Q20.8 22.4 20 40 19.2 22.4 15 21.4L0 20 15 18.6Q19.2 17.6 20 0Z'/%3E%3Cpath transform='translate(339 350) scale(0.525)' opacity='0.73' d='M20 0Q20.8 17.6 25 18.6L40 20 25 21.4Q20.8 22.4 20 40 19.2 22.4 15 21.4L0 20 15 18.6Q19.2 17.6 20 0Z'/%3E%3C/svg%3E")
+      0 0 / 420px 480px,
+    #f4e6d7;
+}
+
+/* A second, offset layer of sparkles that slowly twinkles. Fixed to the
+   viewport and painted under the content (negative z inside #site-shell). */
+html.navidad #site-shell::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='380' height='440' fill='%23bd9250'%3E%3Cpath transform='translate(235 290) scale(0.325)' opacity='0.9' d='M20 0Q20.8 17.6 25 18.6L40 20 25 21.4Q20.8 22.4 20 40 19.2 22.4 15 21.4L0 20 15 18.6Q19.2 17.6 20 0Z'/%3E%3Cpath transform='translate(101 98) scale(0.325)' opacity='0.81' d='M20 0Q20.8 17.6 25 18.6L40 20 25 21.4Q20.8 22.4 20 40 19.2 22.4 15 21.4L0 20 15 18.6Q19.2 17.6 20 0Z'/%3E%3Cpath transform='translate(232 159) scale(0.175)' opacity='0.88' d='M20 0Q20.8 17.6 25 18.6L40 20 25 21.4Q20.8 22.4 20 40 19.2 22.4 15 21.4L0 20 15 18.6Q19.2 17.6 20 0Z'/%3E%3Cpath transform='translate(328 25) scale(0.25)' opacity='0.83' d='M20 0Q20.8 17.6 25 18.6L40 20 25 21.4Q20.8 22.4 20 40 19.2 22.4 15 21.4L0 20 15 18.6Q19.2 17.6 20 0Z'/%3E%3Cpath transform='translate(319 336) scale(0.175)' opacity='0.89' d='M20 0Q20.8 17.6 25 18.6L40 20 25 21.4Q20.8 22.4 20 40 19.2 22.4 15 21.4L0 20 15 18.6Q19.2 17.6 20 0Z'/%3E%3Cpath transform='translate(36 34) scale(0.15)' opacity='0.81' d='M20 0Q20.8 17.6 25 18.6L40 20 25 21.4Q20.8 22.4 20 40 19.2 22.4 15 21.4L0 20 15 18.6Q19.2 17.6 20 0Z'/%3E%3Cpath transform='translate(104 269) scale(0.175)' opacity='0.77' d='M20 0Q20.8 17.6 25 18.6L40 20 25 21.4Q20.8 22.4 20 40 19.2 22.4 15 21.4L0 20 15 18.6Q19.2 17.6 20 0Z'/%3E%3Cpath transform='translate(146 212) scale(0.175)' opacity='0.69' d='M20 0Q20.8 17.6 25 18.6L40 20 25 21.4Q20.8 22.4 20 40 19.2 22.4 15 21.4L0 20 15 18.6Q19.2 17.6 20 0Z'/%3E%3Cpath transform='translate(151 19) scale(0.15)' opacity='0.74' d='M20 0Q20.8 17.6 25 18.6L40 20 25 21.4Q20.8 22.4 20 40 19.2 22.4 15 21.4L0 20 15 18.6Q19.2 17.6 20 0Z'/%3E%3Cpath transform='translate(4 113) scale(0.175)' opacity='0.73' d='M20 0Q20.8 17.6 25 18.6L40 20 25 21.4Q20.8 22.4 20 40 19.2 22.4 15 21.4L0 20 15 18.6Q19.2 17.6 20 0Z'/%3E%3Cpath transform='translate(326 105) scale(0.2)' opacity='0.71' d='M20 0Q20.8 17.6 25 18.6L40 20 25 21.4Q20.8 22.4 20 40 19.2 22.4 15 21.4L0 20 15 18.6Q19.2 17.6 20 0Z'/%3E%3Cpath transform='translate(11 213) scale(0.15)' opacity='0.85' d='M20 0Q20.8 17.6 25 18.6L40 20 25 21.4Q20.8 22.4 20 40 19.2 22.4 15 21.4L0 20 15 18.6Q19.2 17.6 20 0Z'/%3E%3C/svg%3E")
+    130px 70px / 380px 440px;
+  opacity: 0.85;
+  animation: xmas-twinkle 4.5s ease-in-out infinite alternate;
+}
+
+@keyframes xmas-twinkle {
+  from {
+    opacity: 0.2;
+  }
+  to {
+    opacity: 0.95;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.navidad #site-shell::before {
+    animation: none;
+  }
+}
+
+@media (min-width: 1024px) {
+  html.navidad #site-shell {
+    --promo-h: 3.25rem;
+  }
+}
+
+html.navidad #site-shell .font-serif {
+  font-family: 'Newsreader Variable', Georgia, serif;
+}
+
+/* The brand name keeps its own face in the header and the footer. */
+html.navidad #site-shell .site-logo-name {
+  font-family: Oswald, sans-serif;
+  color: #8a6a2f;
+}
+
+/* Header: a deep-green strip with pine and lights, then the beige menu bar. */
+html.navidad .site-header {
+  background: #f4e6d7 !important;
+  border-bottom: 0 !important;
+  backdrop-filter: none !important;
+  box-shadow: 0 1px 0 rgb(185 141 79 / 0.25);
+}
+
+html.navidad .xmas-strip {
+  position: relative;
+  display: flex;
+  height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #1b2d20 url('/images/navidad/strip.webp') left top / auto 100% no-repeat;
+  color: #fbeee2;
+}
+
+/* Phones: the branches show at both ends, the words sit on plain green. */
+html.navidad .xmas-strip::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent 6%, #1b2d20 28% 72%, transparent 94%);
+}
+
+html.navidad .xmas-strip::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 110px;
+  background: url('/images/navidad/strip.webp') right top / auto 100% no-repeat;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 60%);
+  mask-image: linear-gradient(90deg, transparent, #000 60%);
+}
+
+html.navidad .xmas-strip p {
+  position: relative;
+  z-index: 1;
+  white-space: nowrap;
+  font:
+    400 15px/1 'Newsreader Variable',
+    Georgia,
+    serif;
+  letter-spacing: 0.01em;
+}
+
+/* Keep the language switch clear of the pine branch on the right. */
+@media (min-width: 1024px) {
+  html.navidad .site-header-row {
+    padding-right: 7.5rem;
+  }
+}
+
+html.navidad .site-header-row nav a {
+  font-family: 'Figtree Variable', sans-serif;
+  font-size: 15px;
+  letter-spacing: 0.01em;
+  text-transform: none;
+}
+
+@media (min-width: 1024px) {
+  html.navidad .xmas-strip {
+    height: 3.25rem;
+    background: #1b2d20 url('/images/navidad/strip.webp') center / cover no-repeat;
+  }
+
+  html.navidad .xmas-strip::before,
+  html.navidad .xmas-strip::after {
+    content: none;
+  }
+
+  html.navidad .xmas-strip p {
+    font-size: 17px;
+  }
+
+  html.navidad .site-header-row {
+    background: url('/images/navidad/nav.webp') center / cover no-repeat;
+  }
+}
+
+/* ─── Home hero ─── */
+html.navidad .regular-hero {
+  display: none;
+}
+
+html.navidad .xmas-hero {
+  display: block;
+  padding-top: calc(3.5rem + var(--promo-h));
+  container-type: inline-size;
+}
+
+.xmas-hero-photo {
+  height: clamp(300px, 88vw, 460px);
+  background: #e9d6bf url('/images/navidad/hero-mobile.webp') 62% 100% / cover no-repeat;
+}
+
+.xmas-hero-panel {
+  position: relative;
+  margin-top: -34px;
+  overflow: hidden;
+  padding: 54px 24px 56px;
+  border-radius: 50% 50% 0 0 / 34px 34px 0 0;
+  background: linear-gradient(160deg, #1c3324, #203727);
+  color: #fbeee2;
+}
+
+.xmas-hero-ornaments,
+.xmas-hero-spray {
+  position: absolute;
+  right: 0;
+  pointer-events: none;
+  transform: scaleX(-1);
+}
+
+.xmas-hero-ornaments {
+  top: -4px;
+  width: 128px;
+  height: 185px;
+  background: url('/images/navidad/ornaments.webp') 0 0 / 100% 100% no-repeat;
+  -webkit-mask-image: linear-gradient(90deg, #000 55%, transparent 88%);
+  mask-image: linear-gradient(90deg, #000 55%, transparent 88%);
+}
+
+.xmas-hero-spray {
+  bottom: 0;
+  width: 250px;
+  height: 223px;
+  background: url('/images/navidad/spray.webp') 0 0 / 100% 100% no-repeat;
+  -webkit-mask-image: radial-gradient(120% 120% at 0 100%, #000 45%, transparent 76%);
+  mask-image: radial-gradient(120% 120% at 0 100%, #000 45%, transparent 76%);
+}
+
+.xmas-hero-title {
+  position: relative;
+  margin: 0;
+  font:
+    340 clamp(44px, 14.6vw, 72px) / 0.98 'Newsreader Variable',
+    Georgia,
+    serif;
+  letter-spacing: -0.02em;
+}
+
+.xmas-hero-title span {
+  display: block;
+}
+
+.xmas-hero-text {
+  position: relative;
+  margin: 18px 0 0;
+  font:
+    300 18px/1.35 'Figtree Variable',
+    sans-serif;
+}
+
+.xmas-hero-cta {
+  position: relative;
+  display: inline-flex;
+  height: 54px;
+  align-items: center;
+  gap: 12px;
+  margin-top: 26px;
+  padding: 0 30px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #f6d9b2, #fbe3c4);
+  color: #141d18;
+  font:
+    400 17px 'Figtree Variable',
+    sans-serif;
+  transition: transform 0.3s ease;
+}
+
+.xmas-hero-cta:hover {
+  transform: translateY(-2px);
+}
+
+.xmas-hero-cta:focus-visible,
+.xmas-gifts-cta:focus-visible {
+  outline: 2px solid #b98d4f;
+  outline-offset: 3px;
+}
+
+.xmas-perks {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px 12px;
+  margin: 0;
+  padding: 24px;
+  list-style: none;
+  color: #141d18;
+  font:
+    400 14.5px/1.3 'Figtree Variable',
+    sans-serif;
+}
+
+.xmas-perks li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.xmas-perks svg {
+  width: 30px;
+  height: 30px;
+  flex: none;
+  color: #1c3527;
+}
+
+@media (min-width: 768px) {
+  .xmas-perks {
+    grid-template-columns: repeat(4, auto);
+    justify-content: center;
+    gap: 36px;
+  }
+}
+
+/* Desktop: the owner's picture itself, with live text where the sample had it.
+   Sizes are in cqw of the hero, so the layout keeps the picture's proportions. */
+@media (min-width: 1024px) {
+  html.navidad .xmas-hero {
+    padding-top: calc(5rem + var(--promo-h));
+  }
+
+  .xmas-hero-stage {
+    position: relative;
+    aspect-ratio: 1672 / 638;
+    background: #1c3324 url('/images/navidad/hero.webp') 0 0 / 100% 100% no-repeat;
+  }
+
+  .xmas-hero-photo,
+  .xmas-hero-ornaments,
+  .xmas-hero-spray {
+    display: none;
+  }
+
+  .xmas-hero-panel {
+    position: absolute;
+    inset: 0 auto 0 0;
+    margin: 0;
+    padding: 8.2cqw 0 0 13.3cqw;
+    border-radius: 0;
+    background: none;
+    overflow: visible;
+  }
+
+  .xmas-hero-title {
+    font-size: 6.5cqw;
+    line-height: 0.84;
+  }
+
+  .xmas-hero-text {
+    margin-top: 2.3cqw;
+    font-size: max(16px, 1.72cqw);
+    font-weight: 350;
+    line-height: 1.3;
+  }
+
+  .xmas-hero-cta {
+    height: max(48px, 3.7cqw);
+    gap: max(10px, 0.9cqw);
+    margin-top: 2.5cqw;
+    padding: 0 max(26px, 2.4cqw);
+    background: #f4dfc4;
+    font-size: max(15px, 1.2cqw);
+  }
+
+  .xmas-perks {
+    height: 8.13cqw;
+    align-items: center;
+    gap: 0;
+    padding: 0;
+    background: url('/images/navidad/perks.webp') 0 0 / 100% 100% no-repeat;
+    font-size: max(14px, 1.2cqw);
+  }
+
+  .xmas-perks li {
+    gap: 1.3cqw;
+    padding: 0 3.4cqw;
+  }
+
+  .xmas-perks li + li {
+    border-left: 1px solid rgb(20 29 24 / 0.7);
+    height: 3.3cqw;
+  }
+
+  .xmas-perks svg {
+    width: max(28px, 2.6cqw);
+    height: max(28px, 2.6cqw);
+  }
+}
+
+/* ─── Section headings: serif title between gold rules, a sparkle beneath ─── */
+html.navidad .section-title {
+  font-size: clamp(2.25rem, 3.6vw, 3.25rem);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+html.navidad .section-head:not(.has-action) {
+  align-items: center;
+  text-align: center;
+}
+
+html.navidad .section-head:not(.has-action) .section-head-copy {
+  width: 100%;
+  max-width: none;
+}
+
+html.navidad .section-head:not(.has-action) .section-title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(16px, 3vw, 34px);
+}
+
+html.navidad .section-head:not(.has-action) .section-title::before,
+html.navidad .section-head:not(.has-action) .section-title::after {
+  content: '';
+  height: 1px;
+  min-width: 24px;
+  flex: 1 1 0;
+  background: linear-gradient(90deg, transparent, #c39b62);
+}
+
+html.navidad .section-head:not(.has-action) .section-title::after {
+  background: linear-gradient(90deg, #c39b62, transparent);
+}
+
+html.navidad .section-head:not(.has-action) .section-head-copy::after {
+  content: '';
+  display: block;
+  width: 22px;
+  height: 22px;
+  margin: 12px auto 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' fill='%23bd9250'%3E%3Cpath transform='translate(0 0) scale(1.0)' opacity='1' d='M20 0Q20.8 17.6 25 18.6L40 20 25 21.4Q20.8 22.4 20 40 19.2 22.4 15 21.4L0 20 15 18.6Q19.2 17.6 20 0Z'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+}
+
+/* ─── Product tiles ─── */
+html.navidad #site-shell article.group > div:first-child {
+  border-radius: 12px;
+}
+
+html.navidad #site-shell .bf-new-price {
+  font-family: 'Figtree Variable', sans-serif;
+  font-weight: 600;
+}
+
+html.navidad #site-shell .bg-sale {
+  border-radius: 999px;
+}
+
+/* ─── «Ideas de regalo» banner above the footer ─── */
+html.navidad .xmas-gifts {
+  position: relative;
+  display: block;
+  height: 470px;
+  margin: 0 24px 60px;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 16px;
+  background: linear-gradient(100deg, #f7eadb 30%, #e9cfae 70%, #d9b48a);
+}
+
+.xmas-gifts-copy {
+  position: absolute;
+  z-index: 6;
+  top: 30px;
+  right: 24px;
+  left: 24px;
+  color: #26231f;
+}
+
+.xmas-gifts-copy h2 {
+  margin: 0;
+  font:
+    400 34px/1.12 'Newsreader Variable',
+    Georgia,
+    serif;
+}
+
+.xmas-gifts-copy p {
+  margin: 14px 0 0;
+  font:
+    400 15px/1.4 'Figtree Variable',
+    sans-serif;
+}
+
+.xmas-gifts-cta {
+  display: inline-flex;
+  height: 52px;
+  align-items: center;
+  gap: 10px;
+  margin-top: 24px;
+  padding: 0 30px;
+  border-radius: 999px;
+  background: #1c3527;
+  color: #fdf6ea;
+  font:
+    500 16px 'Figtree Variable',
+    sans-serif;
+  transition: transform 0.3s ease;
+}
+
+.xmas-gifts-cta:hover {
+  transform: translateY(-2px);
+}
+
+.xmas-gifts-art {
+  position: absolute;
+  pointer-events: none;
+  background: 0 0 / 100% 100% no-repeat;
+}
+
+.xmas-gifts-b1 {
+  right: -60px;
+  bottom: 30px;
+  width: 320px;
+  height: 264px;
+  background-image: url('/images/navidad/spray-c.webp');
+  transform: scaleX(-1);
+  filter: brightness(0.86) contrast(1.1);
+  -webkit-mask-image: linear-gradient(transparent, #000 30%);
+  mask-image: linear-gradient(transparent, #000 30%);
+}
+
+.xmas-gifts-b2 {
+  right: 170px;
+  bottom: -40px;
+  width: 260px;
+  height: 192px;
+  background-image: url('/images/navidad/spray-b.webp');
+  transform: scaleX(-1);
+  filter: brightness(0.92) contrast(1.1);
+}
+
+.xmas-gifts-b3 {
+  right: -40px;
+  bottom: -50px;
+  width: 240px;
+  height: 177px;
+  background-image: url('/images/navidad/spray-b.webp');
+  transform: scaleX(-1) rotate(-8deg);
+  filter: brightness(0.8) contrast(1.1);
+}
+
+.xmas-gifts-b4 {
+  z-index: 3;
+  right: 6px;
+  bottom: -20px;
+  width: 330px;
+  height: 220px;
+  background-image: url('/images/navidad/gifts-green.webp');
+}
+
+.xmas-gifts-bokeh,
+.xmas-gifts-spark {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  html.navidad .xmas-gifts {
+    margin: 10px 48px 80px;
+  }
+}
+
+@media (min-width: 1024px) {
+  html.navidad .xmas-gifts {
+    height: 350px;
+    margin: 10px 80px 96px;
+  }
+
+  .xmas-gifts-copy {
+    top: 50%;
+    right: auto;
+    left: 72px;
+    transform: translateY(-50%);
+  }
+
+  .xmas-gifts-copy h2 {
+    font-size: 46px;
+  }
+
+  .xmas-gifts-copy p {
+    font-size: 18px;
+  }
+
+  .xmas-gifts-b1 {
+    top: -90px;
+    right: -30px;
+    bottom: auto;
+    width: 620px;
+    height: 512px;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .xmas-gifts-b2 {
+    right: 370px;
+    bottom: -60px;
+    width: 430px;
+    height: 317px;
+  }
+
+  .xmas-gifts-b3 {
+    right: -50px;
+    bottom: -90px;
+    width: 420px;
+    height: 310px;
+  }
+
+  .xmas-gifts-b4 {
+    right: 90px;
+    bottom: -34px;
+    width: 500px;
+    height: 333px;
+  }
+
+  .xmas-gifts-bokeh {
+    position: absolute;
+    z-index: 2;
+    display: block;
+    inset: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(circle at 60% 30%, rgb(255 236 190 / 0.95) 0 4px, transparent 16px),
+      radial-gradient(circle at 68% 55%, rgb(255 226 170 / 0.9) 0 3px, transparent 13px),
+      radial-gradient(circle at 80% 22%, rgb(255 236 190 / 0.95) 0 4px, transparent 18px),
+      radial-gradient(circle at 90% 60%, rgb(255 226 170 / 0.9) 0 4px, transparent 16px),
+      radial-gradient(circle at 74% 80%, rgb(255 226 170 / 0.9) 0 3px, transparent 14px);
+  }
+
+  .xmas-gifts-spark {
+    position: absolute;
+    z-index: 5;
+    display: block;
+    color: #c9a15e;
+    pointer-events: none;
+  }
+
+  .xmas-gifts-spark-1 {
+    top: 24%;
+    left: 39%;
+    width: 44px;
+  }
+
+  .xmas-gifts-spark-2 {
+    top: 12%;
+    left: 36%;
+    width: 22px;
+  }
+
+  .xmas-gifts-spark-3 {
+    top: 62%;
+    left: 44%;
+    width: 18px;
+  }
+}
+
+/* ─── Footer: deep green, light text, «Feliz Navidad» in gold script ─── */
+html.navidad #site-shell .site-footer {
+  --color-background: 30 54 41;
+  --color-primary: 251 243 230;
+  --color-secondary: 214 208 192;
+  --color-accent-text: 233 207 156;
+  border-top: 0;
+  background: rgb(30 54 41);
+}
+
+html.navidad #site-shell .site-footer img[src='/logo-makeup.png'] {
+  filter: brightness(0) invert(1);
+}
+
+html.navidad #site-shell .site-footer .site-logo-name {
+  color: #e0bd83;
+}
+
+html.navidad .xmas-footer-greeting {
+  display: block;
+  margin-top: 28px;
+  color: #e0bd83;
+  font:
+    400 52px/1 Allura,
+    cursive;
+}
+
+@media (min-width: 1024px) {
+  html.navidad .xmas-footer-gifts {
+    display: block;
+    width: 300px;
+    height: 200px;
+    margin: -24px 0 0 170px;
+    background: url('/images/navidad/gifts-green.webp') 0 0 / 100% 100% no-repeat;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xmas-hero-cta,
+  .xmas-gifts-cta {
+    transition: none;
+  }
+}
+
+/* Music button: three bars bounce while the music plays. */
+.music-bars span {
+  display: block;
+  width: 3px;
+  height: 100%;
+  border-radius: 2px;
+  background: currentColor;
+  transform-origin: bottom;
+  animation: music-bar 0.9s ease-in-out infinite alternate;
+}
+
+.music-bars span:nth-child(2) {
+  animation-delay: -0.3s;
+}
+
+.music-bars span:nth-child(3) {
+  animation-delay: -0.6s;
+}
+
+@keyframes music-bar {
+  from {
+    transform: scaleY(0.3);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .music-bars span {
+    animation: none;
+  }
+
+  .music-bars span:nth-child(2) {
+    transform: scaleY(0.6);
+  }
+}

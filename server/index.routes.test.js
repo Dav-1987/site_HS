@@ -8,7 +8,7 @@
 // Only routes that need neither the database nor a built dist/ are exercised
 // here; the rest are checked against the live site after deploy.
 import { describe, it, expect, beforeAll, afterAll, vi } from 'vitest';
-import app from './index.js';
+import app, { extractSettingsKeys } from './index.js';
 
 let server;
 let base;
@@ -173,5 +173,15 @@ describe('unauthenticated reads', () => {
     // It reads the server's access log: visitors' addresses and pages.
     const res = await get('/api/orders/1/visit');
     expect(res.status).toBe(401);
+  });
+});
+
+describe('upload cleanup', () => {
+  it('keeps the site music track out of the hourly sweep', () => {
+    // A file missing from this set is deleted about two days after upload.
+    const keys = extractSettingsKeys({
+      music: { src: '/uploads/0123456789abcdef0123456789abcdef.mp3' },
+    });
+    expect(keys.has('0123456789abcdef0123456789abcdef.mp3')).toBe(true);
   });
 });

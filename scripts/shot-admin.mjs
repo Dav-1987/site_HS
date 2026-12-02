@@ -407,6 +407,17 @@ async function main() {
   report.push(await measure('11-nav-settings'));
   await clickByText('Навигация на главной');
 
+  await clickByText('Музыка на сайте');
+  await page.evaluate(() =>
+    [...document.querySelectorAll('section')]
+      .find((section) => section.querySelector('h2')?.textContent.includes('Музыка на сайте'))
+      ?.scrollIntoView({ block: 'start' }),
+  );
+  await settle(400);
+  await shot('11a-music');
+  report.push(await measure('11a-music'));
+  await clickByText('Музыка на сайте');
+
   await clickByText('Каталог на главной');
   await page.evaluate(() =>
     document

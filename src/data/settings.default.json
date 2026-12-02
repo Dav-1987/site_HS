@@ -85,5 +85,11 @@
     "heroPromo": true,
     "reviews": false,
     "reviewsHome": true
+  },
+  "music": {
+    "enabled": true,
+    "src": "/uploads/392d5dc27448805073f30336dfe1a03a.mp3",
+    "volume": 40,
+    "loop": true
   }
 }
