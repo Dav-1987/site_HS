@@ -6,7 +6,7 @@ import { BTN_GHOST, BTN_PANEL_ICON } from '../ui.js';
 import { giftHint } from '../hints.js';
 import { applyUpdate } from '../update.js';
 import SidePanel from './SidePanel.jsx';
-import { Chevron, CloseIcon } from './PanelIcons.jsx';
+import { Chevron, CloseIcon, ExpandIcon } from './PanelIcons.jsx';
 import Switch from './Switch.jsx';
 import VisibilitySelect, { VisibilityNote } from './VisibilitySelect.jsx';
 import { StockNote } from './StockToggle.jsx';
@@ -60,6 +60,11 @@ export default function ProductPanel({
   siteLink,
   allProducts,
   sheet,
+  // On the whole page rather than beside the list (see CatalogSection).
+  fullPage = false,
+  // `{ href, state }` to the other view — beside the list ⇄ the whole page —
+  // or null where there is none (a phone's sheet already fills the screen).
+  switchView = null,
   prev,
   next,
   onClose,
@@ -112,6 +117,17 @@ export default function ProductPanel({
           </button>
         </div>
       </div>
+      {switchView && (
+        <Link
+          to={switchView.href}
+          replace
+          state={switchView.state}
+          className="mt-3 inline-flex min-h-11 items-center gap-2 text-sm underline underline-offset-4 hover:text-accent-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent sm:min-h-0"
+        >
+          <ExpandIcon collapse={fullPage} />
+          {fullPage ? 'Вернуться к списку товаров' : 'Открыть на всю страницу'}
+        </Link>
+      )}
     </div>
   );
 
@@ -209,7 +225,7 @@ export default function ProductPanel({
         role="tabpanel"
         id={`${titleId}-panel`}
         aria-labelledby={`${titleId}-tab-${tab}`}
-        className="px-4 py-6 sm:px-6"
+        className={`px-4 py-6 sm:px-6 ${fullPage ? 'max-w-5xl' : ''}`}
       >
         {tab === 'main' && (
           <MainTab
