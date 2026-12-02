@@ -326,6 +326,22 @@ async function main() {
   await shot('04-product-open');
   report.push(await measure('04-product-open'));
 
+  // Beside the list only (a phone's sheet already fills the screen): the same
+  // product on the whole page, then back.
+  const clickLink = (text) =>
+    page.evaluate((t) => {
+      const el = [...document.querySelectorAll('a')].find((a) => a.innerText.includes(t));
+      el?.click();
+      return Boolean(el);
+    }, text);
+  if (await clickLink('Открыть на всю страницу')) {
+    await settle(700);
+    await shot('04b-product-full-page');
+    report.push(await measure('04b-product-full-page'));
+    await clickLink('Вернуться к списку товаров');
+    await settle(600);
+  }
+
   await clickTab('Фото и видео');
   await settle(600);
   await shot('05-photos');

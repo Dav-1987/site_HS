@@ -77,6 +77,26 @@ describe('ProductPanel — frame', () => {
     expect(onClose).toHaveBeenCalledTimes(2);
   });
 
+  it('offers the whole page beside the list, and the way back from it', () => {
+    renderPanel(product(), { sheet: false, switchView: { href: '?product=M-05&page=1' } });
+    expect(screen.getByRole('link', { name: 'Открыть на всю страницу' }).getAttribute('href')).toBe(
+      '/?product=M-05&page=1',
+    );
+  });
+
+  it('on the whole page, offers the way back to the list', () => {
+    renderPanel(product(), { sheet: false, fullPage: true, switchView: { href: '?product=M-05' } });
+    expect(
+      screen.getByRole('link', { name: 'Вернуться к списку товаров' }).getAttribute('href'),
+    ).toBe('/?product=M-05');
+    expect(screen.queryByRole('link', { name: 'Открыть на всю страницу' })).toBeNull();
+  });
+
+  it('has no whole-page link where the sheet already fills the screen', () => {
+    renderPanel();
+    expect(screen.queryByRole('link', { name: 'Открыть на всю страницу' })).toBeNull();
+  });
+
   it('steps to the neighbours, and stops at the ends', () => {
     renderPanel(product(), { next: { href: '?product=B', label: 'B-01' } });
     expect(screen.getByRole('link', { name: 'Следующий товар: B-01' }).getAttribute('href')).toBe(

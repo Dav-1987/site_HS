@@ -16,8 +16,9 @@ import SectionPending from './SectionPending.jsx';
 
 // What the list shows lives in the address — `?cat=` category (`*` = all),
 // `q=` search, `f=` filters, `product=` the open product, `edit=category` the
-// open category settings — so a reload keeps it, a product can be linked to,
-// and the browser's Back closes what was just opened.
+// open category settings, `page=1` the open product on the whole page instead
+// of beside the list — so a reload keeps it, a product can be linked to, and
+// the browser's Back closes what was just opened.
 const ALL = '*';
 // The select's value while a search is on: a search looks through every
 // category (catalogView.js), so no single one is "selected" then.
@@ -83,6 +84,9 @@ export default function CatalogSection() {
   const productId = params.get('product');
   const open = productId ? findProduct(categories, productId) : null;
   const editingCategory = params.get('edit') === 'category' && category && !open;
+  // The product on the whole page, the list out of sight — for long edits on
+  // a laptop, where the column beside the list is too narrow to write in.
+  const fullPage = Boolean(open) && params.get('page') === '1';
   const panelOpen = Boolean(open || editingCategory);
   const layout = phone ? 'phone' : panelOpen && !sheet ? 'split' : 'full';
 
@@ -99,14 +103,16 @@ export default function CatalogSection() {
   // A view change starts a new selection: what was ticked is out of sight.
   const changeView = (changes) => {
     setSelected(new Set());
-    setParams(withParams({ ...changes, product: null, edit: null }), { replace: true });
+    setParams(withParams({ ...changes, product: null, edit: null, page: null }), {
+      replace: true,
+    });
   };
   const openPanel = (changes) =>
     navigate({ search: `?${withParams(changes)}` }, { state: { fromList: true } });
   const closePanel = () => {
     // Opened from this list: going back is closing, and keeps Back honest.
     if (location.state?.fromList) navigate(-1);
-    else setParams(withParams({ product: null, edit: null }), { replace: true });
+    else setParams(withParams({ product: null, edit: null, page: null }), { replace: true });
   };
   const toggleFilter = (key) =>
     changeView({
@@ -186,7 +192,17 @@ export default function CatalogSection() {
       gift={giftFor(open.product, open.category)}
       siteLink={siteLinkFor(open.product, open.category)}
       allProducts={allProducts}
-      sheet={sheet}
+      sheet={sheet && !fullPage}
+      fullPage={fullPage}
+      // Replacing the entry, not adding one: Back from either view goes to
+      // where the product was opened from, as closing does.
+      switchView={
+        fullPage
+          ? { href: `?${withParams({ page: null })}`, state: location.state }
+          : sheet
+            ? null
+            : { href: `?${withParams({ page: '1' })}`, state: location.state }
+      }
       prev={neighbour(at - 1)}
       next={neighbour(at + 1)}
       onClose={closePanel}
@@ -228,6 +244,8 @@ export default function CatalogSection() {
       }}
     />
   ) : null;
+
+  if (fullPage) return panel;
 
   return (
     <div className="space-y-5">

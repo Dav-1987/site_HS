@@ -200,6 +200,32 @@ describe('CatalogSection — the product panel', () => {
     expect(location.search).toBe('');
   });
 
+  it('shows the product on the whole page, without the list, and goes back to it', async () => {
+    render(
+      <MemoryRouter initialEntries={['/admin/catalog?cat=tocadores&product=L-06&page=1']}>
+        <Routes>
+          <Route
+            path="/admin/*"
+            element={
+              <>
+                <AdminRoutes onLogout={() => {}} />
+                <Probe />
+              </>
+            }
+          />
+        </Routes>
+      </MemoryRouter>,
+    );
+    const back = await screen.findByRole('link', { name: 'Вернуться к списку товаров' });
+    expect(screen.getByRole('heading', { name: 'Tocador Doble Cajonera' })).toBeTruthy();
+    expect(screen.queryByRole('combobox', { name: /^Категория/ })).toBeNull();
+    expect(document.getElementById('catalog-list-heading')).toBeNull();
+
+    fireEvent.click(back);
+    await screen.findByRole('combobox', { name: /^Категория/ });
+    expect(location.search).toBe('?cat=tocadores&product=L-06');
+  });
+
   it('opens the product the address names, even in another category', async () => {
     await openCatalog('?product=E-01');
     expect(screen.getByRole('dialog', { name: 'Estantería Roble' })).toBeTruthy();
