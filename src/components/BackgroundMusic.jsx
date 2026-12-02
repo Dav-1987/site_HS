@@ -10,9 +10,12 @@ export const MUSIC_PREF_KEY = 'mm-music';
 // next page load (the schedule in index.html works the same way).
 const MAX_TIMER = 2147483647;
 
-// Anything that counts as a user gesture for the browser's autoplay rule.
-// Scrolling does not, so a visitor who only scrolls hears nothing.
-const GESTURES = ['pointerdown', 'keydown', 'touchend'];
+// Events that may carry the user activation the autoplay rule asks for. Which
+// one does depends on the device: a mouse press counts at pointerdown, but a
+// finger only when it lifts (pointerup / touchend / click) — a phone's
+// pointerdown comes too early and its play() is refused. So every one of them
+// gets a try until the music actually starts. Scrolling counts in no browser.
+const GESTURES = ['pointerdown', 'pointerup', 'touchend', 'click', 'keydown'];
 
 function readPref() {
   try {
@@ -35,7 +38,8 @@ function writePref(value) {
  *
  * Browsers refuse audible autoplay until the visitor has interacted with the
  * page, so it first tries to start on its own (allowed on some returning
- * visits) and otherwise starts on the first click, tap or key press anywhere.
+ * visits) and otherwise starts on the first click, tap or key press anywhere
+ * that the browser accepts (on a phone, the lifting of the finger).
  * The round button in the corner mutes and unmutes it; muting is remembered.
  * Rendered only after hydration — the static HTML never carries it.
  */
@@ -77,7 +81,8 @@ export default function BackgroundMusic() {
     if (audioRef.current) audioRef.current.volume = volume;
   }, [volume, active]);
 
-  // Start: right away if the browser allows it, else on the first gesture.
+  // Start: right away if the browser allows it, else on the first gesture the
+  // browser accepts. A refused try leaves the listeners in place for the next.
   useEffect(() => {
     if (!active || readPref() === 'off') return undefined;
     let cancelled = false;
@@ -88,8 +93,18 @@ export default function BackgroundMusic() {
       // The music button handles its own click; starting here as well would
       // make that click switch the music straight back off.
       if (buttonRef.current?.contains(event.target)) return;
-      detach();
-      if (!cancelled && readPref() !== 'off') play();
+      const audio = audioRef.current;
+      // Muted by the visitor, or already playing (the button started it).
+      if (readPref() === 'off' || (audio && !audio.paused)) {
+        detach();
+        return;
+      }
+      // No guard against overlapping tries: one tap sends its events within
+      // milliseconds, before a refusal comes back, and the one the browser
+      // accepts may be the last of them. A second play() is harmless.
+      play().then((ok) => {
+        if (ok || cancelled) detach();
+      });
     }
     play().then((ok) => {
       if (!ok && !cancelled) {

@@ -13,13 +13,16 @@ const OFF = 'Silenciar la música';
 // jsdom has no media playback: play() and pause() are stubbed per test, and
 // they fire the same play/pause events a browser would.
 let allowAutoplay;
+// Whether the browser counts the event being handled as a user activation.
+let activated;
 let playSpy;
 
 beforeEach(() => {
   window.localStorage.removeItem(MUSIC_PREF_KEY);
   allowAutoplay = false;
+  activated = false;
   playSpy = vi.spyOn(window.HTMLMediaElement.prototype, 'play').mockImplementation(function play() {
-    if (!allowAutoplay && !navigator.userActivation?.isActive && !this.dataset.gesture) {
+    if (!allowAutoplay && !activated && !this.dataset.gesture) {
       return Promise.reject(new DOMException('blocked', 'NotAllowedError'));
     }
     Object.defineProperty(this, 'paused', { configurable: true, value: false });
@@ -126,6 +129,50 @@ describe('BackgroundMusic', () => {
     await renderMusic({ src: '' });
     expect(screen.queryByRole('button', { name: ON })).toBeNull();
     expect(document.querySelector('audio')).toBeNull();
+  });
+
+  it('on a phone: refused as the finger lands, starts when it lifts', async () => {
+    await renderMusic();
+    // A finger's pointerdown carries no activation yet: the try is refused…
+    await act(async () => {
+      fireEvent.pointerDown(document.body, { pointerType: 'touch' });
+    });
+    expect(screen.getByRole('button', { name: ON })).toBeTruthy();
+    // …and the lift of the same tap is the one the browser accepts.
+    activated = true;
+    await act(async () => {
+      fireEvent.pointerUp(document.body, { pointerType: 'touch' });
+    });
+    expect(screen.getByRole('button', { name: OFF })).toBeTruthy();
+  });
+
+  it('keeps trying after a refused tap, then stops listening once it plays', async () => {
+    await renderMusic();
+    for (const fire of [fireEvent.touchEnd, fireEvent.click]) {
+      await act(async () => {
+        fire(document.body);
+      });
+    }
+    expect(screen.getByRole('button', { name: ON })).toBeTruthy();
+    activated = true;
+    await act(async () => {
+      fireEvent.click(document.body);
+    });
+    expect(screen.getByRole('button', { name: OFF })).toBeTruthy();
+    playSpy.mockClear();
+    await act(async () => {
+      fireEvent.click(document.body);
+    });
+    expect(playSpy).not.toHaveBeenCalled();
+  });
+
+  it('a scroll alone does not start it', async () => {
+    await renderMusic();
+    await act(async () => {
+      fireEvent.scroll(window);
+      fireEvent.wheel(document.body);
+    });
+    expect(screen.getByRole('button', { name: ON })).toBeTruthy();
   });
 
   it('is gone after 7 January', async () => {
