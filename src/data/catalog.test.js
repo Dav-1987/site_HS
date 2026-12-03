@@ -10,6 +10,7 @@ import {
   productMirrorSize,
   productShelvesSize,
   showsBulbsBadge,
+  hasFreeBulbs,
   showsDiscountBadge,
   computeFeatured,
   computeRelated,
@@ -163,6 +164,21 @@ describe('showsDiscountBadge', () => {
 
   it('never shows a badge on a product that is not on sale', () => {
     expect(productDiscount({ price: 700, showDiscountBadge: true }).badge).toBe(false);
+  });
+});
+
+describe('hasFreeBulbs', () => {
+  // The order dialog repeats the bulbs offer wherever the product page makes
+  // it: in the perk tile or on the photo badge, whichever says it.
+  it('is true when either the perk or the badge offers the bulbs', () => {
+    expect(hasFreeBulbs({ perks: 'bulbs' })).toBe(true);
+    expect(hasFreeBulbs({ perks: 'bulbs', showBulbsBadge: false })).toBe(true);
+    expect(hasFreeBulbs({ perks: 'quality', showBulbsBadge: true })).toBe(true);
+  });
+
+  it('is false when neither does', () => {
+    expect(hasFreeBulbs({ perks: 'led' })).toBe(false);
+    expect(hasFreeBulbs({})).toBe(false);
   });
 });
 

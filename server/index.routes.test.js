@@ -184,4 +184,15 @@ describe('upload cleanup', () => {
     });
     expect(keys.has('0123456789abcdef0123456789abcdef.mp3')).toBe(true);
   });
+
+  it('keeps both Christmas hero photos out of the hourly sweep', () => {
+    const keys = extractSettingsKeys({
+      navidadHero: {
+        image: '/uploads/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.jpg',
+        imageMobile: '/uploads/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.jpg',
+      },
+    });
+    expect(keys.has('aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.jpg')).toBe(true);
+    expect(keys.has('bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.jpg')).toBe(true);
+  });
 });

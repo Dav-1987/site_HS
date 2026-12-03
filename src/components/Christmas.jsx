@@ -1,30 +1,12 @@
-import { Link } from './LocalizedLink.jsx';
 import { useLanguage } from '../i18n/LanguageContext.jsx';
+import { useSettings } from '../settings/SettingsContext.jsx';
+import { resolveImage } from '../data/catalog.js';
 
 // Рождественское оформление, вариант 7. Разметка лежит в HTML всегда, а видна
 // только под классом `navidad` на <html> (его ставит скрипт в index.html до
 // 8 января 2027) — так статический HTML не расходится с тем, что дорисует React.
 // Картинки подключены фоном в CSS, а не <img>: фон скрытого блока браузер не
 // скачивает, поэтому после праздников страница не тянет лишних килобайт.
-
-const PERK_ICONS = {
-  delivery: (
-    <>
-      <path d="M2 6h12v11H2zM14 10h4.5l3.5 4v3h-8z" />
-      <circle cx="6.5" cy="18.5" r="2" />
-      <circle cx="17.5" cy="18.5" r="2" />
-    </>
-  ),
-  made: <path d="M6 3h12l4 6-10 12L2 9zM2 9h20M9 3l-2 6 5 12 5-12-2-6" />,
-  assembly: (
-    <path d="M14.7 6.3a4 4 0 0 0 5 5L22 9.5a6 6 0 0 1-8 6.5l-6.3 6.3a2.1 2.1 0 0 1-3-3L11 13a6 6 0 0 1 6.5-8z" />
-  ),
-  care: (
-    <path d="M4 14v-2a8 8 0 0 1 16 0v2M4 14a2 2 0 0 1 2-2h1v6H6a2 2 0 0 1-2-2zM20 14a2 2 0 0 0-2-2h-1v6h1a2 2 0 0 0 2-2zM18 18c0 2-2 3-5 3" />
-  ),
-};
-
-const PERKS = ['delivery', 'made', 'assembly', 'care'];
 
 /** Four-pointed gold sparkle, the motif the whole look repeats. */
 export function Sparkle({ className = '', style }) {
@@ -38,36 +20,32 @@ export function Sparkle({ className = '', style }) {
   );
 }
 
-function Perks() {
-  const { t } = useLanguage();
-  return (
-    <ul className="xmas-perks">
-      {PERKS.map((key) => (
-        <li key={key}>
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          >
-            {PERK_ICONS[key]}
-          </svg>
-          {t(`navidad.perk.${key}`)}
-        </li>
-      ))}
-    </ul>
-  );
+/**
+ * The owner's own photo of the dressing table, when one is set in /admin
+ * (settings.navidadHero). It goes *under* the look: on a computer the green
+ * panel and the tree with its gifts are separate transparent layers cut from
+ * the original picture (hero-panel.webp, hero-tree.webp), so only the room
+ * between them changes; on a phone the tree stands over the right of the photo.
+ * With no photo set the hero is the original picture, untouched.
+ */
+function heroPhotoStyle(hero) {
+  if (!hero?.image) return undefined;
+  return {
+    '--xmas-photo': `url("${resolveImage(hero.image, 1600)}")`,
+    '--xmas-photo-m': `url("${resolveImage(hero.imageMobile || hero.image, 800)}")`,
+  };
 }
 
 export function ChristmasHero() {
   const { t } = useLanguage();
+  const { settings } = useSettings();
+  const photoStyle = heroPhotoStyle(settings.navidadHero);
   return (
     <section className="xmas-hero">
-      <div className="xmas-hero-stage">
-        <div className="xmas-hero-photo" role="img" aria-label={t('navidad.photoAlt')} />
+      <div className={`xmas-hero-stage ${photoStyle ? 'xmas-hero-custom' : ''}`} style={photoStyle}>
+        <div className="xmas-hero-photo" role="img" aria-label={t('navidad.photoAlt')}>
+          {photoStyle && <span aria-hidden="true" className="xmas-hero-tree" />}
+        </div>
         <div className="xmas-hero-panel">
           <span aria-hidden="true" className="xmas-hero-ornaments" />
           <span aria-hidden="true" className="xmas-hero-spray" />
@@ -78,12 +56,8 @@ export function ChristmasHero() {
             {t('navidad.subtitle.1')} <br />
             {t('navidad.subtitle.2')}
           </p>
-          <Link to="/catalogo" className="xmas-hero-cta">
-            {t('navidad.cta')} <span aria-hidden="true">→</span>
-          </Link>
         </div>
       </div>
-      <Perks />
     </section>
   );
 }
@@ -98,9 +72,6 @@ export function ChristmasGifts() {
           {t('navidad.gifts.title.2')}
         </h2>
         <p>{t('navidad.gifts.text')}</p>
-        <Link to="/catalogo" className="xmas-gifts-cta">
-          {t('navidad.gifts.cta')} <span aria-hidden="true">→</span>
-        </Link>
       </div>
       <span aria-hidden="true" className="xmas-gifts-bokeh" />
       <span aria-hidden="true" className="xmas-gifts-art xmas-gifts-b1" />

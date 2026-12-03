@@ -192,7 +192,7 @@ try {
 
       await page.evaluate(() => {
         const orderButton = Array.from(document.querySelectorAll('button')).find((button) =>
-          button.textContent.includes('PEDIR AHORA'),
+          button.textContent.includes('RESERVE AHORA'),
         );
         orderButton?.click();
       });
