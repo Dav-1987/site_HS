@@ -12,7 +12,10 @@ export default function HeroSettingsEditor({ settings, onChange }) {
       ...s,
       blackFridayHero: { ...s.blackFridayHero, ...patch },
     }));
+  const setNavidadHero = (patch) =>
+    onChange((s) => ({ ...s, navidadHero: { ...s.navidadHero, ...patch } }));
   const { hero } = settings;
+  const navidadHero = settings.navidadHero ?? { image: '', imageMobile: '' };
   const summary = hero.video ? 'видео' : hero.image ? 'фото' : 'не задан';
 
   return (
@@ -42,6 +45,31 @@ export default function HeroSettingsEditor({ settings, onChange }) {
           label="Фоновое видео (заменяет фото если загружено)"
           value={hero.video}
           onChange={(v) => setHero({ video: v })}
+        />
+      </Collapsible>
+      <Collapsible
+        title="Рождество — фото стола на главном экране"
+        summary={navidadHero.image ? 'своё фото' : 'исходное фото'}
+      >
+        <p className="mb-4 text-xs leading-relaxed text-primary/75">
+          Меняется только фото комнаты со столом. Зелёная панель с текстом, ёлка, подарки и гирлянды
+          остаются поверх него. Пустое поле — исходная рождественская картинка.
+        </p>
+        <ImageField
+          label="Фото стола для ПК"
+          value={navidadHero.image}
+          onChange={(v) => setNavidadHero({ image: v })}
+          frames={[['16 / 9', 'ПК']]}
+          spec={IMAGE_SPECS.navidadHero}
+          hint="Рекомендуем 1920 × 1080 px (16:9), JPG/WebP, до 5 МБ. Стол держите в центре кадра: правую пятую часть закроет ёлка, левый нижний угол — край зелёной панели."
+        />
+        <ImageField
+          label="Фото стола для мобильных"
+          value={navidadHero.imageMobile}
+          onChange={(v) => setNavidadHero({ imageMobile: v })}
+          frames={[['8 / 7', 'Телефон']]}
+          spec={IMAGE_SPECS.navidadHeroMobile}
+          hint="Рекомендуем 1200 × 1050 px (8:7), JPG/WebP, до 5 МБ. Стол держите в левой и центральной части: правую треть закроет ёлка. Пустое поле — берётся фото для ПК."
         />
       </Collapsible>
       <Collapsible title="Black Friday — главный экран" summary="до 30 ноября">

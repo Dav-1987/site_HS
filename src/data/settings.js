@@ -220,6 +220,10 @@ export function sanitizeMusic(m) {
   };
 }
 
+function cleanUrl(value) {
+  return typeof value === 'string' ? value.trim() : '';
+}
+
 export function mergeSettings(input) {
   const image = input?.hero?.image;
   const imageMobile = input?.hero?.imageMobile;
@@ -239,6 +243,12 @@ export function mergeSettings(input) {
         typeof input?.blackFridayHero?.imageMobile === 'string'
           ? input.blackFridayHero.imageMobile.trim()
           : '',
+    },
+    // The photo of the dressing table in the Christmas hero. Empty keeps the
+    // picture the look was drawn with (see ChristmasHero).
+    navidadHero: {
+      image: cleanUrl(input?.navidadHero?.image),
+      imageMobile: cleanUrl(input?.navidadHero?.imageMobile),
     },
     featured: sanitizeFeatured(input?.featured),
     featuredCards: sanitizeFeaturedCards(input?.featuredCards),

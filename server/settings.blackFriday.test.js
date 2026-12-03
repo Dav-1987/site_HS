@@ -16,4 +16,15 @@ describe('server Black Friday settings', () => {
       }).blackFridayHero,
     ).toEqual({ image: '/uploads/desktop.jpg', imageMobile: '/uploads/mobile.jpg' });
   });
+
+  // The server's merge is a whitelist too: a field it does not copy is dropped
+  // on every save, and the photo chosen in /admin silently disappears.
+  it('keeps the Christmas hero photos through the save normalization', () => {
+    expect(mergeSettings({}).navidadHero).toEqual({ image: '', imageMobile: '' });
+    expect(
+      mergeSettings({
+        navidadHero: { image: ' /uploads/table.jpg ', imageMobile: ' /uploads/table-m.jpg ' },
+      }).navidadHero,
+    ).toEqual({ image: '/uploads/table.jpg', imageMobile: '/uploads/table-m.jpg' });
+  });
 });

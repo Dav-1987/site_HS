@@ -733,12 +733,14 @@ html.navidad .xmas-hero {
 
 .xmas-hero-title {
   position: relative;
+  max-width: calc(100% - 56px); /* clear of the baubles hanging top right */
   margin: 0;
   font:
-    340 clamp(44px, 14.6vw, 72px) / 0.98 'Newsreader Variable',
+    380 clamp(30px, 8.6vw, 46px) / 1.04 'Newsreader Variable',
     Georgia,
     serif;
-  letter-spacing: -0.02em;
+  letter-spacing: 0;
+  text-wrap: balance;
 }
 
 .xmas-hero-title span {
@@ -753,65 +755,22 @@ html.navidad .xmas-hero {
     sans-serif;
 }
 
-.xmas-hero-cta {
+/* The owner's photo (settings.navidadHero): on a phone it fills the band above
+   the green panel, with the tree layer standing over its right side. */
+.xmas-hero-custom .xmas-hero-photo {
   position: relative;
-  display: inline-flex;
-  height: 54px;
-  align-items: center;
-  gap: 12px;
-  margin-top: 26px;
-  padding: 0 30px;
-  border-radius: 999px;
-  background: linear-gradient(90deg, #f6d9b2, #fbe3c4);
-  color: #141d18;
-  font:
-    400 17px 'Figtree Variable',
-    sans-serif;
-  transition: transform 0.3s ease;
+  overflow: hidden;
+  background: #e9d6bf var(--xmas-photo-m) center / cover no-repeat;
 }
 
-.xmas-hero-cta:hover {
-  transform: translateY(-2px);
-}
-
-.xmas-hero-cta:focus-visible,
-.xmas-gifts-cta:focus-visible {
-  outline: 2px solid #b98d4f;
-  outline-offset: 3px;
-}
-
-.xmas-perks {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 18px 12px;
-  margin: 0;
-  padding: 24px;
-  list-style: none;
-  color: #141d18;
-  font:
-    400 14.5px/1.3 'Figtree Variable',
-    sans-serif;
-}
-
-.xmas-perks li {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.xmas-perks svg {
-  width: 30px;
-  height: 30px;
-  flex: none;
-  color: #1c3527;
-}
-
-@media (min-width: 768px) {
-  .xmas-perks {
-    grid-template-columns: repeat(4, auto);
-    justify-content: center;
-    gap: 36px;
-  }
+.xmas-hero-tree {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  aspect-ratio: 372 / 638;
+  background: url('/images/navidad/hero-tree.webp') 0 0 / 100% 100% no-repeat;
+  pointer-events: none;
 }
 
 /* Desktop: the owner's picture itself, with live text where the sample had it.
@@ -836,56 +795,48 @@ html.navidad .xmas-hero {
   .xmas-hero-panel {
     position: absolute;
     inset: 0 auto 0 0;
+    display: flex;
+    width: 58.61cqw; /* the width of hero-panel.webp: 980 of 1672 */
+    flex-direction: column;
+    justify-content: center;
     margin: 0;
-    padding: 8.2cqw 0 0 13.3cqw;
+    padding: 0 0 1cqw 12.4cqw;
     border-radius: 0;
     background: none;
     overflow: visible;
   }
 
   .xmas-hero-title {
-    font-size: 6.5cqw;
-    line-height: 0.84;
+    max-width: 29cqw;
+    font-size: 3.6cqw;
+    line-height: 1.02;
   }
 
   .xmas-hero-text {
-    margin-top: 2.3cqw;
-    font-size: max(16px, 1.72cqw);
+    max-width: 24cqw;
+    margin-top: 2cqw;
+    font-size: max(16px, 1.6cqw);
     font-weight: 350;
     line-height: 1.3;
   }
 
-  .xmas-hero-cta {
-    height: max(48px, 3.7cqw);
-    gap: max(10px, 0.9cqw);
-    margin-top: 2.5cqw;
-    padding: 0 max(26px, 2.4cqw);
-    background: #f4dfc4;
-    font-size: max(15px, 1.2cqw);
+  /* With the owner's photo: it sits under the green panel and the tree, both
+     cut from the original picture, so only the room between them changes. The
+     box starts at 35%, left of where the panel's curved edge begins (36%). */
+  .xmas-hero-custom {
+    background: #1c3324;
   }
 
-  .xmas-perks {
-    height: 8.13cqw;
-    align-items: center;
-    gap: 0;
-    padding: 0;
-    background: url('/images/navidad/perks.webp') 0 0 / 100% 100% no-repeat;
-    font-size: max(14px, 1.2cqw);
+  .xmas-hero-custom .xmas-hero-photo {
+    position: absolute;
+    display: block;
+    inset: 0 0 0 35%;
+    height: auto;
+    background: #e9d6bf var(--xmas-photo) center / cover no-repeat;
   }
 
-  .xmas-perks li {
-    gap: 1.3cqw;
-    padding: 0 3.4cqw;
-  }
-
-  .xmas-perks li + li {
-    border-left: 1px solid rgb(20 29 24 / 0.7);
-    height: 3.3cqw;
-  }
-
-  .xmas-perks svg {
-    width: max(28px, 2.6cqw);
-    height: max(28px, 2.6cqw);
+  .xmas-hero-custom .xmas-hero-panel {
+    background: url('/images/navidad/hero-panel.webp') 0 0 / 100% 100% no-repeat;
   }
 }
 
@@ -941,9 +892,24 @@ html.navidad #site-shell article.group > div:first-child {
   border-radius: 12px;
 }
 
+/* Sale price: a clearer red than the wine of the palette, and bolder, so the
+   discounted figure is what the eye lands on — in a tile and on the product
+   page alike (both draw it through Price.jsx). #A3142A is 6.6:1 on the beige. */
 html.navidad #site-shell .bf-new-price {
   font-family: 'Figtree Variable', sans-serif;
-  font-weight: 600;
+  font-weight: 700;
+  color: #a3142a;
+}
+
+/* The order button: the same deep green, a step lighter than the near-black
+   primary so it reads as the one thing to press. Gold on hover, as before. */
+html.navidad #site-shell .bf-order-button:enabled {
+  background-color: #2d5139;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.14);
+}
+
+html.navidad #site-shell .bf-order-button:enabled:hover {
+  background-color: rgb(var(--color-accent));
 }
 
 html.navidad #site-shell .bg-sale {
@@ -984,26 +950,6 @@ html.navidad .xmas-gifts {
   font:
     400 15px/1.4 'Figtree Variable',
     sans-serif;
-}
-
-.xmas-gifts-cta {
-  display: inline-flex;
-  height: 52px;
-  align-items: center;
-  gap: 10px;
-  margin-top: 24px;
-  padding: 0 30px;
-  border-radius: 999px;
-  background: #1c3527;
-  color: #fdf6ea;
-  font:
-    500 16px 'Figtree Variable',
-    sans-serif;
-  transition: transform 0.3s ease;
-}
-
-.xmas-gifts-cta:hover {
-  transform: translateY(-2px);
 }
 
 .xmas-gifts-art {
@@ -1082,6 +1028,7 @@ html.navidad .xmas-gifts {
   }
 
   .xmas-gifts-copy p {
+    max-width: 30rem; /* two lines, clear of the branches on the right */
     font-size: 18px;
   }
 
@@ -1191,13 +1138,6 @@ html.navidad .xmas-footer-greeting {
     height: 200px;
     margin: -24px 0 0 170px;
     background: url('/images/navidad/gifts-green.webp') 0 0 / 100% 100% no-repeat;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .xmas-hero-cta,
-  .xmas-gifts-cta {
-    transition: none;
   }
 }
 

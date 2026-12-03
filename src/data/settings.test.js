@@ -24,6 +24,18 @@ describe('mergeSettings — Black Friday images', () => {
   });
 });
 
+describe('mergeSettings — Christmas hero photo', () => {
+  it('starts empty, so the original picture shows, and keeps both photos once chosen', () => {
+    expect(mergeSettings({}).navidadHero).toEqual({ image: '', imageMobile: '' });
+    expect(
+      mergeSettings({
+        navidadHero: { image: ' /uploads/table.jpg ', imageMobile: ' /uploads/table-m.jpg ' },
+      }).navidadHero,
+    ).toEqual({ image: '/uploads/table.jpg', imageMobile: '/uploads/table-m.jpg' });
+    expect(mergeSettings({ navidadHero: { image: 42 } }).navidadHero.image).toBe('');
+  });
+});
+
 describe('mergeSettings — home catalog', () => {
   it('keeps the section on for older settings and allows turning it off', () => {
     expect(mergeSettings({}).blocks.homeCatalog).toBe(true);

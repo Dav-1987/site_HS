@@ -132,6 +132,16 @@ export function showsBulbsBadge(product) {
 }
 
 /**
+ * Whether the product page says the LED bulbs come free — in either of the two
+ * places it can: the third perk under the order button, or the "+ bulbs de
+ * regalo" badge on the photo. The order dialog repeats the offer whenever the
+ * page made it, whichever of the two did.
+ */
+export function hasFreeBulbs(product) {
+  return productPerkVariant(product) === 'bulbs' || showsBulbsBadge(product);
+}
+
+/**
  * Whether the product can be ordered right now. An admin switch, on unless
  * explicitly turned off — the catalog predates the field, so anything saved
  * without it stays orderable.

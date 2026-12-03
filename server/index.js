@@ -141,6 +141,8 @@ export function extractSettingsKeys(settings) {
   add(settings?.hero?.video);
   add(settings?.blackFridayHero?.image);
   add(settings?.blackFridayHero?.imageMobile);
+  add(settings?.navidadHero?.image);
+  add(settings?.navidadHero?.imageMobile);
   add(settings?.music?.src);
   for (const card of settings?.featuredCards ?? []) {
     add(card?.cover);
@@ -413,10 +415,12 @@ function validateSettings(settings) {
   const image = settings?.hero?.image;
   if (typeof image !== 'string') return 'hero.image must be a string';
   if (image.length > 2048) return 'hero.image is too long';
-  for (const key of ['image', 'imageMobile']) {
-    const value = settings?.blackFridayHero?.[key];
-    if (value !== undefined && (typeof value !== 'string' || value.length > 2048)) {
-      return `blackFridayHero.${key} must be a string of at most 2048 characters`;
+  for (const block of ['blackFridayHero', 'navidadHero']) {
+    for (const key of ['image', 'imageMobile']) {
+      const value = settings?.[block]?.[key];
+      if (value !== undefined && (typeof value !== 'string' || value.length > 2048)) {
+        return `${block}.${key} must be a string of at most 2048 characters`;
+      }
     }
   }
   const featured = settings?.featured;

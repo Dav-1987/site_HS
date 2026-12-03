@@ -22,8 +22,8 @@ import {
   normalizePhone,
 } from '../../server/order-data.js';
 import { isShoppingBot } from '../../server/device.js';
-import { productDiscount, productFullName, productLabel } from '../data/catalog.js';
-import { GiftLine } from './Gift.jsx';
+import { hasFreeBulbs, productDiscount, productFullName, productLabel } from '../data/catalog.js';
+import { GiftLine, IconGift } from './Gift.jsx';
 import IconWhatsApp from './IconWhatsApp.jsx';
 
 export default function OrderModal({ product, gift, isOpen, onClose }) {
@@ -365,7 +365,16 @@ export default function OrderModal({ product, gift, isOpen, onClose }) {
               {/* Repeated here on purpose: this is the moment the visitor
                   commits, and the offer they are committing to has to be on the
                   same screen as the button that sends the request. */}
-              <GiftLine gift={gift} compact className="mt-2 justify-center text-center" />
+              <div className="mt-2 space-y-1">
+                <GiftLine gift={gift} compact className="justify-center text-center" />
+                {hasFreeBulbs(product) && (
+                  <p className="flex items-start justify-center gap-2 text-center text-xs text-promo">
+                    <IconGift className="mt-0.5 h-3.5 w-3.5 shrink-0" />
+                    <span>{t('order.modal.bulbs')}</span>
+                  </p>
+                )}
+                <p className="text-center text-xs font-bold text-promo">{t('order.modal.promo')}</p>
+              </div>
 
               <form onSubmit={handleSubmit} className="mt-5 space-y-3" noValidate>
                 <div>

@@ -37,7 +37,7 @@ describe('product page order flow', () => {
 
   it('renders the order CTA', () => {
     renderProduct();
-    expect(screen.getByText(/¡PEDIR AHORA!/i)).toBeTruthy();
+    expect(screen.getByText(/¡RESERVE AHORA!/i)).toBeTruthy();
   });
 
   it('opens an explicitly selected product from a switched-off category', () => {
@@ -47,16 +47,34 @@ describe('product page order flow', () => {
       products: [{ ...product, onHomeCatalog: true }],
     };
     renderProduct([hidden]);
-    expect(screen.getByText(/¡PEDIR AHORA!/i)).toBeTruthy();
+    expect(screen.getByText(/¡RESERVE AHORA!/i)).toBeTruthy();
+  });
+
+  it('promises the reservation perks in the dialog, and the bulbs only where the page does', () => {
+    const plain = { ...product, perks: 'quality', showBulbsBadge: false };
+    const { unmount } = renderProduct([{ ...category, products: [plain] }]);
+    fireEvent.click(screen.getByText(/¡RESERVE AHORA!/i));
+    let dialog = screen.getByRole('dialog');
+    const promo = within(dialog).getByText('Haga su reserva hoy y consiga envío y montaje gratis');
+    expect(promo.className).toContain('font-bold');
+    expect(within(dialog).queryByText('Bombillas LED de regalo')).toBeNull();
+    unmount();
+
+    // The perk tile under the button says the bulbs are free, so the dialog does too.
+    renderProduct([{ ...category, products: [{ ...plain, perks: 'bulbs' }] }]);
+    fireEvent.click(screen.getByText(/¡RESERVE AHORA!/i));
+    dialog = screen.getByRole('dialog');
+    expect(within(dialog).getByText('Bombillas LED de regalo')).toBeTruthy();
+    expect(within(dialog).getByText(/Haga su reserva hoy/)).toBeTruthy();
   });
 
   it('opens the order modal when the CTA is clicked', () => {
     renderProduct();
     expect(screen.queryByRole('dialog')).toBeNull();
-    fireEvent.click(screen.getByText(/¡PEDIR AHORA!/i));
+    fireEvent.click(screen.getByText(/¡RESERVE AHORA!/i));
     const dialog = screen.getByRole('dialog');
     expect(dialog).toBeTruthy();
-    const eyebrow = screen.getByText(/Realizar pedido/i);
+    const eyebrow = screen.getByText(/^RESERVAS$/);
     expect(eyebrow.className).toContain('text-center');
     expect(eyebrow.className).toContain('font-bold');
     // The label the order carries, not the raw `name`: a name may hold the bar
@@ -80,7 +98,7 @@ describe('product page order flow', () => {
 
   it('closes the modal via the close button', () => {
     renderProduct();
-    fireEvent.click(screen.getByText(/¡PEDIR AHORA!/i));
+    fireEvent.click(screen.getByText(/¡RESERVE AHORA!/i));
     expect(screen.getByRole('dialog')).toBeTruthy();
     fireEvent.click(screen.getByLabelText(/Cerrar/i));
     expect(screen.queryByRole('dialog')).toBeNull();
@@ -88,7 +106,7 @@ describe('product page order flow', () => {
 
   it('defaults to Spain and localizes the approved country options', () => {
     const spanish = renderProduct();
-    fireEvent.click(screen.getByText(/¡PEDIR AHORA!/i));
+    fireEvent.click(screen.getByText(/¡RESERVE AHORA!/i));
     const country = screen.getByLabelText(/País de entrega/i);
     expect(country.value).toBe('ES');
     expect([...country.options].map((option) => option.textContent)).toEqual([
@@ -99,7 +117,7 @@ describe('product page order flow', () => {
 
     spanish.unmount();
     renderProduct(defaultCatalog, `/en/${category.slug}/${product.id}`);
-    fireEvent.click(screen.getByText(/ORDER NOW/i));
+    fireEvent.click(screen.getByText(/RESERVE NOW/i));
     expect(
       [...screen.getByLabelText(/Delivery country/i).options].map((option) => option.textContent),
     ).toEqual(['Spain', 'France', 'Portugal']);
@@ -107,7 +125,7 @@ describe('product page order flow', () => {
 
   it('asks for the WhatsApp number in both languages', () => {
     const spanish = renderProduct();
-    fireEvent.click(screen.getByText(/¡PEDIR AHORA!/i));
+    fireEvent.click(screen.getByText(/¡RESERVE AHORA!/i));
     // Exact strings: the icon sits between "(" and "WhatsApp", and a stray
     // space next to it would reach the field's accessible name.
     const phone = screen.getByLabelText('Teléfono (WhatsApp) *');
@@ -118,13 +136,13 @@ describe('product page order flow', () => {
 
     spanish.unmount();
     renderProduct(defaultCatalog, `/en/${category.slug}/${product.id}`);
-    fireEvent.click(screen.getByText(/ORDER NOW/i));
+    fireEvent.click(screen.getByText(/RESERVE NOW/i));
     expect(screen.getByLabelText('Phone (WhatsApp) *').type).toBe('tel');
   });
 
   it('shows required-field errors when submitting an empty form', () => {
     renderProduct();
-    fireEvent.click(screen.getByText(/¡PEDIR AHORA!/i));
+    fireEvent.click(screen.getByText(/¡RESERVE AHORA!/i));
     const name = screen.getByLabelText(/Nombre/i);
     const phone = screen.getByLabelText(/Teléfono/i);
     const postalCode = screen.getByLabelText(/Código Postal/i);
@@ -150,7 +168,7 @@ describe('product page order flow', () => {
 
   it('rejects a malformed phone number', () => {
     renderProduct();
-    fireEvent.click(screen.getByText(/¡PEDIR AHORA!/i));
+    fireEvent.click(screen.getByText(/¡RESERVE AHORA!/i));
     fireEvent.change(screen.getByPlaceholderText('Tu nombre'), { target: { value: 'Ana' } });
     fireEvent.change(screen.getByLabelText(/Teléfono/i), { target: { value: 'abc' } });
     fireEvent.click(screen.getByText(/Confirmar pedido/i));
@@ -178,7 +196,7 @@ describe('product page order flow', () => {
     );
 
     renderProduct();
-    fireEvent.click(screen.getByText(/¡PEDIR AHORA!/i));
+    fireEvent.click(screen.getByText(/¡RESERVE AHORA!/i));
     fireEvent.change(screen.getByPlaceholderText('Tu nombre'), { target: { value: 'Ana' } });
     fireEvent.change(screen.getByLabelText(/Teléfono/i), {
       target: { value: '+34 600 000 000' },
@@ -222,7 +240,7 @@ describe('product page order flow', () => {
     window.gtag = gtag;
 
     renderProduct();
-    fireEvent.click(screen.getByText(/¡PEDIR AHORA!/i));
+    fireEvent.click(screen.getByText(/¡RESERVE AHORA!/i));
     fireEvent.change(screen.getByLabelText(/Nombre/i), { target: { value: 'Marie Dupont' } });
     fireEvent.change(screen.getByLabelText(/País de entrega/i), { target: { value: 'FR' } });
     fireEvent.change(screen.getByLabelText(/Teléfono/i), {
@@ -291,7 +309,7 @@ describe('product page without photos', () => {
   it('renders the page with the placeholder instead of throwing', () => {
     const { container } = renderProduct(photoless, `/${category.slug}/Tocador-Nuevo`);
     expect(container.querySelector('h1').textContent).toContain('Tocador nuevo');
-    expect(screen.getByText(/¡PEDIR AHORA!/i)).toBeTruthy();
+    expect(screen.getByText(/¡RESERVE AHORA!/i)).toBeTruthy();
     // The gallery slot shows the branded placeholder, not a broken image.
     expect(container.querySelector('img')).toBeNull();
   });
