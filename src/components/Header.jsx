@@ -73,7 +73,9 @@ export default function Header({ promo = false }) {
   // Transparent only at the very top of the home page; solid everywhere else.
   const isHome = stripLangPrefix(location.pathname).path === '/';
   const transparent = isHome && !scrolled;
-  const catalogScroll = isHome && settings.homeNavigation?.catalogScroll === true;
+  // «Каталог» leads to the catalog on the home page from every page, not only
+  // from the home page itself — the owner wants one catalog visitors land in.
+  const catalogScroll = settings.homeNavigation?.catalogScroll === true;
   const contactsScroll = isHome && settings.homeNavigation?.contactsScroll === true;
   const catalogLayouts = homeCatalogLayouts(settings.blocks);
   const catalogTarget = (device) =>

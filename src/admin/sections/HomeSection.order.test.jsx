@@ -69,7 +69,7 @@ describe('home navigation in the admin', () => {
       </MemoryRouter>,
     );
     fireEvent.click(await screen.findByRole('button', { name: /Навигация на главной/ }));
-    const catalogSwitch = screen.getByLabelText(/«Каталог» — прокрутка/);
+    const catalogSwitch = screen.getByLabelText(/«Каталог» — каталог на главной/);
     const contactsSwitch = screen.getByLabelText(/«Контакты» — прокрутка/);
     expect(catalogSwitch.checked).toBe(false);
     expect(contactsSwitch.checked).toBe(false);

@@ -50,16 +50,28 @@ export default function Layout() {
     const { hash } = location;
 
     if (hash) {
-      // Wait a frame for the target to render.
-      const id = window.setTimeout(() => {
-        const el = document.querySelector(hash);
+      // Wait for the target to render. Coming from another page it can take a
+      // while: the page is a lazy chunk (Home, for «Catálogo» → /#home-catalog
+      // from any page), so keep looking for up to ~3 s rather than one frame.
+      let tries = 0;
+      let id;
+      const seek = () => {
+        let el = null;
+        try {
+          el = document.querySelector(hash);
+        } catch {
+          return; // not a valid selector: nothing to scroll to
+        }
         if (el) {
           // The fixed header's real height, promo strip included.
           const headerH = document.querySelector('header')?.offsetHeight ?? 80;
           if (lenis) lenis.scrollTo(el, { offset: -headerH });
           else el.scrollIntoView({ behavior: 'smooth' });
+        } else if (++tries < 40) {
+          id = window.setTimeout(seek, 80);
         }
-      }, 80);
+      };
+      id = window.setTimeout(seek, 80);
       return () => window.clearTimeout(id);
     }
 

@@ -86,7 +86,24 @@ describe('home navigation and contacts', () => {
     );
   });
 
-  it('keeps regular routes off home and avoids a hidden catalog section', () => {
+  it('leads «Catálogo» to the home catalog from every page', () => {
+    const { desktop, mobile } = renderNavigation('/tocadores', {
+      homeNavigation: { catalogScroll: true, contactsScroll: true },
+    });
+    expect(within(desktop).getByText('Catálogo').closest('a').getAttribute('href')).toBe(
+      '/#home-catalog',
+    );
+    expect(within(mobile).getByText('Catálogo').closest('a').getAttribute('href')).toBe(
+      '/#home-catalog',
+    );
+    expect(within(mobile).queryByRole('button', { name: /Catálogo/ })).toBeNull();
+    // The contacts link still scrolls on the home page only.
+    expect(within(desktop).getByText('Contacto').closest('a').getAttribute('href')).toBe(
+      '/contacto',
+    );
+  });
+
+  it('keeps contacts regular off home and avoids a hidden catalog section', () => {
     const settings = {
       homeNavigation: { catalogScroll: true, contactsScroll: true },
       blocks: { homeCatalog: true, homeCatalogDesktop: false },
@@ -100,8 +117,12 @@ describe('home navigation and contacts', () => {
     );
     home.unmount();
     const other = renderNavigation('/catalogo', settings);
+    // Desktop has no catalog on the home page here, so it keeps the catalog page.
     expect(within(other.desktop).getByText('Catálogo').closest('a').getAttribute('href')).toBe(
       '/catalogo',
+    );
+    expect(within(other.mobile).getByText('Catálogo').closest('a').getAttribute('href')).toBe(
+      '/#home-catalog',
     );
     expect(within(other.desktop).getByText('Contacto').closest('a').getAttribute('href')).toBe(
       '/contacto',

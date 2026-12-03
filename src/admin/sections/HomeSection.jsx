@@ -42,8 +42,9 @@ export default function HomeSection() {
       <MusicSettingsEditor settings={settings} onChange={updateSettings} />
       <Collapsible title="Навигация на главной" summary="Кнопки «Каталог» и «Контакты»">
         <p className="text-xs leading-relaxed text-primary/75">
-          Выберите, куда ведут кнопки меню на главной странице. На остальных страницах ссылки ведут
-          в каталог и на страницу контактов.
+          Выберите, куда ведут кнопки меню. «Каталог» с галочкой ведёт к каталогу на главной со всех
+          страниц сайта. «Контакты» прокручивает вниз только на главной, на остальных страницах
+          ведёт на страницу контактов.
         </p>
         <label className="flex min-h-11 items-center gap-3 text-sm">
           <input
@@ -57,7 +58,7 @@ export default function HomeSection() {
             }
             className="h-4 w-4 shrink-0 accent-primary"
           />
-          «Каталог» — прокрутка к каталогу на главной без выпадающего меню
+          «Каталог» — каталог на главной (со всех страниц), без выпадающего меню
         </label>
         <label className="flex min-h-11 items-center gap-3 text-sm">
           <input
