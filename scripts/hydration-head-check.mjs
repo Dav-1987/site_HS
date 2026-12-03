@@ -8,15 +8,20 @@ import { readFile, stat } from 'node:fs/promises';
 import { dirname, extname, join, normalize } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import puppeteer from 'puppeteer';
+import { isListed } from '../src/data/catalog.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = join(ROOT, 'dist');
 const catalog = JSON.parse(await readFile(join(ROOT, 'src/data/catalog.default.json'), 'utf8'));
-const firstCategory = catalog.find((category) => category.products?.length);
-const firstProduct = firstCategory?.products?.[0];
+// The first product that actually has a page: a section or product switched
+// off in the admin is not prerendered, so testing it would only time out.
+const firstCategory = catalog.find(
+  (category) => isListed(category) && category.products?.some(isListed),
+);
+const firstProduct = firstCategory?.products?.find(isListed);
 
 if (!firstCategory || !firstProduct) {
-  throw new Error('Hydration check needs at least one product route');
+  throw new Error('Hydration check needs at least one public product route');
 }
 
 const productRoute = `/${firstCategory.slug}/${firstProduct.id}`;
