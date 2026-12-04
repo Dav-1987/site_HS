@@ -44,6 +44,17 @@ export function countryName(code) {
   }
 }
 
+/**
+ * A product's name as stored with a press — the catalog's «Tocador | blanco …»
+ * — read as one line: the bar only marks where a listing cuts the name.
+ */
+export function productTitle(name) {
+  return String(name ?? '')
+    .replace(/\s*\|\s*/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
 /** «прямой заход» for a visit that came from no other site. */
 export function sourceName(source) {
   return source || 'прямой заход';

@@ -4,6 +4,7 @@ import {
   countryName,
   formatDay,
   periodFrom,
+  productTitle,
   share,
   sourceName,
   visitLength,
@@ -39,6 +40,13 @@ describe('statsView', () => {
     expect(share(1, 0)).toBe('');
     expect(share(25, 100)).toBe('25 %');
     expect(share(3, 200)).toBe('1,5 %');
+  });
+
+  it('reads a product name without the catalog’s bar', () => {
+    expect(productTitle('Tocador | Blanco con espejo  100 × 40 cm')).toBe(
+      'Tocador Blanco con espejo 100 × 40 cm',
+    );
+    expect(productTitle(null)).toBe('');
   });
 
   it('formats a day and a visit’s length', () => {
