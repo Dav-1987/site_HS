@@ -7,6 +7,7 @@ import {
   orderHomeCatalogProducts,
   resolveFeaturedCards,
   resolveImage,
+  resolveOgImage,
 } from '../data/catalog.js';
 import SocialMeta from '../components/SocialMeta.jsx';
 import HreflangLinks from '../components/HreflangLinks.jsx';
@@ -290,7 +291,7 @@ export default function Home() {
         title={seo.title || t('home.og.title')}
         description={seo.description || t('home.og.description')}
         url={canonicalUrl}
-        image={resolveImage(seo.image || settings?.hero?.image, 1600)}
+        image={resolveOgImage(seo.image || settings?.hero?.image)}
       />
       <Hero />
       <BlackFridayHero />

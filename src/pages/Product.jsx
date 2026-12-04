@@ -22,7 +22,7 @@ import {
   productReference,
   giftedWith,
   computeRelated,
-  resolveImage,
+  resolveOgImage,
 } from '../data/catalog.js';
 import { trackPixel, pushDataLayer } from '../lib/track.js';
 import JsonLd from '../components/JsonLd.jsx';
@@ -298,7 +298,7 @@ export default function Product() {
   const ambiguous = duplicateProductLabels(categories, lang);
   const ref = (product.reference || productReference(product.name) || '').trim();
   const pageTitle = ambiguous.has(label) && ref ? `${label} (${ref})` : label;
-  const ogImage = resolveImage(images[0], 1600);
+  const ogImage = resolveOgImage(images[0]);
   // Dimensions belong in the spec list rather than inside the description: they
   // are the same question for every product, they were being retyped by hand
   // into prose that then had to agree with the `size` field, and a description

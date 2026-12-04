@@ -12,7 +12,7 @@ import NotFound from './NotFound.jsx';
 import { GUIDES, findGuide, guideDate, loadGuideArticle } from '../guides/content.js';
 import { GUIDES_SLUG } from '../data/guides.js';
 import { GUIDE_PROSE } from '../guides/prose.js';
-import { resolveImage } from '../data/catalog.js';
+import { resolveImage, resolveOgImage } from '../data/catalog.js';
 import { articleSchema, breadcrumbSchema, faqSchema } from '../seo/schema.js';
 import { SITE, SITE_NAME } from '../data/site.js';
 
@@ -67,7 +67,7 @@ function GuideArticle({ article }) {
         description={text.description}
         url={canonicalUrl}
         type="article"
-        image={resolveImage(article.cover, 1600)}
+        image={resolveOgImage(article.cover)}
       />
       <JsonLd
         data={[

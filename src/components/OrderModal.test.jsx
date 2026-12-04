@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import OrderModal from './OrderModal.jsx';
 import { trackGa4Event, trackGoogleAdsLead, trackPixel } from '../lib/track.js';
@@ -49,6 +49,17 @@ function renderModal({
   );
 }
 
+// What the browser does on Back: lands on the entry below and fires popstate.
+// Dispatched by hand rather than history.back(): jsdom shares one stack per
+// file and pops it asynchronously, so the real call tests jsdom's emulation
+// more than it tests this dialog.
+function pressBack(state = null) {
+  act(() => {
+    history.replaceState(state, '');
+    window.dispatchEvent(new PopStateEvent('popstate'));
+  });
+}
+
 describe('OrderModal — the Back button', () => {
   // One jsdom document means one history stack shared by the whole file, so a
   // dialog that pushed an entry leaves it behind for the next test.
@@ -66,10 +77,7 @@ describe('OrderModal — the Back button', () => {
     renderModal({ onClose });
     expect(history.state?.orderModal).toBe(true);
 
-    // popstate directly rather than history.back(): jsdom shares one stack per
-    // file and pops it asynchronously, so the real call tests jsdom's
-    // emulation more than it tests this dialog.
-    window.dispatchEvent(new PopStateEvent('popstate'));
+    pressBack();
     expect(onClose).toHaveBeenCalled();
   });
 
@@ -89,7 +97,7 @@ describe('OrderModal — the Back button', () => {
     const back = vi.spyOn(history, 'back').mockImplementation(() => {});
     const { unmount } = renderModal();
 
-    window.dispatchEvent(new PopStateEvent('popstate'));
+    pressBack();
     unmount();
 
     // Already gone — popping again would step past the page behind it.
@@ -187,6 +195,61 @@ describe('OrderModal — WhatsApp', () => {
     expect(container.querySelector('form')).toBeTruthy();
     expect(screen.queryByRole('link', { name: /WhatsApp/i })).toBeNull();
     expect(document.activeElement).toBe(container.querySelector('input[name="name"]'));
+  });
+
+  // Someone who opened the form and changed their mind.
+  const backToWhatsApp = () => screen.getByRole('button', { name: /Reservar por WhatsApp/i });
+  const openForm = () =>
+    fireEvent.click(screen.getByRole('button', { name: /Prefiero dejar mis datos/i }));
+
+  it('goes back to WhatsApp from the form, keeping what was typed', () => {
+    const back = vi.spyOn(history, 'back').mockImplementation(() => {});
+    const { container } = renderModal();
+    openForm();
+    fireEvent.change(container.querySelector('[name="name"]'), { target: { value: 'Lucía' } });
+
+    fireEvent.click(backToWhatsApp());
+    expect(container.querySelector('form')).toBeNull();
+    expect(document.activeElement).toBe(waLink());
+    // The form's history entry comes off with it.
+    expect(back).toHaveBeenCalledTimes(1);
+
+    openForm();
+    expect(container.querySelector('[name="name"]').value).toBe('Lucía');
+    back.mockRestore();
+  });
+
+  it('steps Back from the form to WhatsApp, and only then out of the dialog', () => {
+    const onClose = vi.fn();
+    const { container } = renderModal({ onClose });
+    openForm();
+    expect(history.state).toEqual({ orderModal: true, orderForm: true });
+
+    pressBack({ orderModal: true });
+    expect(container.querySelector('form')).toBeNull();
+    expect(waLink()).toBeTruthy();
+    expect(onClose).not.toHaveBeenCalled();
+
+    pressBack();
+    expect(onClose).toHaveBeenCalledTimes(1);
+  });
+
+  it('takes both entries off at once when closed with the form open', () => {
+    const back = vi.spyOn(history, 'back').mockImplementation(() => {});
+    const go = vi.spyOn(history, 'go').mockImplementation(() => {});
+    const { unmount } = renderModal();
+    openForm();
+
+    unmount();
+    expect(go).toHaveBeenCalledWith(-2);
+    expect(back).not.toHaveBeenCalled();
+    back.mockRestore();
+    go.mockRestore();
+  });
+
+  it('has no way back to WhatsApp when there is no WhatsApp', () => {
+    renderModal({ settings: { contact: { whatsapp: '' } } });
+    expect(screen.queryByRole('button', { name: /Reservar por WhatsApp/i })).toBeNull();
   });
 
   it('shows the form alone when /admin has no WhatsApp number', () => {

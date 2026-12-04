@@ -5,7 +5,7 @@ import CategoryCard from '../components/CategoryCard.jsx';
 import JsonLd from '../components/JsonLd.jsx';
 import SocialMeta from '../components/SocialMeta.jsx';
 import HreflangLinks from '../components/HreflangLinks.jsx';
-import { resolveImage } from '../data/catalog.js';
+import { resolveOgImage } from '../data/catalog.js';
 import { breadcrumbSchema, categoryListSchema } from '../seo/schema.js';
 import { SITE } from '../data/site.js';
 
@@ -27,7 +27,7 @@ export default function Catalog() {
         title={t('catalog.og.title')}
         description={ogDesc}
         url={canonicalUrl}
-        image={resolveImage(categories[0]?.image, 1600)}
+        image={resolveOgImage(categories[0]?.image)}
       />
       <JsonLd
         data={[

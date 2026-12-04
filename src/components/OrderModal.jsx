@@ -134,6 +134,11 @@ export default function OrderModal({ product, gift, isOpen, onClose }) {
     };
   }, [isOpen]);
 
+  // Set while the dialog's own entry is being taken off, which also takes the
+  // form's: the form must not pop a second time. React runs the cleanups in
+  // the order the effects are declared, so this one always runs first.
+  const dialogUnwoundRef = useRef(false);
+
   // Back closes the form instead of leaving the page. On a phone that is the
   // gesture people use to dismiss anything covering the screen, and here it
   // was carrying them off the product page mid-order — the most expensive
@@ -147,17 +152,48 @@ export default function OrderModal({ product, gift, isOpen, onClose }) {
   useEffect(() => {
     if (!isOpen) return undefined;
     let closedByBack = false;
+    dialogUnwoundRef.current = false;
     history.pushState({ orderModal: true }, '');
     const onPop = () => {
+      // Back from the form lands on this dialog's own entry: that one steps
+      // back to WhatsApp (the effect below), not out of the dialog.
+      if (history.state?.orderModal) return;
       closedByBack = true;
       onCloseRef.current();
     };
     window.addEventListener('popstate', onPop);
     return () => {
       window.removeEventListener('popstate', onPop);
-      if (!closedByBack) history.back();
+      dialogUnwoundRef.current = true;
+      // The form's entry may still be on top of ours; take both off at once —
+      // two back() calls in a row are not reliably two steps.
+      if (!closedByBack) {
+        if (history.state?.orderForm) history.go(-2);
+        else history.back();
+      }
     };
   }, [isOpen]);
+
+  // The form has an entry of its own over the dialog's, so Back from the form
+  // returns to the WhatsApp button — the gesture someone who changed their
+  // mind reaches for — and only the next Back closes the dialog. Leaving the
+  // form by the link pops the entry; closing the whole dialog is the effect
+  // above's to unwind, so it is left in place then.
+  useEffect(() => {
+    if (!isOpen || !formOpen || !waNumber) return undefined;
+    let leftByBack = false;
+    history.pushState({ orderModal: true, orderForm: true }, '');
+    const onPop = () => {
+      if (history.state?.orderForm) return;
+      leftByBack = true;
+      setFormOpen(false);
+    };
+    window.addEventListener('popstate', onPop);
+    return () => {
+      window.removeEventListener('popstate', onPop);
+      if (!leftByBack && !dialogUnwoundRef.current) history.back();
+    };
+  }, [isOpen, formOpen, waNumber]);
 
   useEffect(() => {
     if (isOpen) {
@@ -206,9 +242,13 @@ export default function OrderModal({ product, gift, isOpen, onClose }) {
   }, [isOpen]);
 
   // Revealing the form puts the visitor in its first field, the way opening
-  // the dialog used to.
+  // the dialog used to; going back puts them on the WhatsApp button.
+  const formWasOpenRef = useRef(false);
   useEffect(() => {
-    if (formOpen) dialogRef.current?.querySelector('input[name="name"]')?.focus();
+    const dialog = dialogRef.current;
+    if (formOpen) dialog?.querySelector('input[name="name"]')?.focus();
+    else if (formWasOpenRef.current) dialog?.querySelector('[data-autofocus]')?.focus();
+    formWasOpenRef.current = formOpen;
   }, [formOpen]);
 
   if (!isOpen) return null;
@@ -470,8 +510,30 @@ export default function OrderModal({ product, gift, isOpen, onClose }) {
                 </div>
               )}
 
+              {/* The way back for someone who opened the form and changed
+                  their mind. At the top, not under the submit button: on a
+                  phone that is a full screen of fields away. What they typed
+                  is kept. */}
+              {showForm && waNumber && (
+                <button
+                  type="button"
+                  onClick={() => setFormOpen(false)}
+                  className="touch-target mx-auto mt-3 flex items-center gap-1.5 px-2 text-xs uppercase tracking-[0.15em] text-accent-text transition-opacity hover:opacity-70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                >
+                  <span aria-hidden="true">←</span>
+                  <IconWhatsApp className="h-3.5 w-3.5 shrink-0" />
+                  <span className="underline underline-offset-[3px]">
+                    {t('order.whatsapp.button')}
+                  </span>
+                </button>
+              )}
+
               {showForm && (
-                <form onSubmit={handleSubmit} className="mt-5 space-y-3" noValidate>
+                <form
+                  onSubmit={handleSubmit}
+                  className={`${waNumber ? 'mt-2' : 'mt-5'} space-y-3`}
+                  noValidate
+                >
                   <div>
                     <label
                       htmlFor={fieldIds.name}
