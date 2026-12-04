@@ -103,23 +103,30 @@ try {
       ? { args: ['--no-sandbox', '--disable-setuid-sandbox', '--disable-dev-shm-usage'] }
       : {}),
   });
-  const page = await browser.newPage();
-  await page.setViewport({ width: 390, height: 844, deviceScaleFactor: 1 });
-  const hydrationErrors = [];
+  // A phone-sized tab that serves only this origin and collects every
+  // hydration error the page reports.
+  const openPage = async () => {
+    const tab = await browser.newPage();
+    await tab.setViewport({ width: 390, height: 844, deviceScaleFactor: 1 });
+    const errors = [];
 
-  page.on('pageerror', (error) => hydrationErrors.push(error.message));
-  page.on('console', (message) => {
-    const text = message.text();
-    if (/\[hydrate\]|hydration (?:failed|mismatch)|target .*not found/i.test(text)) {
-      hydrationErrors.push(text);
-    }
-  });
+    tab.on('pageerror', (error) => errors.push(error.message));
+    tab.on('console', (message) => {
+      const text = message.text();
+      if (/\[hydrate\]|hydration (?:failed|mismatch)|target .*not found/i.test(text)) {
+        errors.push(text);
+      }
+    });
 
-  await page.setRequestInterception(true);
-  page.on('request', (request) => {
-    if (request.url().startsWith(origin)) request.continue();
-    else request.abort();
-  });
+    await tab.setRequestInterception(true);
+    tab.on('request', (request) => {
+      if (request.url().startsWith(origin)) request.continue();
+      else request.abort();
+    });
+    return { tab, errors };
+  };
+
+  const { tab: page, errors: hydrationErrors } = await openPage();
 
   for (const route of routes) {
     hydrationErrors.length = 0;
@@ -244,6 +251,49 @@ try {
       if (!describedErrors) throw new Error(`${route}: validation errors are not announced`);
     }
     console.log(`  OK ${route} — one title, canonical and description`);
+  }
+
+  // The same pages for a visitor who has been here before, a year from now.
+  // What the browser stored (the dismissed cookie banner) and today's date must
+  // not change the first client render: a mismatch anywhere in the shared shell
+  // makes React rebuild the whole page (#418) over the grey RouteFallback
+  // skeleton, a layout shift every returning visitor saw (Clarity CLS 1.6).
+  // The fresh tab above cannot see that.
+  const { tab: returning, errors: returningErrors } = await openPage();
+  await returning.evaluateOnNewDocument(() => {
+    try {
+      window.localStorage.setItem('hs-cookie-banner-dismissed', '1');
+    } catch {}
+    const YEAR = 366 * 24 * 60 * 60 * 1000;
+    const RealDate = Date;
+    window.Date = class extends RealDate {
+      constructor(...args) {
+        super(...(args.length ? args : [RealDate.now() + YEAR]));
+      }
+      static now() {
+        return RealDate.now() + YEAR;
+      }
+    };
+    window.__skeletonSeen = false;
+    new MutationObserver(() => {
+      if (document.querySelector('main [role="status"][aria-live]')) window.__skeletonSeen = true;
+    }).observe(document, { childList: true, subtree: true });
+  });
+  for (const route of routes) {
+    returningErrors.length = 0;
+    await returning.goto(`${origin}${route}`, { waitUntil: 'domcontentloaded' });
+    await returning.waitForFunction(() => document.documentElement.dataset.clientReady === 'true', {
+      timeout: 15_000,
+    });
+    if (returningErrors.length) {
+      throw new Error(
+        `${route}: hydration errors for a returning visitor:\n${returningErrors.join('\n')}`,
+      );
+    }
+    if (await returning.evaluate(() => window.__skeletonSeen)) {
+      throw new Error(`${route}: a returning visitor saw the loading skeleton`);
+    }
+    console.log(`  OK ${route} — returning visitor, a year later: no rebuild, no skeleton`);
   }
 } finally {
   await browser?.close();

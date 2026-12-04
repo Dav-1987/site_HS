@@ -117,12 +117,16 @@ export default function App() {
           <BackgroundMusic />
         </ErrorBoundary>
       )}
-      {/* Reset on every navigation (key=pathname) so a crash on one page doesn't
-          permanently brick the rest of the SPA session — the boundary remounts
-          fresh as soon as the user moves to a different route. Except inside the
-          admin: its sections are addresses of their own, and remounting it on
-          every switch would throw away the edits not saved yet. */}
-      <ErrorBoundary key={isAdminPath(location.pathname) ? '/admin' : location.pathname}>
+      {/* Cleared on every navigation (resetKey=pathname) so a crash on one page
+          doesn't permanently brick the rest of the SPA session. Reset, not
+          remounted: a remount (key=pathname) rebuilt the header, footer and the
+          page's Suspense boundary on every click, so the grey RouteFallback
+          skeleton replaced the page while the next one's code loaded — a layout
+          shift. Now the current page stays on screen until the next is ready
+          (navigations are transitions), and Layout gives each page a fresh
+          mount itself. Inside the admin the key stays put: its sections are
+          addresses of their own, and a reset there would be pointless. */}
+      <ErrorBoundary resetKey={isAdminPath(location.pathname) ? '/admin' : location.pathname}>
         <Routes>
           {/* Admin lives outside the marketing Layout (no header/footer). Its
             sections are routes of its own, under /admin/* (AdminRoutes.jsx). */}

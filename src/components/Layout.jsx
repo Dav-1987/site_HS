@@ -1,4 +1,4 @@
-import { useEffect, useRef, Suspense } from 'react';
+import { Fragment, useEffect, useRef, Suspense } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import Header from './Header.jsx';
 import Footer from './Footer.jsx';
@@ -116,7 +116,14 @@ export default function Layout() {
         }`}
       >
         <Suspense fallback={<RouteFallback />}>
-          <Outlet />
+          {/* Keyed so every address mounts its page fresh (one product's
+              gallery state never carries over to the next), while this
+              boundary, the header and the footer stay. A navigation is a
+              transition, so React keeps the current page on screen until the
+              next one's code has loaded instead of showing the skeleton. */}
+          <Fragment key={location.pathname}>
+            <Outlet />
+          </Fragment>
         </Suspense>
       </main>
       <Footer />

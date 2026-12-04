@@ -204,7 +204,12 @@ export default function Footer() {
         {/* Bottom bar */}
         <div className="mt-16 flex flex-col items-start justify-between gap-4 border-t border-primary/10 pt-8 text-xs text-secondary md:flex-row md:items-center">
           <p>
-            © {year}
+            {/* The snapshot is built in one year and read in the next: without
+                this, from 1 January every visitor's year would differ from the
+                HTML (React #418) and the whole page would be rebuilt over a
+                grey skeleton until the next rebuild. React keeps the HTML's
+                year here and the next render writes the current one. */}
+            © <span suppressHydrationWarning>{year}</span>
             {` ${SITE_NAME}. `}
             {t('footer.rights')}
           </p>
