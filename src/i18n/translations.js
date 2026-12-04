@@ -168,8 +168,9 @@ export const translations = {
     'order.modal.promo': 'Haga su reserva hoy y consiga envío y montaje gratis',
     // The WhatsApp way in, above the form (see OrderModal, lib/whatsapp.js).
     'order.whatsapp.button': 'Reservar por WhatsApp',
-    'order.whatsapp.hint':
-      'Se abrirá WhatsApp con tu mensaje ya escrito. Solo tienes que enviarlo.',
+    // Two sentences, two keys: on a phone the second starts its own line.
+    'order.whatsapp.hint': 'WhatsApp se abrirá con el mensaje preparado.',
+    'order.whatsapp.hint2': 'Solo tendrás que enviarlo.',
     'order.whatsapp.or': 'o',
     'order.whatsapp.form': 'Prefiero dejar mis datos',
     'order.whatsapp.message': '¡Hola! Quiero hacer una reserva: {item}',
@@ -457,7 +458,8 @@ export const translations = {
     'order.modal.bulbs': 'Free LED bulbs',
     'order.modal.promo': 'Book today and get free delivery and assembly',
     'order.whatsapp.button': 'Reserve on WhatsApp',
-    'order.whatsapp.hint': 'WhatsApp will open with your message already written. Just send it.',
+    'order.whatsapp.hint': 'WhatsApp will open with the message ready.',
+    'order.whatsapp.hint2': 'You’ll only need to send it.',
     'order.whatsapp.or': 'or',
     'order.whatsapp.form': 'I’d rather leave my details',
     'order.whatsapp.message': 'Hi! I’d like to make a reservation: {item}',
