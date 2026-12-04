@@ -9,6 +9,7 @@
 // the time and the country, and keeps no IP (server/stats.js).
 
 import { OWN_DOMAINS } from '../data/site.js';
+import { readAttribution } from './attribution.js';
 
 export const CLICK_ENDPOINT = '/api/stats/click';
 export const VISIT_ENDPOINT = '/api/stats/visit';
@@ -73,11 +74,28 @@ export function visitSource(referrer) {
 }
 
 /**
+ * The campaign markers of the link this visit arrived by — utm_*, gclid,
+ * fbclid…, read the way the order form reads them (lib/attribution.js). This
+ * visit's own, not the one the form remembers for 90 days. Null if unreadable.
+ */
+function landingAttribution(url, referrer) {
+  try {
+    const { ts: _ts, ...markers } = readAttribution({ url, referrer });
+    return markers;
+  } catch {
+    return null;
+  }
+}
+
+/**
  * Reports a page as the site shows it: the tab's first page begins a visit,
  * every later one is added to it. With no sessionStorage there is no way to
  * tell the two apart, so nothing is sent.
  */
-export function recordPage(path, { storage, referrer = document.referrer, dev = IS_DEV } = {}) {
+export function recordPage(
+  path,
+  { storage, referrer = document.referrer, url = window.location.href, dev = IS_DEV } = {},
+) {
   if (dev) return;
   const store = sessionStore(storage);
   if (!store) return;
@@ -89,7 +107,12 @@ export function recordPage(path, { storage, referrer = document.referrer, dev = 
     }
     const fresh = newKey();
     store.setItem(VISIT_KEY, fresh);
-    send(VISIT_ENDPOINT, { key: fresh, path, source: visitSource(referrer) });
+    send(VISIT_ENDPOINT, {
+      key: fresh,
+      path,
+      source: visitSource(referrer),
+      attribution: landingAttribution(url, referrer),
+    });
   } catch {
     /* storage full or refused */
   }

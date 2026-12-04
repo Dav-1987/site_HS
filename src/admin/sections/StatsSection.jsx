@@ -214,7 +214,11 @@ function VisitsPanel({ visits }) {
           )}
         </section>
         <TopList title="Страны" rows={visits.byCountry} name={(r) => countryName(r.country)} />
-        <TopList title="Откуда пришли" rows={visits.bySource} name={(r) => sourceName(r.source)} />
+        <TopList
+          title="Откуда пришли"
+          rows={visits.bySource}
+          name={(r) => r.channel ?? sourceName(r.source)}
+        />
         <TopList title="Первая страница" rows={visits.byPath} name={(r) => r.label || r.path} />
       </div>
 
@@ -249,7 +253,9 @@ function VisitsPanel({ visits }) {
 
 function VisitRow({ visit }) {
   const [open, setOpen] = useState(false);
-  const [steps, setSteps] = useState(null);
+  // The opened visit: its channel, its link's markers and its steps.
+  const [detail, setDetail] = useState(null);
+  const steps = detail?.steps ?? null;
   const [error, setError] = useState('');
   const bodyId = useId();
 
@@ -259,7 +265,7 @@ function VisitRow({ visit }) {
     if (next && !steps) {
       setError('');
       fetchStatsVisit(visit.id)
-        .then((d) => setSteps(d.visit.steps))
+        .then((d) => setDetail(d.visit))
         .catch((e) => setError(e.message || 'Не удалось загрузить посещение'));
     }
   };
@@ -287,7 +293,7 @@ function VisitRow({ visit }) {
           {visit.label || visit.path}
         </span>
         <span className="col-start-3 truncate text-primary/75 md:col-start-auto">
-          {sourceName(visit.source)}
+          {visit.channel ?? sourceName(visit.source)}
         </span>
         <span className="col-start-3 text-primary/75 md:col-start-auto">
           {countryName(visit.country)}
@@ -311,6 +317,7 @@ function VisitRow({ visit }) {
             </p>
           ) : (
             <>
+              <VisitOrigin detail={detail} />
               <p className="mb-1.5 text-xs text-primary/75">Длительность: {visitLength(visit)}</p>
               <ol className="space-y-1 border-l border-primary/15 pl-4">
                 {steps.map((step, i) => (
@@ -336,6 +343,35 @@ function VisitRow({ visit }) {
         </div>
       )}
     </li>
+  );
+}
+
+/**
+ * Where the opened visit came from: the channel, the ad inside it, and the
+ * markers its link carried, as they came — the campaign names the owner typed
+ * into the ad account, so they can be checked against it.
+ */
+function VisitOrigin({ detail }) {
+  return (
+    <div className="mb-2 space-y-1">
+      <p>
+        <span className="text-primary/75">Откуда: </span>
+        <span className="font-semibold">{detail.channel}</span>
+        {detail.adDetail && <span className="text-primary/75"> · {detail.adDetail}</span>}
+      </p>
+      {detail.markers?.length > 0 && (
+        <ul aria-label="Метки ссылки" className="flex flex-wrap gap-1.5 text-xs">
+          {detail.markers.map((m) => (
+            <li key={m.name} className="border border-primary/20 px-1.5 py-0.5">
+              <span className="text-primary/75">{m.name}:</span> {m.value}
+            </li>
+          ))}
+        </ul>
+      )}
+      {detail.referrer && (
+        <p className="break-all text-xs text-primary/75">Перешёл со страницы: {detail.referrer}</p>
+      )}
+    </div>
   );
 }
 

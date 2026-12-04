@@ -133,13 +133,13 @@ const DEMO_STATS = (() => {
     },
     { id: 1, createdAt: minutesAgo(81), kind: 'reserve', ...product, country: 'FR', outcome: null },
   ];
-  const visit = (id, m, path, label, source, country, pages, nClicks) => ({
+  const visit = (id, m, path, label, channel, country, pages, nClicks) => ({
     id,
     createdAt: minutesAgo(m),
     lastAt: minutesAgo(m - 6),
     path,
     label,
-    source,
+    channel,
     country,
     pages,
     clicks: nClicks,
@@ -160,9 +160,10 @@ const DEMO_STATS = (() => {
         { country: null, count: 2 },
       ],
       bySource: [
-        { source: 'l.instagram.com', count: 22 },
-        { source: '', count: 15 },
-        { source: 'google.com', count: 11 },
+        { channel: 'Meta Ads · Instagram — «demo-diciembre»', count: 18 },
+        { channel: 'Directo / desconocido', count: 15 },
+        { channel: 'Google', count: 11 },
+        { channel: 'Instagram', count: 4 },
       ],
       byPath: [
         { path: '/', label: 'Главная', count: 20 },
@@ -170,24 +171,26 @@ const DEMO_STATS = (() => {
         { path: '/tocadores', label: 'Категория «Tocadores»', count: 10 },
       ],
       list: [
-        visit(1, 20, '/', 'Главная', 'l.instagram.com', 'ES', 4, 3),
-        visit(
-          2,
-          85,
-          '/espejos/Espejo-Alto-F-05',
-          'Товар «Espejo Hollywood»',
-          'google.com',
-          'FR',
-          2,
-          2,
-        ),
-        visit(3, 140, '/tocadores', 'Категория «Tocadores»', '', 'ES', 1, 0),
+        visit(1, 20, '/', 'Главная', 'Meta Ads · Instagram — «demo-diciembre»', 'ES', 4, 3),
+        visit(2, 85, '/espejos/Espejo-Alto-F-05', 'Товар «Espejo Hollywood»', 'Google', 'FR', 2, 2),
+        visit(3, 140, '/tocadores', 'Категория «Tocadores»', 'Directo / desconocido', 'ES', 1, 0),
       ],
     },
   };
 })();
 const DEMO_STATS_VISIT = {
   id: 1,
+  channel: 'Meta Ads · Instagram — «demo-diciembre»',
+  adDetail: 'demo-conjunto · demo-anuncio (paid)',
+  markers: [
+    { name: 'utm_source', value: 'ig' },
+    { name: 'utm_medium', value: 'paid' },
+    { name: 'utm_campaign', value: 'demo-diciembre' },
+    { name: 'utm_content', value: 'demo-conjunto' },
+    { name: 'utm_term', value: 'demo-anuncio' },
+    { name: 'fbclid', value: 'есть' },
+  ],
+  referrer: 'https://l.instagram.com/',
   steps: [
     { type: 'page', at: minutesAgo(20), path: '/', label: 'Главная' },
     { type: 'page', at: minutesAgo(18), path: '/espejos', label: 'Категория «Espejos»' },

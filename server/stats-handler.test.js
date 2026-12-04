@@ -109,6 +109,7 @@ describe('POST /api/stats/visit and /page', () => {
       key: KEY,
       path: '/tocadores',
       source: 'instagram.com',
+      attribution: null,
       country: 'ES',
     });
   });

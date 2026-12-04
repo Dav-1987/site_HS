@@ -27,7 +27,12 @@ describe('siteStats', () => {
 
   it('begins a visit on the tab’s first page and adds the rest to it', () => {
     const storage = memoryStorage();
-    recordPage('/tocadores', { storage, referrer: 'https://www.instagram.com/', dev: false });
+    recordPage('/tocadores', {
+      storage,
+      referrer: 'https://www.instagram.com/',
+      url: 'https://makeup-muebles.com/tocadores?utm_source=ig&utm_medium=paid&utm_campaign=dic&fbclid=AbC',
+      dev: false,
+    });
     recordPage('/tocadores/T-01', { storage, dev: false });
 
     const [visit, page] = sent();
@@ -36,6 +41,17 @@ describe('siteStats', () => {
       key: currentVisitKey(storage),
       path: '/tocadores',
       source: 'instagram.com',
+      // This visit's own link, not the 90-day memory the order form keeps.
+      attribution: {
+        landing: '/tocadores',
+        clickId: 'AbC',
+        clickIdParam: 'fbclid',
+        network: 'meta_ads',
+        utm_source: 'ig',
+        utm_medium: 'paid',
+        utm_campaign: 'dic',
+        referrer: 'https://www.instagram.com/',
+      },
     });
     expect(visit.keepalive).toBe(true);
     expect(page).toEqual({
