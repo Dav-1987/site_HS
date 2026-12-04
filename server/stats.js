@@ -10,6 +10,7 @@
 
 import pool from './db.js';
 import { indexCatalog, pageLabel } from './visit.js';
+import { describeAdDetail, describeAttribution, sanitizeAttribution } from './attribution.js';
 
 export const CLICK_KINDS = Object.freeze(['reserve', 'whatsapp', 'confirm']);
 export const CONFIRM_OUTCOMES = Object.freeze(['invalid', 'sent', 'error']);
@@ -75,7 +76,28 @@ export function parseClick(body) {
   };
 }
 
-/** A visit beginning: `{ visit: { key, path, source } }` or `{ error }`. */
+/**
+ * The visit's own campaign markers — utm_*, the ad click id, the referrer —
+ * as the order form sends them (src/lib/attribution.js), cleaned the same
+ * way; null when there are none. The time stamp is dropped: the row has one.
+ */
+function visitAttribution(input) {
+  const clean = sanitizeAttribution(input);
+  if (!clean) return null;
+  const { ts: _ts, ...rest } = clean;
+  return Object.keys(rest).length ? rest : null;
+}
+
+/**
+ * The channel a visit is credited to, named the way «Заявки» names an order's
+ * («Google Ads — «tocadores»», «Meta Ads · Instagram», «Google»). A visit
+ * without markers falls back to the host it came from.
+ */
+export function visitChannel({ attribution, source }) {
+  return describeAttribution(attribution ?? (source ? { referrer: `https://${source}/` } : null));
+}
+
+/** A visit beginning: `{ visit: { key, path, source, attribution } }` or `{ error }`. */
 export function parseVisit(body) {
   if (!isObject(body)) return { error: 'Expected a JSON object' };
   const key = cleanVisitKey(body.key);
@@ -84,7 +106,7 @@ export function parseVisit(body) {
   if (!path) return { error: 'Invalid path' };
   const source = cleanSource(body.source);
   if (source === null) return { error: 'Invalid source' };
-  return { visit: { key, path, source } };
+  return { visit: { key, path, source, attribution: visitAttribution(body.attribution) } };
 }
 
 /** A further page of a visit: `{ page: { key, path } }` or `{ error }`. */
@@ -114,12 +136,12 @@ export async function saveClick({ kind, productId, productName, country, outcome
 }
 
 /** Starts a visit with its first page. A key already used is left as it is. */
-export async function saveVisit({ key, path, source, country }) {
+export async function saveVisit({ key, path, source, country, attribution }) {
   const { rows } = await pool.query(
-    `INSERT INTO site_visits (visit_key, path, source, country) VALUES ($1, $2, $3, $4)
+    `INSERT INTO site_visits (visit_key, path, source, country, attribution) VALUES ($1, $2, $3, $4, $5)
      ON CONFLICT (visit_key) DO NOTHING
      RETURNING id`,
-    [key, path, source ?? '', country ?? null],
+    [key, path, source ?? '', country ?? null, attribution ? JSON.stringify(attribution) : null],
   );
   if (!rows[0]) return false;
   await pool.query('INSERT INTO visit_pages (visit_id, path) VALUES ($1, $2)', [rows[0].id, path]);
@@ -195,9 +217,19 @@ export async function visitSummary(days, categories = []) {
     ),
     top('country'),
     top('path'),
-    top('source'),
+    // Grouped by the fields the channel's name is made of, then by name: two
+    // visits from one campaign may differ in utm_content, not in channel.
     pool.query(
-      `SELECT v.id, v.created_at, v.path, v.source, v.country,
+      `SELECT source, attribution->>'network' AS network, attribution->>'utm_source' AS utm_source,
+              attribution->>'utm_medium' AS utm_medium, attribution->>'utm_campaign' AS utm_campaign,
+              attribution->>'clickIdParam' AS click_id_param, attribution->>'referrer' AS referrer,
+              COUNT(*)::int AS count
+         FROM site_visits WHERE ${since}
+        GROUP BY 1, 2, 3, 4, 5, 6, 7`,
+      [days],
+    ),
+    pool.query(
+      `SELECT v.id, v.created_at, v.path, v.source, v.country, v.attribution,
               (SELECT COUNT(*)::int FROM visit_pages p WHERE p.visit_id = v.id) AS pages,
               (SELECT MAX(p.created_at) FROM visit_pages p WHERE p.visit_id = v.id) AS last_at,
               (SELECT COUNT(*)::int FROM click_events c WHERE c.visit_key = v.visit_key) AS clicks
@@ -213,7 +245,7 @@ export async function visitSummary(days, categories = []) {
     byDay: byDay.rows,
     byCountry: byCountry.rows,
     byPath: byPath.rows.map((row) => ({ ...row, label: pageLabel(row.path, catalog) })),
-    bySource: bySource.rows,
+    bySource: channelCounts(bySource.rows),
     list: list.rows.map((row) => ({
       id: Number(row.id),
       createdAt: iso(row.created_at),
@@ -221,6 +253,7 @@ export async function visitSummary(days, categories = []) {
       path: row.path,
       label: pageLabel(row.path, catalog),
       source: row.source,
+      channel: visitChannel(row),
       country: row.country,
       pages: row.pages,
       clicks: row.clicks,
@@ -232,9 +265,48 @@ export async function visitSummary(days, categories = []) {
  * One visit, step by step: its pages and its presses in the order they
  * happened. Null when no visit has this id.
  */
+/** The grouped rows of visitSummary, as `[{ channel, count }]`, most first. */
+export function channelCounts(rows) {
+  const counts = new Map();
+  for (const row of rows) {
+    const attribution = visitAttribution({
+      network: row.network,
+      utm_source: row.utm_source,
+      utm_medium: row.utm_medium,
+      utm_campaign: row.utm_campaign,
+      clickIdParam: row.click_id_param,
+      referrer: row.referrer,
+    });
+    const channel = visitChannel({ attribution, source: row.source });
+    counts.set(channel, (counts.get(channel) ?? 0) + row.count);
+  }
+  return [...counts]
+    .map(([channel, count]) => ({ channel, count }))
+    .sort((a, b) => b.count - a.count)
+    .slice(0, TOP_LISTED);
+}
+
+/**
+ * What the visit's link carried, for the opened visit: the utm fields as they
+ * came, and which ad click id (only its name — the id itself says nothing to
+ * a person). Empty when the link carried none.
+ */
+export function visitMarkers(attribution) {
+  const data = visitAttribution(attribution);
+  if (!data) return [];
+  const markers = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term']
+    .filter((key) => data[key])
+    .map((key) => ({ name: key, value: data[key] }));
+  if (data.clickIdParam) markers.push({ name: data.clickIdParam, value: 'есть' });
+  return markers;
+}
+
 export async function visitDetail(id, categories = []) {
   const catalog = indexCatalog(categories);
-  const { rows } = await pool.query('SELECT visit_key FROM site_visits WHERE id = $1', [id]);
+  const { rows } = await pool.query(
+    'SELECT visit_key, source, attribution FROM site_visits WHERE id = $1',
+    [id],
+  );
   if (!rows[0]) return null;
   const [pages, clicks] = await Promise.all([
     pool.query(
@@ -265,5 +337,12 @@ export async function visitDetail(id, categories = []) {
   ];
   // Stable: a page and the press made on it a moment later keep their order.
   steps.sort((a, b) => Date.parse(a.at) - Date.parse(b.at));
-  return { id, steps };
+  return {
+    id,
+    channel: visitChannel(rows[0]),
+    adDetail: describeAdDetail(rows[0].attribution),
+    markers: visitMarkers(rows[0].attribution),
+    referrer: visitAttribution(rows[0].attribution)?.referrer ?? '',
+    steps,
+  };
 }

@@ -285,6 +285,11 @@ CREATE TABLE IF NOT EXISTS site_visits (
 );
 CREATE INDEX IF NOT EXISTS idx_site_visits_created ON site_visits (created_at DESC);
 
+-- The visit's campaign markers — utm_*, the ad click id's name and value, the
+-- referrer — in the shape of orders.attribution (server/attribution.js keeps
+-- the whitelist). NULL for a visit whose link carried none.
+ALTER TABLE site_visits ADD COLUMN IF NOT EXISTS attribution JSONB;
+
 -- visit_pages: every page of a visit, the first included, in order.
 CREATE TABLE IF NOT EXISTS visit_pages (
   id         BIGSERIAL PRIMARY KEY,

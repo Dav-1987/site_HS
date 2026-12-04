@@ -53,7 +53,7 @@ const STATS = (days) => ({
     byDay: [{ day: '2026-12-04', count: 2 }],
     byCountry: [{ country: 'ES', count: 2 }],
     byPath: [{ path: '/', label: 'Главная', count: 2 }],
-    bySource: [{ source: 'instagram.com', count: 2 }],
+    bySource: [{ channel: 'Meta Ads · Instagram — «dic»', count: 2 }],
     list: [
       {
         id: 7,
@@ -62,6 +62,7 @@ const STATS = (days) => ({
         path: '/',
         label: 'Главная',
         source: 'instagram.com',
+        channel: 'Meta Ads · Instagram — «dic»',
         country: 'ES',
         pages: 2,
         clicks: 2,
@@ -80,6 +81,14 @@ beforeEach(() => {
   api.fetchStatsVisit.mockResolvedValue({
     visit: {
       id: 7,
+      channel: 'Meta Ads · Instagram — «dic»',
+      adDetail: 'conjunto-1 · anuncio-2 (paid)',
+      markers: [
+        { name: 'utm_source', value: 'ig' },
+        { name: 'utm_campaign', value: 'dic' },
+        { name: 'fbclid', value: 'есть' },
+      ],
+      referrer: 'https://l.instagram.com/',
       steps: [
         { type: 'page', at: at(0), path: '/', label: 'Главная' },
         { type: 'page', at: at(4), path: '/tocadores/T-01', label: 'Товар «Tocador»' },
@@ -113,7 +122,7 @@ describe('/admin «Статистика»', () => {
 
   it('opens a visit on its pages and presses', async () => {
     openStats();
-    const row = await screen.findByRole('button', { name: /Главная.*instagram\.com/ });
+    const row = await screen.findByRole('button', { name: /Главная.*Meta Ads · Instagram/ });
     expect(row.getAttribute('aria-expanded')).toBe('false');
     fireEvent.click(row);
     expect(row.getAttribute('aria-expanded')).toBe('true');
@@ -121,6 +130,11 @@ describe('/admin «Статистика»', () => {
     expect(screen.getByText('Нажал «¡Reserve ahora!»')).toBeTruthy();
     expect(screen.getByText('Нажал «Confirmar pedido» — заявка ушла')).toBeTruthy();
     expect(api.fetchStatsVisit).toHaveBeenCalledWith(7);
+    // Where it came from, and what its link said.
+    expect(screen.getByText('conjunto-1 · anuncio-2 (paid)', { exact: false })).toBeTruthy();
+    const markers = screen.getByRole('list', { name: 'Метки ссылки' });
+    expect(within(markers).getByText('dic')).toBeTruthy();
+    expect(within(markers).getByText('fbclid:')).toBeTruthy();
   });
 
   it('lists the presses with date, time, product and country, filterable', async () => {
