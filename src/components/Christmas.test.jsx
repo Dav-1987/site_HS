@@ -30,7 +30,7 @@ describe('ChristmasHero', () => {
       'LOS MEJORES REGALOS PARA NAVIDAD Y REYES',
     );
     expect(container.textContent).toContain('Haga su reserva hoy');
-    expect(container.textContent).toContain('y consiga envío y montaje gratis');
+    expect(container.textContent).toContain('y consiga el montaje gratis');
     // The "Ver colección" button and the perks strip are gone.
     expect(container.querySelector('a')).toBeNull();
     expect(container.querySelector('ul')).toBeNull();

@@ -58,7 +58,7 @@ export const translations = {
     'navidad.title.1': 'LOS MEJORES REGALOS',
     'navidad.title.2': 'PARA NAVIDAD Y REYES',
     'navidad.subtitle.1': 'Haga su reserva hoy',
-    'navidad.subtitle.2': 'y consiga envío y montaje gratis',
+    'navidad.subtitle.2': 'y consiga el montaje gratis',
     'navidad.photoAlt': 'Tocador con espejo iluminado junto a un árbol de Navidad',
     'navidad.gifts.title.1': 'REGALOS QUE ILUMINAN',
     'navidad.gifts.title.2': 'ESTA NAVIDAD',
@@ -165,7 +165,7 @@ export const translations = {
     'order.modal.eyebrow': 'RESERVAS',
     // Lines under the gift in the order dialog (see OrderModal).
     'order.modal.bulbs': 'Bombillas LED de regalo',
-    'order.modal.promo': 'Haga su reserva hoy y consiga envío y montaje gratis',
+    'order.modal.promo': 'Haga su reserva hoy y consiga el montaje gratis',
     // The WhatsApp way in, above the form (see OrderModal, lib/whatsapp.js).
     'order.whatsapp.button': 'Reservar por WhatsApp',
     // Two sentences, two keys: on a phone the second starts its own line.
@@ -360,7 +360,7 @@ export const translations = {
     'navidad.title.1': 'THE BEST GIFTS',
     'navidad.title.2': 'FOR CHRISTMAS AND THE KINGS',
     'navidad.subtitle.1': 'Book today',
-    'navidad.subtitle.2': 'and get free delivery and assembly',
+    'navidad.subtitle.2': 'and get free assembly',
     'navidad.photoAlt': 'Dressing table with an illuminated mirror beside a Christmas tree',
     'navidad.gifts.title.1': 'GIFTS THAT LIGHT UP',
     'navidad.gifts.title.2': 'THIS CHRISTMAS',
@@ -456,7 +456,7 @@ export const translations = {
     'footer.emailCopied': 'Copied ✓',
     'order.modal.eyebrow': 'RESERVATIONS',
     'order.modal.bulbs': 'Free LED bulbs',
-    'order.modal.promo': 'Book today and get free delivery and assembly',
+    'order.modal.promo': 'Book today and get free assembly',
     'order.whatsapp.button': 'Reserve on WhatsApp',
     'order.whatsapp.hint': 'WhatsApp will open with the message ready.',
     'order.whatsapp.hint2': 'You’ll only need to send it.',
