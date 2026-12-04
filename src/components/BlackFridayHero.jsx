@@ -5,7 +5,8 @@ import Media from './Media.jsx';
 import Button from './Button.jsx';
 import { homeCatalogLayouts } from '../data/settings.js';
 
-export default function BlackFridayHero() {
+/** `offstage`: the Black Friday look is not on, so its photo must not download. */
+export default function BlackFridayHero({ offstage = false }) {
   const { t } = useLanguage();
   const { settings } = useSettings();
   const { homeCatalogProducts } = useCatalog();
@@ -85,6 +86,7 @@ export default function BlackFridayHero() {
             alt={t('blackFriday.photoAlt')}
             w={1600}
             eager
+            offstage={offstage}
           />
         </div>
       </div>

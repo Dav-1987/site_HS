@@ -64,6 +64,45 @@ describe('ChristmasHero', () => {
     const stage = container.querySelector('.xmas-hero-stage');
     expect(stage.style.getPropertyValue('--xmas-photo-m')).toBe('url("/uploads/table_800.webp")');
   });
+
+  const preloads = () =>
+    [...document.head.querySelectorAll('link[rel="preload"][as="image"]')].map((link) => [
+      link.getAttribute('href'),
+      link.getAttribute('media'),
+      link.getAttribute('fetchpriority'),
+    ]);
+
+  it('asks for the panel first, then the photo, then the tree, each for its screen size', () => {
+    const { unmount } = renderWith(
+      { navidadHero: { image: '/uploads/table.jpg', imageMobile: '/uploads/table-m.jpg' } },
+      <ChristmasHero shown />,
+    );
+    expect(preloads()).toEqual([
+      ['/images/navidad/hero-panel.webp', '(min-width: 1024px)', 'high'],
+      ['/uploads/table_1600.webp', '(min-width: 1024px)', 'high'],
+      ['/uploads/table-m_800.webp', '(max-width: 1023px)', 'high'],
+      ['/images/navidad/hero-tree.webp', null, 'high'],
+    ]);
+    unmount();
+  });
+
+  it('preloads the original picture while no photo is set', () => {
+    const { unmount } = renderWith({}, <ChristmasHero shown />);
+    expect(preloads()).toEqual([
+      ['/images/navidad/hero.webp', '(min-width: 1024px)', 'high'],
+      ['/images/navidad/hero-mobile.webp', '(max-width: 1023px)', 'high'],
+    ]);
+    unmount();
+  });
+
+  it('fetches nothing early once the season is over', () => {
+    const { unmount } = renderWith(
+      { navidadHero: { image: '/uploads/table.jpg' } },
+      <ChristmasHero shown={false} />,
+    );
+    expect(preloads()).toEqual([]);
+    unmount();
+  });
 });
 
 describe('ChristmasGifts', () => {

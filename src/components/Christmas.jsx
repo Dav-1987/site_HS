@@ -36,29 +36,72 @@ function heroPhotoStyle(hero) {
   };
 }
 
-export function ChristmasHero() {
+const DESKTOP = '(min-width: 1024px)';
+const PHONE = '(max-width: 1023px)';
+
+/**
+ * The hero's pictures are CSS backgrounds, so on its own the browser finds them
+ * only once the stylesheet is in, at low priority and behind every other image
+ * — and the green panel came last: for a second the owner's photo stood next to
+ * a bare green block, with no curve and no branches. Preloads in <head> ask for
+ * the layers at once, in the order they must appear: panel, photo, tree. Each
+ * screen size gets only the files its layout uses.
+ */
+function heroPreloads(hero) {
+  if (!hero?.image) {
+    return [
+      { href: '/images/navidad/hero.webp', media: DESKTOP },
+      { href: '/images/navidad/hero-mobile.webp', media: PHONE },
+    ];
+  }
+  return [
+    { href: '/images/navidad/hero-panel.webp', media: DESKTOP },
+    { href: resolveImage(hero.image, 1600), media: DESKTOP },
+    { href: resolveImage(hero.imageMobile || hero.image, 800), media: PHONE },
+    { href: '/images/navidad/hero-tree.webp' },
+  ];
+}
+
+/** `shown`: the Christmas look is on, so its pictures are worth fetching early. */
+export function ChristmasHero({ shown = false }) {
   const { t } = useLanguage();
   const { settings } = useSettings();
   const photoStyle = heroPhotoStyle(settings.navidadHero);
   return (
-    <section className="xmas-hero">
-      <div className={`xmas-hero-stage ${photoStyle ? 'xmas-hero-custom' : ''}`} style={photoStyle}>
-        <div className="xmas-hero-photo" role="img" aria-label={t('navidad.photoAlt')}>
-          {photoStyle && <span aria-hidden="true" className="xmas-hero-tree" />}
+    <>
+      {shown &&
+        heroPreloads(settings.navidadHero).map(({ href, media }) => (
+          <link
+            key={href + (media || '')}
+            rel="preload"
+            as="image"
+            href={href}
+            media={media}
+            fetchPriority="high"
+          />
+        ))}
+      <section className="xmas-hero">
+        <div
+          className={`xmas-hero-stage ${photoStyle ? 'xmas-hero-custom' : ''}`}
+          style={photoStyle}
+        >
+          <div className="xmas-hero-photo" role="img" aria-label={t('navidad.photoAlt')}>
+            {photoStyle && <span aria-hidden="true" className="xmas-hero-tree" />}
+          </div>
+          <div className="xmas-hero-panel">
+            <span aria-hidden="true" className="xmas-hero-ornaments" />
+            <span aria-hidden="true" className="xmas-hero-spray" />
+            <h1 className="xmas-hero-title">
+              <span>{t('navidad.title.1')}</span> <span>{t('navidad.title.2')}</span>
+            </h1>
+            <p className="xmas-hero-text">
+              {t('navidad.subtitle.1')} <br />
+              {t('navidad.subtitle.2')}
+            </p>
+          </div>
         </div>
-        <div className="xmas-hero-panel">
-          <span aria-hidden="true" className="xmas-hero-ornaments" />
-          <span aria-hidden="true" className="xmas-hero-spray" />
-          <h1 className="xmas-hero-title">
-            <span>{t('navidad.title.1')}</span> <span>{t('navidad.title.2')}</span>
-          </h1>
-          <p className="xmas-hero-text">
-            {t('navidad.subtitle.1')} <br />
-            {t('navidad.subtitle.2')}
-          </p>
-        </div>
-      </div>
-    </section>
+      </section>
+    </>
   );
 }
 
