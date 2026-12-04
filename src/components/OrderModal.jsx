@@ -488,7 +488,10 @@ export default function OrderModal({ product, gift, isOpen, onClose }) {
                     {t('order.whatsapp.button')}
                   </a>
                   <p className="mt-2.5 text-center text-xs leading-relaxed text-primary/60">
-                    {t('order.whatsapp.hint')}
+                    {t('order.whatsapp.hint')}{' '}
+                    {/* Its own line everywhere: on a phone the pair wrapped mid-sentence,
+                        and on a computer it left "enviarlo." alone on the second line. */}
+                    <span className="block">{t('order.whatsapp.hint2')}</span>
                   </p>
 
                   <div
@@ -518,7 +521,7 @@ export default function OrderModal({ product, gift, isOpen, onClose }) {
                 <button
                   type="button"
                   onClick={() => setFormOpen(false)}
-                  className="touch-target mx-auto mt-3 flex items-center gap-1.5 px-2 text-xs uppercase tracking-[0.15em] text-accent-text transition-opacity hover:opacity-70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                  className="touch-target mx-auto mt-3 flex items-center gap-1.5 px-2 text-xs font-bold uppercase tracking-[0.15em] text-whatsapp-dark transition-opacity hover:opacity-70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                 >
                   <span aria-hidden="true">←</span>
                   <IconWhatsApp className="h-3.5 w-3.5 shrink-0" />

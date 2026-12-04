@@ -17,7 +17,9 @@ export default {
         // green is what people recognise at a glance. Fixed, not themed — the
         // ink is dark on every season's palette, white on this green would
         // read 2:1.
-        whatsapp: { DEFAULT: '#25D366', hover: '#1EBE5A', ink: '#0B3B1F' },
+        // `dark` is WhatsApp's own deep green, for its name set as text: the
+        // bright one reads 1.7:1 on the beige, this one 6:1.
+        whatsapp: { DEFAULT: '#25D366', hover: '#1EBE5A', ink: '#0B3B1F', dark: '#075E54' },
       },
       fontFamily: {
         serif: ['"Oswald"', 'sans-serif'],
