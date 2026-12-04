@@ -1,6 +1,9 @@
 import { useEffect, useId, useRef, useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import { useLanguage } from '../i18n/LanguageContext.jsx';
+import { useSettings } from '../settings/SettingsContext.jsx';
 import {
+  trackGa4Event,
   trackPixel,
   setPixelUserData,
   buildUserData,
@@ -22,12 +25,29 @@ import {
   normalizePhone,
 } from '../../server/order-data.js';
 import { isShoppingBot } from '../../server/device.js';
-import { hasFreeBulbs, productDiscount, productFullName, productLabel } from '../data/catalog.js';
+import {
+  hasFreeBulbs,
+  productDiscount,
+  productDisplayName,
+  productFullName,
+  productLabel,
+} from '../data/catalog.js';
+import { SITE } from '../data/site.js';
+import { reservationMessage, whatsappChatUrl, whatsappNumber } from '../lib/whatsapp.js';
 import { GiftLine, IconGift } from './Gift.jsx';
 import IconWhatsApp from './IconWhatsApp.jsx';
 
 export default function OrderModal({ product, gift, isOpen, onClose }) {
   const { lang, t } = useLanguage();
+  const { settings } = useSettings();
+  const { pathname } = useLocation();
+  // WhatsApp first, the form one tap behind it. A chat asks nothing of the
+  // visitor before they reach a person; the form stays for whoever has no
+  // WhatsApp or would rather be called, and it is still the only path that
+  // records a lead. No number in /admin, no WhatsApp: the form alone, as before.
+  const waNumber = whatsappNumber(settings?.contact?.whatsapp);
+  const [formOpen, setFormOpen] = useState(false);
+  const showForm = formOpen || !waNumber;
   const idPrefix = useId();
   const fieldIds = {
     title: `${idPrefix}-title`,
@@ -78,7 +98,8 @@ export default function OrderModal({ product, gift, isOpen, onClose }) {
           ).filter((el) => el.tabIndex !== -1 && !el.disabled)
         : [];
 
-    dialog?.querySelector('input[name="name"]')?.focus();
+    // The WhatsApp button when there is one, else the form's first field.
+    dialog?.querySelector('[data-autofocus], input[name="name"]')?.focus();
 
     const onKey = (e) => {
       if (e.key === 'Escape') {
@@ -150,6 +171,7 @@ export default function OrderModal({ product, gift, isOpen, onClose }) {
       setSending(false);
       setSent(false);
       setServerError('');
+      setFormOpen(false);
       submitInFlightRef.current = false;
       leadTrackedRef.current = false;
       // Keep one id across network retries while this order dialog is open.
@@ -183,6 +205,12 @@ export default function OrderModal({ product, gift, isOpen, onClose }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isOpen]);
 
+  // Revealing the form puts the visitor in its first field, the way opening
+  // the dialog used to.
+  useEffect(() => {
+    if (formOpen) dialogRef.current?.querySelector('input[name="name"]')?.focus();
+  }, [formOpen]);
+
   if (!isOpen) return null;
 
   const label = productLabel(product);
@@ -191,6 +219,33 @@ export default function OrderModal({ product, gift, isOpen, onClose }) {
     .replace(/\s+/g, ' ')
     .trim();
   const { price } = productDiscount(product);
+
+  const waHref = waNumber
+    ? whatsappChatUrl(
+        waNumber,
+        reservationMessage({
+          t,
+          item: [productDisplayName(product, lang), productSize].filter(Boolean).join(' '),
+          gift: gift?.shortName,
+          bulbs: hasFreeBulbs(product),
+          url: `${SITE}${pathname}`,
+        }),
+      )
+    : null;
+
+  // A tap is an intent to write, not a lead: nobody knows whether the message
+  // was sent. So it goes to Meta as Contact and to GA4 as its own event, and
+  // the Lead conversions stay with the form, where a request really arrived.
+  const handleWhatsAppClick = () => {
+    const value = price > 0 ? { value: price, currency: 'EUR' } : null;
+    trackPixel('Contact', {
+      content_type: 'product',
+      content_ids: [product.id],
+      content_name: label,
+      ...value,
+    });
+    trackGa4Event('whatsapp_click', { item_id: product.id, item_name: label, ...value });
+  };
 
   const validate = () => {
     const e = {};
@@ -376,205 +431,250 @@ export default function OrderModal({ product, gift, isOpen, onClose }) {
                 <p className="text-center text-xs font-bold text-promo">{t('order.modal.promo')}</p>
               </div>
 
-              <form onSubmit={handleSubmit} className="mt-5 space-y-3" noValidate>
-                <div>
-                  <label
-                    htmlFor={fieldIds.name}
-                    className="mb-1 block text-xs uppercase tracking-[0.2em] text-primary/70"
+              {!showForm && (
+                <div className="mt-6">
+                  {/* A new tab on a computer, where wa.me opens WhatsApp Web
+                      and the product page should still be there after; on a
+                      phone the link hands over to the app either way. */}
+                  <a
+                    href={waHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-autofocus
+                    onClick={handleWhatsAppClick}
+                    className="touch-target flex w-full items-center justify-center gap-2 bg-whatsapp px-4 text-xs font-semibold uppercase tracking-[0.2em] text-whatsapp-ink transition-colors hover:bg-whatsapp-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
                   >
-                    {t('order.form.name')} *
-                  </label>
-                  <input
-                    id={fieldIds.name}
-                    type="text"
-                    name="name"
-                    autoComplete="name"
-                    value={name}
-                    onChange={(e) => {
-                      setName(e.target.value);
-                      setErrors((p) => ({ ...p, name: '' }));
-                    }}
-                    placeholder={t('order.form.name.placeholder')}
-                    aria-invalid={Boolean(errors.name)}
-                    aria-describedby={errors.name ? fieldIds.nameError : undefined}
-                    className="w-full border border-primary/20 bg-transparent px-3 py-2.5 text-sm text-primary outline-none transition-colors focus:border-accent focus-visible:ring-2 focus-visible:ring-accent/40"
-                  />
-                  {errors.name && (
-                    <p id={fieldIds.nameError} role="alert" className="mt-1 text-xs text-danger">
-                      {errors.name}
-                    </p>
-                  )}
-                </div>
+                    <IconWhatsApp className="h-5 w-5 shrink-0" />
+                    {t('order.whatsapp.button')}
+                  </a>
+                  <p className="mt-2.5 text-center text-xs leading-relaxed text-primary/60">
+                    {t('order.whatsapp.hint')}
+                  </p>
 
-                <div>
-                  <label
-                    htmlFor={fieldIds.country}
-                    className="mb-1 block text-xs uppercase tracking-[0.2em] text-primary/70"
+                  <div
+                    className="my-4 flex items-center gap-3 text-xs text-primary/50"
+                    aria-hidden="true"
                   >
-                    {t('order.form.country')} *
-                  </label>
-                  <select
-                    id={fieldIds.country}
-                    name="country"
-                    autoComplete="country"
-                    required
-                    value={country}
-                    onChange={(e) => {
-                      setCountry(e.target.value);
-                      setErrors((p) => ({ ...p, country: '', phone: '' }));
-                    }}
-                    aria-invalid={Boolean(errors.country)}
-                    aria-describedby={errors.country ? fieldIds.countryError : undefined}
-                    className="w-full border border-primary/20 bg-background px-3 py-2.5 text-sm text-primary outline-none transition-colors focus:border-accent focus-visible:ring-2 focus-visible:ring-accent/40"
-                  >
-                    {getShippingCountryOptions(lang).map(({ code, name: countryName }) => (
-                      <option key={code} value={code}>
-                        {countryName}
-                      </option>
-                    ))}
-                  </select>
-                  {errors.country && (
-                    <p id={fieldIds.countryError} role="alert" className="mt-1 text-xs text-danger">
-                      {errors.country}
-                    </p>
-                  )}
-                </div>
+                    <span className="h-px flex-1 bg-primary/15" />
+                    {t('order.whatsapp.or')}
+                    <span className="h-px flex-1 bg-primary/15" />
+                  </div>
 
-                <div>
-                  <label
-                    htmlFor={fieldIds.phone}
-                    className="mb-1 block text-xs uppercase tracking-[0.2em] text-primary/70"
+                  <button
+                    type="button"
+                    onClick={() => setFormOpen(true)}
+                    className="touch-target mx-auto flex items-center px-2 text-xs uppercase tracking-[0.15em] text-accent-text underline underline-offset-[3px] transition-opacity hover:opacity-70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                   >
-                    {/* Named for WhatsApp so people leave the number they use
+                    {t('order.whatsapp.form')}
+                  </button>
+                </div>
+              )}
+
+              {showForm && (
+                <form onSubmit={handleSubmit} className="mt-5 space-y-3" noValidate>
+                  <div>
+                    <label
+                      htmlFor={fieldIds.name}
+                      className="mb-1 block text-xs uppercase tracking-[0.2em] text-primary/70"
+                    >
+                      {t('order.form.name')} *
+                    </label>
+                    <input
+                      id={fieldIds.name}
+                      type="text"
+                      name="name"
+                      autoComplete="name"
+                      value={name}
+                      onChange={(e) => {
+                        setName(e.target.value);
+                        setErrors((p) => ({ ...p, name: '' }));
+                      }}
+                      placeholder={t('order.form.name.placeholder')}
+                      aria-invalid={Boolean(errors.name)}
+                      aria-describedby={errors.name ? fieldIds.nameError : undefined}
+                      className="w-full border border-primary/20 bg-transparent px-3 py-2.5 text-sm text-primary outline-none transition-colors focus:border-accent focus-visible:ring-2 focus-visible:ring-accent/40"
+                    />
+                    {errors.name && (
+                      <p id={fieldIds.nameError} role="alert" className="mt-1 text-xs text-danger">
+                        {errors.name}
+                      </p>
+                    )}
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor={fieldIds.country}
+                      className="mb-1 block text-xs uppercase tracking-[0.2em] text-primary/70"
+                    >
+                      {t('order.form.country')} *
+                    </label>
+                    <select
+                      id={fieldIds.country}
+                      name="country"
+                      autoComplete="country"
+                      required
+                      value={country}
+                      onChange={(e) => {
+                        setCountry(e.target.value);
+                        setErrors((p) => ({ ...p, country: '', phone: '' }));
+                      }}
+                      aria-invalid={Boolean(errors.country)}
+                      aria-describedby={errors.country ? fieldIds.countryError : undefined}
+                      className="w-full border border-primary/20 bg-background px-3 py-2.5 text-sm text-primary outline-none transition-colors focus:border-accent focus-visible:ring-2 focus-visible:ring-accent/40"
+                    >
+                      {getShippingCountryOptions(lang).map(({ code, name: countryName }) => (
+                        <option key={code} value={code}>
+                          {countryName}
+                        </option>
+                      ))}
+                    </select>
+                    {errors.country && (
+                      <p
+                        id={fieldIds.countryError}
+                        role="alert"
+                        className="mt-1 text-xs text-danger"
+                      >
+                        {errors.country}
+                      </p>
+                    )}
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor={fieldIds.phone}
+                      className="mb-1 block text-xs uppercase tracking-[0.2em] text-primary/70"
+                    >
+                      {/* Named for WhatsApp so people leave the number they use
                         there. The gaps around the icon are margins, not spaces,
                         or the accessible name would read "( WhatsApp)". The mark
                         is a solid shape, so a stroke is what makes it bold. */}
-                    {t('order.form.phone')} (
-                    <span className="font-bold">
-                      <IconWhatsApp className="ml-0.5 mr-1 inline-block h-3.5 w-3.5 stroke-current stroke-1 align-[-0.2em]" />
-                      WhatsApp
-                    </span>
-                    ) *
-                  </label>
-                  <input
-                    id={fieldIds.phone}
-                    type="tel"
-                    name="phone"
-                    autoComplete="tel"
-                    inputMode="tel"
-                    value={phone}
-                    onChange={(e) => {
-                      setPhone(e.target.value);
-                      setErrors((p) => ({ ...p, phone: '' }));
-                    }}
-                    placeholder={`${getCountryCallingPrefix(country)} …`}
-                    aria-invalid={Boolean(errors.phone)}
-                    aria-describedby={errors.phone ? fieldIds.phoneError : undefined}
-                    className="w-full border border-primary/20 bg-transparent px-3 py-2.5 text-sm text-primary outline-none transition-colors focus:border-accent focus-visible:ring-2 focus-visible:ring-accent/40"
-                  />
-                  {errors.phone && (
-                    <p id={fieldIds.phoneError} role="alert" className="mt-1 text-xs text-danger">
-                      {errors.phone}
-                    </p>
-                  )}
-                </div>
+                      {t('order.form.phone')} (
+                      <span className="font-bold">
+                        <IconWhatsApp className="ml-0.5 mr-1 inline-block h-3.5 w-3.5 stroke-current stroke-1 align-[-0.2em]" />
+                        WhatsApp
+                      </span>
+                      ) *
+                    </label>
+                    <input
+                      id={fieldIds.phone}
+                      type="tel"
+                      name="phone"
+                      autoComplete="tel"
+                      inputMode="tel"
+                      value={phone}
+                      onChange={(e) => {
+                        setPhone(e.target.value);
+                        setErrors((p) => ({ ...p, phone: '' }));
+                      }}
+                      placeholder={`${getCountryCallingPrefix(country)} …`}
+                      aria-invalid={Boolean(errors.phone)}
+                      aria-describedby={errors.phone ? fieldIds.phoneError : undefined}
+                      className="w-full border border-primary/20 bg-transparent px-3 py-2.5 text-sm text-primary outline-none transition-colors focus:border-accent focus-visible:ring-2 focus-visible:ring-accent/40"
+                    />
+                    {errors.phone && (
+                      <p id={fieldIds.phoneError} role="alert" className="mt-1 text-xs text-danger">
+                        {errors.phone}
+                      </p>
+                    )}
+                  </div>
 
-                <div>
-                  <label
-                    htmlFor={fieldIds.postalCode}
-                    className="mb-1 block text-xs uppercase tracking-[0.2em] text-primary/70"
-                  >
-                    {t('order.form.postalCode')} *
-                  </label>
-                  <input
-                    id={fieldIds.postalCode}
-                    type="text"
-                    name="postalCode"
-                    autoComplete="postal-code"
-                    value={postalCode}
-                    onChange={(e) => {
-                      setPostalCode(e.target.value);
-                      setErrors((p) => ({ ...p, postalCode: '' }));
-                    }}
-                    placeholder={getPostalCodePlaceholder(country)}
-                    aria-invalid={Boolean(errors.postalCode)}
-                    aria-describedby={errors.postalCode ? fieldIds.postalCodeError : undefined}
-                    className="w-full border border-primary/20 bg-transparent px-3 py-2.5 text-sm text-primary outline-none transition-colors focus:border-accent focus-visible:ring-2 focus-visible:ring-accent/40"
-                  />
-                  {errors.postalCode && (
-                    <p
-                      id={fieldIds.postalCodeError}
-                      role="alert"
-                      className="mt-1 text-xs text-danger"
+                  <div>
+                    <label
+                      htmlFor={fieldIds.postalCode}
+                      className="mb-1 block text-xs uppercase tracking-[0.2em] text-primary/70"
                     >
-                      {errors.postalCode}
+                      {t('order.form.postalCode')} *
+                    </label>
+                    <input
+                      id={fieldIds.postalCode}
+                      type="text"
+                      name="postalCode"
+                      autoComplete="postal-code"
+                      value={postalCode}
+                      onChange={(e) => {
+                        setPostalCode(e.target.value);
+                        setErrors((p) => ({ ...p, postalCode: '' }));
+                      }}
+                      placeholder={getPostalCodePlaceholder(country)}
+                      aria-invalid={Boolean(errors.postalCode)}
+                      aria-describedby={errors.postalCode ? fieldIds.postalCodeError : undefined}
+                      className="w-full border border-primary/20 bg-transparent px-3 py-2.5 text-sm text-primary outline-none transition-colors focus:border-accent focus-visible:ring-2 focus-visible:ring-accent/40"
+                    />
+                    {errors.postalCode && (
+                      <p
+                        id={fieldIds.postalCodeError}
+                        role="alert"
+                        className="mt-1 text-xs text-danger"
+                      >
+                        {errors.postalCode}
+                      </p>
+                    )}
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor={fieldIds.address}
+                      className="mb-1 block text-xs uppercase tracking-[0.2em] text-primary/70"
+                    >
+                      {t('order.form.address')}
+                    </label>
+                    <input
+                      id={fieldIds.address}
+                      type="text"
+                      name="address"
+                      autoComplete="street-address"
+                      value={address}
+                      onChange={(e) => setAddress(e.target.value)}
+                      placeholder={t('order.form.address.placeholder')}
+                      className="w-full border border-primary/20 bg-transparent px-3 py-2.5 text-sm text-primary outline-none transition-colors focus:border-accent focus-visible:ring-2 focus-visible:ring-accent/40"
+                    />
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor={fieldIds.comment}
+                      className="mb-1 block text-xs uppercase tracking-[0.2em] text-primary/70"
+                    >
+                      {t('order.form.comment')}
+                    </label>
+                    <textarea
+                      id={fieldIds.comment}
+                      name="comment"
+                      value={comment}
+                      onChange={(e) => setComment(e.target.value)}
+                      rows={2}
+                      placeholder={t('order.form.comment.placeholder')}
+                      className="w-full resize-none border border-primary/20 bg-transparent px-3 py-2.5 text-sm text-primary outline-none transition-colors focus:border-accent focus-visible:ring-2 focus-visible:ring-accent/40"
+                    />
+                  </div>
+
+                  {serverError && (
+                    <p role="alert" aria-live="assertive" className="text-xs text-danger">
+                      {serverError}
                     </p>
                   )}
-                </div>
 
-                <div>
-                  <label
-                    htmlFor={fieldIds.address}
-                    className="mb-1 block text-xs uppercase tracking-[0.2em] text-primary/70"
-                  >
-                    {t('order.form.address')}
-                  </label>
                   <input
-                    id={fieldIds.address}
                     type="text"
-                    name="address"
-                    autoComplete="street-address"
-                    value={address}
-                    onChange={(e) => setAddress(e.target.value)}
-                    placeholder={t('order.form.address.placeholder')}
-                    className="w-full border border-primary/20 bg-transparent px-3 py-2.5 text-sm text-primary outline-none transition-colors focus:border-accent focus-visible:ring-2 focus-visible:ring-accent/40"
+                    name="_gotcha"
+                    className="hidden"
+                    tabIndex={-1}
+                    aria-hidden="true"
                   />
-                </div>
 
-                <div>
-                  <label
-                    htmlFor={fieldIds.comment}
-                    className="mb-1 block text-xs uppercase tracking-[0.2em] text-primary/70"
+                  <button
+                    type="submit"
+                    disabled={sending}
+                    aria-busy={sending}
+                    className="touch-target w-full bg-primary px-4 text-xs uppercase tracking-[0.25em] text-background transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 disabled:opacity-50"
                   >
-                    {t('order.form.comment')}
-                  </label>
-                  <textarea
-                    id={fieldIds.comment}
-                    name="comment"
-                    value={comment}
-                    onChange={(e) => setComment(e.target.value)}
-                    rows={2}
-                    placeholder={t('order.form.comment.placeholder')}
-                    className="w-full resize-none border border-primary/20 bg-transparent px-3 py-2.5 text-sm text-primary outline-none transition-colors focus:border-accent focus-visible:ring-2 focus-visible:ring-accent/40"
-                  />
-                </div>
-
-                {serverError && (
-                  <p role="alert" aria-live="assertive" className="text-xs text-danger">
-                    {serverError}
+                    {sending ? t('order.form.sending') : t('order.form.submit')}
+                  </button>
+                  <p className="text-center text-xs leading-relaxed text-primary/60">
+                    {t('order.form.privacyNotice')}
                   </p>
-                )}
-
-                <input
-                  type="text"
-                  name="_gotcha"
-                  className="hidden"
-                  tabIndex={-1}
-                  aria-hidden="true"
-                />
-
-                <button
-                  type="submit"
-                  disabled={sending}
-                  aria-busy={sending}
-                  className="touch-target w-full bg-primary px-4 text-xs uppercase tracking-[0.25em] text-background transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 disabled:opacity-50"
-                >
-                  {sending ? t('order.form.sending') : t('order.form.submit')}
-                </button>
-                <p className="text-center text-xs leading-relaxed text-primary/60">
-                  {t('order.form.privacyNotice')}
-                </p>
-              </form>
+                </form>
+              )}
             </>
           )}
         </div>

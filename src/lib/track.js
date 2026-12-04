@@ -176,6 +176,17 @@ export function trackGa4Lead({ value, currency = 'EUR' } = {}) {
 }
 
 /**
+ * Any other GA4 event, pinned to the GA4 property for the same reason as the
+ * lead above. For signals that are not a lead — a tap on the WhatsApp button
+ * says someone meant to write, not that they did.
+ */
+export function trackGa4Event(name, params = {}) {
+  if (typeof window !== 'undefined' && typeof window.gtag === 'function') {
+    window.gtag('event', name, { send_to: GA4_ID, ...params });
+  }
+}
+
+/**
  * Read Meta's browser identifiers for server-side (Conversions API) matching:
  * `_fbp` (browser id) and `_fbc` (click id). When `_fbc` isn't set yet but the
  * URL carries an `fbclid`, derive it in Meta's `fb.1.<ts>.<fbclid>` format.
