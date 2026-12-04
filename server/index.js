@@ -53,6 +53,8 @@ import { createQueue, isStale, revisionOf } from './revision.js';
 import { listOrders, deleteOrder, getOrderOrigin, parseOrderPatch, updateOrder } from './orders.js';
 import { findOrderVisit } from './visit.js';
 import { handleOrder } from './order-handler.js';
+import { handleClick, handlePage, handleVisit } from './stats-handler.js';
+import { listClicks, parseDays, visitDetail, visitSummary } from './stats.js';
 import { buildGoogleFeed, buildMetaFeed, buildPinterestFeed } from './feed.js';
 import { buildRedirectIndex, resolveRedirect, withQuery } from './redirects.js';
 import { rebuildConfigured, triggerRebuild, getLatestRun } from './rebuild.js';
@@ -831,6 +833,52 @@ app.get('/api/orders/:id/visit', async (req, res) => {
   } catch (err) {
     console.error('order visit failed', err);
     res.status(500).json({ error: 'Failed to read the visit' });
+  }
+});
+
+// ─── /api/stats — visits and reservation clicks for /admin «Статистика» ─────
+//
+// The site reports them itself (src/lib/siteStats.js); see stats.js for what
+// is kept. Generous limits: a visitor pressing around is still one person, and
+// the limit is only there to stop one address filling the table.
+
+const statsRateLimit = rateLimit({
+  windowMs: 60 * 1000,
+  max: 60,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: { error: 'Too many requests, try again in a minute' },
+});
+
+app.post('/api/stats/click', statsRateLimit, handleClick);
+app.post('/api/stats/visit', statsRateLimit, handleVisit);
+app.post('/api/stats/page', statsRateLimit, handlePage);
+
+app.get('/api/stats', async (req, res) => {
+  if (!isAuthenticated(req)) return res.status(401).json({ error: 'Unauthorized' });
+  const days = parseDays(req.query.days);
+  try {
+    const categories = await readOrSeedCatalog();
+    const [clicks, visits] = await Promise.all([listClicks(days), visitSummary(days, categories)]);
+    res.json({ days, clicks, visits });
+  } catch (err) {
+    console.error('stats GET failed', err);
+    res.status(500).json({ error: 'Failed to load statistics' });
+  }
+});
+
+// One visit opened in /admin: its pages and presses, in order.
+app.get('/api/stats/visits/:id', async (req, res) => {
+  if (!isAuthenticated(req)) return res.status(401).json({ error: 'Unauthorized' });
+  const id = idParam(req);
+  if (!id) return res.status(400).json({ error: 'Invalid visit id' });
+  try {
+    const visit = await visitDetail(id, await readOrSeedCatalog());
+    if (!visit) return res.status(404).json({ error: 'Visit not found' });
+    res.json({ visit });
+  } catch (err) {
+    console.error('stats visit GET failed', err);
+    res.status(500).json({ error: 'Failed to load the visit' });
   }
 });
 

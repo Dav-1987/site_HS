@@ -173,6 +173,10 @@ export const translations = {
     'order.whatsapp.hint2': 'Solo tendrás que enviarlo.',
     'order.whatsapp.or': 'o',
     'order.whatsapp.form': 'Prefiero dejar mis datos',
+    // On a computer the form is open under the WhatsApp button: a title over
+    // the button, and the line between the two ways.
+    'order.whatsapp.title': 'Reserva por WhatsApp',
+    'order.whatsapp.orForm': 'o haz tu pedido directamente',
     'order.whatsapp.message': '¡Hola! Quiero hacer una reserva: {item}',
     'order.whatsapp.gifts': '(con {list} de regalo)',
     'order.whatsapp.bulbs': 'bombillas LED',
@@ -462,6 +466,8 @@ export const translations = {
     'order.whatsapp.hint2': 'You’ll only need to send it.',
     'order.whatsapp.or': 'or',
     'order.whatsapp.form': 'I’d rather leave my details',
+    'order.whatsapp.title': 'Book on WhatsApp',
+    'order.whatsapp.orForm': 'or place your order directly',
     'order.whatsapp.message': 'Hi! I’d like to make a reservation: {item}',
     'order.whatsapp.gifts': '(with {list} as a gift)',
     'order.whatsapp.bulbs': 'LED bulbs',

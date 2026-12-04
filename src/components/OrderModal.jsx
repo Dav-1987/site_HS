@@ -34,6 +34,8 @@ import {
 } from '../data/catalog.js';
 import { SITE } from '../data/site.js';
 import { reservationMessage, whatsappChatUrl, whatsappNumber } from '../lib/whatsapp.js';
+import { recordClick } from '../lib/siteStats.js';
+import { useIsDesktop } from '../lib/useIsDesktop.js';
 import { GiftLine, IconGift } from './Gift.jsx';
 import IconWhatsApp from './IconWhatsApp.jsx';
 
@@ -45,9 +47,16 @@ export default function OrderModal({ product, gift, isOpen, onClose }) {
   // visitor before they reach a person; the form stays for whoever has no
   // WhatsApp or would rather be called, and it is still the only path that
   // records a lead. No number in /admin, no WhatsApp: the form alone, as before.
+  //
+  // On a computer there is room for both, and a computer is where WhatsApp is
+  // least likely to be at hand (wa.me opens WhatsApp Web, which wants a phone
+  // to scan a code): the button stays on top, the form open under it.
   const waNumber = whatsappNumber(settings?.contact?.whatsapp);
+  const desktop = useIsDesktop();
   const [formOpen, setFormOpen] = useState(false);
-  const showForm = formOpen || !waNumber;
+  const showForm = formOpen || !waNumber || desktop;
+  // The phone's layout: WhatsApp or the form, one at a time.
+  const oneAtATime = Boolean(waNumber) && !desktop;
   const idPrefix = useId();
   const fieldIds = {
     title: `${idPrefix}-title`,
@@ -180,7 +189,7 @@ export default function OrderModal({ product, gift, isOpen, onClose }) {
   // form by the link pops the entry; closing the whole dialog is the effect
   // above's to unwind, so it is left in place then.
   useEffect(() => {
-    if (!isOpen || !formOpen || !waNumber) return undefined;
+    if (!isOpen || !formOpen || !oneAtATime) return undefined;
     let leftByBack = false;
     history.pushState({ orderModal: true, orderForm: true }, '');
     const onPop = () => {
@@ -193,7 +202,7 @@ export default function OrderModal({ product, gift, isOpen, onClose }) {
       window.removeEventListener('popstate', onPop);
       if (!leftByBack && !dialogUnwoundRef.current) history.back();
     };
-  }, [isOpen, formOpen, waNumber]);
+  }, [isOpen, formOpen, oneAtATime]);
 
   useEffect(() => {
     if (isOpen) {
@@ -225,6 +234,7 @@ export default function OrderModal({ product, gift, isOpen, onClose }) {
           ? { value: productDiscount(product).price, currency: 'EUR' }
           : null),
       });
+      recordClick('reserve', product.id);
       // GTM Custom Event trigger — feeds the Pinterest Tag's AddToCart tag. See
       // pushDataLayer in track.js.
       pushDataLayer('add_to_cart', {
@@ -285,6 +295,7 @@ export default function OrderModal({ product, gift, isOpen, onClose }) {
       ...value,
     });
     trackGa4Event('whatsapp_click', { item_id: product.id, item_name: label, ...value });
+    recordClick('whatsapp', product.id);
   };
 
   const validate = () => {
@@ -303,6 +314,7 @@ export default function OrderModal({ product, gift, isOpen, onClose }) {
     if (submitInFlightRef.current || leadTrackedRef.current) return;
     const errs = validate();
     if (Object.keys(errs).length) {
+      recordClick('confirm', product.id, 'invalid');
       setErrors(errs);
       // Not `form[fieldName]` — "name" collides with HTMLFormElement's own
       // `name` IDL property and resolves to a string, not the input.
@@ -341,6 +353,8 @@ export default function OrderModal({ product, gift, isOpen, onClose }) {
       if (!res.ok) throw new Error(data.error || 'error');
       setSent(true);
       leadTrackedRef.current = true;
+      // A test purchase by Google's robot is dropped by the stats endpoint too.
+      recordClick('confirm', product.id, 'sent');
       // Робот Google Shopping видит обычный успех, но лидом для рекламы не
       // считается — сервер его заявку тоже отбросил (server/device.js).
       if (isShoppingBot(navigator.userAgent)) return;
@@ -377,6 +391,7 @@ export default function OrderModal({ product, gift, isOpen, onClose }) {
         ...(price > 0 ? { value: price, currency: 'EUR' } : null),
       });
     } catch {
+      recordClick('confirm', product.id, 'error');
       setServerError(t('order.form.error.generic'));
     } finally {
       submitInFlightRef.current = false;
@@ -385,12 +400,17 @@ export default function OrderModal({ product, gift, isOpen, onClose }) {
   };
 
   return (
+    // data-lenis-prevent: the site's smooth scroll (Lenis, on computers)
+    // takes every wheel turn for the page, so without it the form stood still
+    // while the product page moved behind it. On the backdrop too: the page
+    // under a dialog has nothing to scroll for.
     <div
       ref={dialogRef}
       className="fixed inset-0 z-[100] flex items-center justify-center p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby={fieldIds.title}
+      data-lenis-prevent
     >
       <div
         className="absolute inset-0 bg-primary/40 backdrop-blur-sm"
@@ -398,7 +418,7 @@ export default function OrderModal({ product, gift, isOpen, onClose }) {
         aria-hidden="true"
       />
 
-      <div className="relative max-h-[calc(100dvh-2rem)] w-full max-w-md overflow-y-auto bg-background shadow-floating">
+      <div className="relative max-h-[calc(100dvh-2rem)] w-full max-w-md overflow-y-auto overscroll-contain bg-background shadow-floating">
         <button
           type="button"
           onClick={onClose}
@@ -471,20 +491,28 @@ export default function OrderModal({ product, gift, isOpen, onClose }) {
                 <p className="text-center text-xs font-bold text-promo">{t('order.modal.promo')}</p>
               </div>
 
-              {!showForm && (
+              {waNumber && (desktop || !showForm) && (
                 <div className="mt-6">
+                  {desktop && (
+                    <p className="mb-3 text-center font-serif text-xl text-primary">
+                      {t('order.whatsapp.title')}
+                    </p>
+                  )}
                   {/* A new tab on a computer, where wa.me opens WhatsApp Web
                       and the product page should still be there after; on a
-                      phone the link hands over to the app either way. */}
+                      phone the link hands over to the app either way.
+                      Sentence case and a size up from the site's small
+                      uppercase labels: it is the dialog's main action, and
+                      it has to read as one. */}
                   <a
                     href={waHref}
                     target="_blank"
                     rel="noopener noreferrer"
                     data-autofocus
                     onClick={handleWhatsAppClick}
-                    className="touch-target flex w-full items-center justify-center gap-2 bg-whatsapp px-4 text-xs font-semibold uppercase tracking-[0.2em] text-whatsapp-ink transition-colors hover:bg-whatsapp-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
+                    className="touch-target flex w-full items-center justify-center gap-2.5 bg-whatsapp px-4 py-3 text-base font-bold text-whatsapp-ink transition-colors hover:bg-whatsapp-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
                   >
-                    <IconWhatsApp className="h-5 w-5 shrink-0" />
+                    <IconWhatsApp className="h-6 w-6 shrink-0" />
                     {t('order.whatsapp.button')}
                   </a>
                   <p className="mt-2.5 text-center text-xs leading-relaxed text-primary/60">
@@ -495,21 +523,23 @@ export default function OrderModal({ product, gift, isOpen, onClose }) {
                   </p>
 
                   <div
-                    className="my-4 flex items-center gap-3 text-xs text-primary/50"
-                    aria-hidden="true"
+                    className={`${desktop ? 'mt-5' : 'my-4'} flex items-center gap-3 text-xs text-primary/50`}
+                    aria-hidden={!desktop}
                   >
                     <span className="h-px flex-1 bg-primary/15" />
-                    {t('order.whatsapp.or')}
+                    {desktop ? t('order.whatsapp.orForm') : t('order.whatsapp.or')}
                     <span className="h-px flex-1 bg-primary/15" />
                   </div>
 
-                  <button
-                    type="button"
-                    onClick={() => setFormOpen(true)}
-                    className="touch-target mx-auto flex items-center px-2 text-xs uppercase tracking-[0.15em] text-accent-text underline underline-offset-[3px] transition-opacity hover:opacity-70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-                  >
-                    {t('order.whatsapp.form')}
-                  </button>
+                  {!desktop && (
+                    <button
+                      type="button"
+                      onClick={() => setFormOpen(true)}
+                      className="touch-target mx-auto flex items-center px-2 text-xs uppercase tracking-[0.15em] text-accent-text underline underline-offset-[3px] transition-opacity hover:opacity-70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                    >
+                      {t('order.whatsapp.form')}
+                    </button>
+                  )}
                 </div>
               )}
 
@@ -517,7 +547,7 @@ export default function OrderModal({ product, gift, isOpen, onClose }) {
                   their mind. At the top, not under the submit button: on a
                   phone that is a full screen of fields away. What they typed
                   is kept. */}
-              {showForm && waNumber && (
+              {showForm && oneAtATime && (
                 <button
                   type="button"
                   onClick={() => setFormOpen(false)}
@@ -534,7 +564,7 @@ export default function OrderModal({ product, gift, isOpen, onClose }) {
               {showForm && (
                 <form
                   onSubmit={handleSubmit}
-                  className={`${waNumber ? 'mt-2' : 'mt-5'} space-y-3`}
+                  className={`${oneAtATime ? 'mt-2' : desktop && waNumber ? 'mt-4' : 'mt-5'} space-y-3`}
                   noValidate
                 >
                   <div>

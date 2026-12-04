@@ -265,3 +265,50 @@ CREATE TABLE IF NOT EXISTS guides_seeded (
   slug      TEXT PRIMARY KEY,
   seeded_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
+
+-- ─── Статистика ─────────────────────────────────────────────────────────────
+-- /admin «Статистика» (server/stats.js). No table keeps an IP address, a
+-- cookie or anything that names a person: the country is looked up from the
+-- IP when the row is written (server/geo.js) and only its two letters are kept.
+--
+-- site_visits: one browser tab on the site. visit_key is a random id the tab
+-- makes and keeps in sessionStorage until it closes, so the pages and presses
+-- after the first are added to this row's visit. path is the page it began
+-- on; source the host it came from ('' when none).
+CREATE TABLE IF NOT EXISTS site_visits (
+  id         BIGSERIAL PRIMARY KEY,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  visit_key  TEXT NOT NULL UNIQUE,
+  path       TEXT NOT NULL,
+  source     TEXT NOT NULL DEFAULT '',
+  country    VARCHAR(2)
+);
+CREATE INDEX IF NOT EXISTS idx_site_visits_created ON site_visits (created_at DESC);
+
+-- visit_pages: every page of a visit, the first included, in order.
+CREATE TABLE IF NOT EXISTS visit_pages (
+  id         BIGSERIAL PRIMARY KEY,
+  visit_id   BIGINT NOT NULL REFERENCES site_visits (id) ON DELETE CASCADE,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  path       TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_visit_pages_visit ON visit_pages (visit_id, created_at);
+
+-- click_events: one press of «¡RESERVE AHORA!» (kind 'reserve' — the order
+-- dialog opening), the WhatsApp button ('whatsapp') or «Confirmar pedido»
+-- ('confirm'). A confirm says how it ended: 'invalid' (fields missing or
+-- wrong), 'sent' or 'error'; the other two leave outcome NULL. product_name is
+-- the name at the time of the press, so a piece renamed or deleted later
+-- still reads as it did. visit_key ties the press to its visit, when known.
+CREATE TABLE IF NOT EXISTS click_events (
+  id           BIGSERIAL PRIMARY KEY,
+  created_at   TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  kind         TEXT NOT NULL,
+  product_id   TEXT NOT NULL DEFAULT '',
+  product_name TEXT NOT NULL DEFAULT '',
+  country      VARCHAR(2),
+  outcome      TEXT,
+  visit_key    TEXT
+);
+CREATE INDEX IF NOT EXISTS idx_click_events_created ON click_events (created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_click_events_visit ON click_events (visit_key);

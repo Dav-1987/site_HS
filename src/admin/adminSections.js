@@ -7,6 +7,8 @@ import { countLabel } from './plural.js';
 // by side, and an order is a row of five columns.
 export const ADMIN_SECTIONS = Object.freeze([
   { path: 'orders', title: 'Заявки', short: 'Заявки', wide: true },
+  // Wide: the list of presses is a row of six columns.
+  { path: 'stats', title: 'Статистика', short: 'Стат', wide: true },
   { path: 'catalog', title: 'Каталог', short: 'Каталог', wide: true },
   // Wide: an article is edited with its preview beside the text.
   { path: 'guides', title: 'Статьи', short: 'Статьи', wide: true },

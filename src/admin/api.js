@@ -155,6 +155,19 @@ export function fetchOrderVisit(id) {
   return fetch(`/api/orders/${id}/visit`, { method: 'GET' }).then(asJson);
 }
 
+/**
+ * Visits and reservation clicks of the last `days` days:
+ * `{ days, clicks: [...], visits: { total, byDay, byCountry, byPath, bySource, list } }`.
+ */
+export function fetchStats(days) {
+  return fetch(`/api/stats?days=${encodeURIComponent(days)}`, { method: 'GET' }).then(asJson);
+}
+
+/** One visit, step by step: `{ visit: { id, steps: [...] } }`. */
+export function fetchStatsVisit(id) {
+  return fetch(`/api/stats/visits/${encodeURIComponent(id)}`, { method: 'GET' }).then(asJson);
+}
+
 /** Delete an order request by id. */
 export function deleteOrder(id) {
   return fetch(`/api/orders/${id}`, { method: 'DELETE' }).then(asJson);

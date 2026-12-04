@@ -231,8 +231,28 @@ ssh root@185.202.172.59 "PGPASSWORD='hs_secure_2024' psql -U hs_user -d hs_muebl
 ```
 
 **Схема таблиц:** `categories`, `products`, `catalog_versions`, `site_settings`,
-`pending_deletions`, `orders`, `guides`, `guides_seeded`
+`pending_deletions`, `orders`, `guides`, `guides_seeded`, `site_visits`,
+`visit_pages`, `click_events`
 Подробнее: `server/migrate.sql`
+
+---
+
+## Статистика в /admin: страна по IP (DB-IP)
+
+Раздел «Статистика» пишет посещения и нажатия в таблицы `site_visits`,
+`visit_pages`, `click_events` (`server/migrate.sql`, применить вручную). Страну
+сервер определяет по IP в бесплатной базе **DB-IP IP to Country Lite**
+(CC BY 4.0, подпись «IP Geolocation by DB-IP» стоит в разделе). Сам IP нигде
+не сохраняется.
+
+- Файл базы в репозиторий не входит (8 МБ, обновляется ежемесячно):
+  `/var/www/hs-muebles/geo/dbip-country-lite.mmdb` (или путь из `GEOIP_DB_PATH`).
+- Скачать или обновить: `node /var/www/hs-muebles/server/geo-update.js`. Скрипт берёт
+  файл текущего месяца, а если его ещё нет, то прошлого. Файл заменяется атомарно,
+  API подхватывает его в течение часа без перезапуска.
+- Cron (раз в месяц):
+  `0 5 3 * * cd /var/www/hs-muebles/server && node geo-update.js >> /var/log/hs-api/geo-update.log 2>&1`
+- Нет файла → страна «неизвестно», остальное работает.
 
 ---
 
@@ -254,6 +274,9 @@ ssh root@185.202.172.59 "PGPASSWORD='hs_secure_2024' psql -U hs_user -d hs_muebl
 | GET | `/api/orders` | только авторизованный |
 | PATCH | `/api/orders/:id` | только авторизованный — статус и заметка заявки |
 | DELETE | `/api/orders/:id` | только авторизованный |
+| POST | `/api/stats/visit`, `/api/stats/page`, `/api/stats/click` | публичный (rate-limit 60/мин) — посещения и нажатия для «Статистики» |
+| GET | `/api/stats?days=N` | только авторизованный — сводка и списки за N дней |
+| GET | `/api/stats/visits/:id` | только авторизованный — страницы и нажатия одного посещения |
 | GET | `/api/guides` | публичный — только опубликованные статьи; админу — и черновики |
 | POST | `/api/guides` | только авторизованный — новая статья |
 | PUT | `/api/guides/:id` | только авторизованный — сохранить статью (`baseRevision`, 409 при конфликте) |

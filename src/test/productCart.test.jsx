@@ -8,6 +8,10 @@ import defaultCatalog from '../data/catalog.default.json';
 import { productFullName, productLabel } from '../data/catalog.js';
 import Product from '../pages/Product.jsx';
 
+// The phone's dialog, WhatsApp first and the form behind a tap; the computer's
+// layout has its own tests in OrderModal.test.jsx.
+vi.mock('../lib/useIsDesktop.js', () => ({ useIsDesktop: () => false }));
+
 const category = defaultCatalog[0];
 const product = category.products[0];
 
