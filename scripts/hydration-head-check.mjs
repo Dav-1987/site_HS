@@ -196,6 +196,26 @@ try {
         );
         orderButton?.click();
       });
+      await page.waitForSelector('[role="dialog"][aria-modal="true"]');
+
+      // The dialog opens on WhatsApp when /admin has a number, with the form
+      // one tap behind «Prefiero dejar mis datos»; without a number it is the
+      // form alone. Either way the form has to be reachable and sound.
+      const whatsapp = await page.evaluate(() => {
+        const dialog = document.querySelector('[role="dialog"][aria-modal="true"]');
+        const link = dialog.querySelector('a[href^="https://wa.me/"]');
+        const reveal = Array.from(dialog.querySelectorAll('button')).find((button) =>
+          button.textContent.includes('Prefiero dejar mis datos'),
+        );
+        reveal?.click();
+        return { href: link?.href ?? null, reveal: Boolean(reveal) };
+      });
+      if (whatsapp.href) {
+        const text = new URL(whatsapp.href).searchParams.get('text') ?? '';
+        if (!text.includes('Quiero hacer una reserva') || !text.includes(productRoute))
+          throw new Error(`${route}: the WhatsApp message does not name the product`);
+        if (!whatsapp.reveal) throw new Error(`${route}: the form is not reachable from WhatsApp`);
+      }
       await page.waitForSelector('[role="dialog"][aria-modal="true"] form');
 
       const labelledFields = await page.evaluate(() =>
