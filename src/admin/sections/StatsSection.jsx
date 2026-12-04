@@ -12,6 +12,7 @@ import {
   formatDay,
   formatTime,
   periodFrom,
+  productTitle,
   share,
   sourceName,
   visitLength,
@@ -424,7 +425,7 @@ function ClicksPanel({ clicks, kind, onKind }) {
                   <td className={`${TD} tabular-nums`}>{formatTime(c.createdAt)}</td>
                   <td className={TD}>{CLICK_LABELS[c.kind] ?? c.kind}</td>
                   <td className={TD}>
-                    {c.productName || c.productId}
+                    {productTitle(c.productName) || c.productId}
                     <span className="block text-xs text-primary/75">{c.productId}</span>
                   </td>
                   <td className={TD}>{countryName(c.country)}</td>
