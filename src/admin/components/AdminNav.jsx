@@ -71,9 +71,9 @@ export function AdminSidebar({ newOrders, onLogout }) {
 export function AdminNavStrip({ newOrders }) {
   return (
     <nav aria-label="Разделы админки" className="border-t border-primary/10">
-      {/* Equal columns, icon over label: all six fit a 320px phone, where a
+      {/* Equal columns, icon over label: all seven fit a 320px phone, where a
           row of words had «Настройки» scrolled out of sight. */}
-      <ul className="grid grid-cols-6">
+      <ul className="grid grid-cols-7">
         {ADMIN_SECTIONS.map((s) => (
           <li key={s.path}>
             <NavLink

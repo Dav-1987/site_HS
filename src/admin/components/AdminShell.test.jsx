@@ -118,6 +118,7 @@ describe('AdminShell sections', () => {
     const links = within(nav()).getAllByRole('link');
     expect(links.map((l) => l.textContent)).toEqual([
       'Заявки',
+      'Статистика',
       'Каталог',
       'Статьи',
       'Главная страница',
@@ -232,7 +233,7 @@ describe('AdminShell toolbar — phone', () => {
       within(nav())
         .getAllByRole('link')
         .map((l) => l.textContent),
-    ).toEqual(['Заявки', 'Каталог', 'Статьи', 'Главная', 'Тексты', 'Настройки']);
+    ).toEqual(['Заявки', 'Стат', 'Каталог', 'Статьи', 'Главная', 'Тексты', 'Настройки']);
   });
 
   it('moves the rebuild and the way out behind "⋯"', () => {

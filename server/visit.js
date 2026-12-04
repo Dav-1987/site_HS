@@ -136,7 +136,7 @@ function pageOf(line) {
   }
 }
 
-function indexCatalog(categories) {
+export function indexCatalog(categories) {
   const products = new Map();
   const bySlug = new Map();
   const byPhoto = new Map();

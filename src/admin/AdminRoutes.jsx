@@ -2,6 +2,7 @@ import { Navigate, Route, Routes } from 'react-router-dom';
 import { DEFAULT_SECTION } from './adminSections.js';
 import AdminShell from './components/AdminShell.jsx';
 import OrdersSection from './sections/OrdersSection.jsx';
+import StatsSection from './sections/StatsSection.jsx';
 import CatalogSection from './sections/CatalogSection.jsx';
 import GuidesSection from './sections/GuidesSection.jsx';
 import HomeSection from './sections/HomeSection.jsx';
@@ -21,6 +22,7 @@ export default function AdminRoutes({ onLogout }) {
       <Route element={<AdminShell onLogout={onLogout} />}>
         <Route index element={toDefault} />
         <Route path="orders" element={<OrdersSection />} />
+        <Route path="stats" element={<StatsSection />} />
         <Route path="catalog" element={<CatalogSection />} />
         <Route path="guides" element={<GuidesSection />} />
         <Route path="home" element={<HomeSection />} />

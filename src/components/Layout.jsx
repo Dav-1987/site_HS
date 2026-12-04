@@ -11,12 +11,19 @@ import JsonLd from './JsonLd.jsx';
 import { organizationSchema, websiteSchema } from '../seo/schema.js';
 import { stripLangPrefix } from '../i18n/routing.js';
 import { isPromoBarActive } from '../data/promoBar.js';
+import { recordPage } from '../lib/siteStats.js';
 
 export default function Layout() {
   const lenisRef = useRef(null);
   const location = useLocation();
   const { t, lang } = useLanguage();
   const { settings } = useSettings();
+
+  // Every page the visitor sees, for /admin «Статистика»: the tab's first
+  // begins a visit, the rest are added to it (lib/siteStats.js).
+  useEffect(() => {
+    recordPage(location.pathname);
+  }, [location.pathname]);
 
   // Smooth scroll (desktop) wired into the GSAP ticker so ScrollTrigger stays
   // in sync. Skipped entirely when the user prefers reduced motion.

@@ -1,8 +1,10 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import OrderModal from './OrderModal.jsx';
 import { trackGa4Event, trackGoogleAdsLead, trackPixel } from '../lib/track.js';
+import { recordClick } from '../lib/siteStats.js';
+import { useIsDesktop } from '../lib/useIsDesktop.js';
 import { LanguageProvider } from '../i18n/LanguageContext.jsx';
 import { SettingsProvider } from '../settings/SettingsContext.jsx';
 
@@ -21,6 +23,10 @@ vi.mock('../lib/track.js', () => ({
   pushDataLayer: vi.fn(),
 }));
 vi.mock('../lib/attribution.js', () => ({ getAttribution: vi.fn(() => ({})) }));
+vi.mock('../lib/siteStats.js', () => ({ recordClick: vi.fn() }));
+// A phone unless a test says otherwise: jsdom's 1024px window and its stubbed
+// matchMedia would otherwise read as a computer.
+vi.mock('../lib/useIsDesktop.js', () => ({ useIsDesktop: vi.fn(() => false) }));
 
 const product = {
   id: 'Tocador-T-01',
@@ -256,5 +262,106 @@ describe('OrderModal — WhatsApp', () => {
     const { container } = renderModal({ settings: { contact: { whatsapp: '' } } });
     expect(container.querySelector('form')).toBeTruthy();
     expect(screen.queryByRole('link', { name: /WhatsApp/i })).toBeNull();
+  });
+});
+
+describe('OrderModal — on a computer', () => {
+  beforeEach(() => {
+    history.replaceState(null, '');
+    vi.clearAllMocks();
+    useIsDesktop.mockReturnValue(true);
+  });
+  afterEach(() => useIsDesktop.mockReturnValue(false));
+
+  it('opens with WhatsApp on top and the form already open under it', () => {
+    const { container } = renderModal();
+    const title = screen.getByText('Reserva por WhatsApp');
+    const link = screen.getByRole('link', { name: /Reservar por WhatsApp/i });
+    const between = screen.getByText('o haz tu pedido directamente');
+    const form = container.querySelector('form');
+    expect(form).toBeTruthy();
+    // In that order, top to bottom.
+    const follows = (a, b) =>
+      Boolean(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING);
+    expect(follows(title, link) && follows(link, between) && follows(between, form)).toBe(true);
+    // Nothing to reveal and nothing to go back to: both are on screen.
+    expect(screen.queryByRole('button', { name: /Prefiero dejar mis datos/i })).toBeNull();
+    expect(screen.queryByRole('button', { name: /Reservar por WhatsApp/i })).toBeNull();
+    expect(document.activeElement).toBe(link);
+    // The form has no history entry of its own here: Back closes the dialog.
+    expect(history.state).toEqual({ orderModal: true });
+  });
+
+  it('shows the form alone when /admin has no WhatsApp number', () => {
+    const { container } = renderModal({ settings: { contact: { whatsapp: '' } } });
+    expect(container.querySelector('form')).toBeTruthy();
+    expect(screen.queryByText('Reserva por WhatsApp')).toBeNull();
+    expect(screen.queryByText('o haz tu pedido directamente')).toBeNull();
+  });
+});
+
+describe('OrderModal — click statistics', () => {
+  beforeEach(() => {
+    history.replaceState(null, '');
+    vi.clearAllMocks();
+  });
+
+  it('records the open as a «Reserve ahora» click, once', () => {
+    const { rerender } = renderModal();
+    expect(recordClick).toHaveBeenCalledWith('reserve', 'Tocador-T-01');
+    rerender(
+      <MemoryRouter initialEntries={['/tocadores/Tocador-T-01']}>
+        <SettingsProvider>
+          <LanguageProvider>
+            <OrderModal product={product} isOpen onClose={() => {}} />
+          </LanguageProvider>
+        </SettingsProvider>
+      </MemoryRouter>,
+    );
+    expect(recordClick).toHaveBeenCalledTimes(1);
+  });
+
+  it('records the WhatsApp tap', () => {
+    renderModal();
+    fireEvent.click(screen.getByRole('link', { name: /Reservar por WhatsApp/i }));
+    expect(recordClick).toHaveBeenCalledWith('whatsapp', 'Tocador-T-01');
+  });
+
+  it('records a «Confirmar pedido» that stopped at the fields', () => {
+    const { container } = renderModal();
+    fireEvent.click(screen.getByRole('button', { name: /Prefiero dejar mis datos/i }));
+    fireEvent.submit(container.querySelector('form'));
+    expect(recordClick).toHaveBeenCalledWith('confirm', 'Tocador-T-01', 'invalid');
+  });
+
+  async function submitFilled(response) {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => response),
+    );
+    const { container } = renderModal();
+    fireEvent.click(screen.getByRole('button', { name: /Prefiero dejar mis datos/i }));
+    const set = (name, value) =>
+      fireEvent.change(container.querySelector(`[name="${name}"]`), { target: { value } });
+    set('name', 'Lucía Pérez');
+    set('phone', '612345678');
+    set('postalCode', '28001');
+    fireEvent.submit(container.querySelector('form'));
+  }
+
+  it('records a «Confirmar pedido» that went through', async () => {
+    await submitFilled({ ok: true, json: async () => ({ ok: true }) });
+    await waitFor(() =>
+      expect(recordClick).toHaveBeenCalledWith('confirm', 'Tocador-T-01', 'sent'),
+    );
+    vi.unstubAllGlobals();
+  });
+
+  it('records a «Confirmar pedido» the server refused', async () => {
+    await submitFilled({ ok: false, json: async () => ({ error: 'nope' }) });
+    await waitFor(() =>
+      expect(recordClick).toHaveBeenCalledWith('confirm', 'Tocador-T-01', 'error'),
+    );
+    vi.unstubAllGlobals();
   });
 });

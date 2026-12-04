@@ -101,6 +101,107 @@ const DEMO_VISIT = {
   earlierCount: 1,
   provider: { name: 'Demo ISP', domain: 'example.net' },
 };
+// «Статистика»: demo visits and presses, nothing from real visitors.
+const minutesAgo = (m) => new Date(Date.now() - m * 60e3).toISOString();
+const DEMO_STATS = (() => {
+  const product = { productId: 'Espejo-Alto-F-05', productName: 'Espejo Hollywood 80 × 180 cm' };
+  const clicks = [
+    {
+      id: 5,
+      createdAt: minutesAgo(12),
+      kind: 'confirm',
+      ...product,
+      country: 'ES',
+      outcome: 'sent',
+    },
+    {
+      id: 4,
+      createdAt: minutesAgo(14),
+      kind: 'confirm',
+      ...product,
+      country: 'ES',
+      outcome: 'invalid',
+    },
+    { id: 3, createdAt: minutesAgo(15), kind: 'reserve', ...product, country: 'ES', outcome: null },
+    {
+      id: 2,
+      createdAt: minutesAgo(80),
+      kind: 'whatsapp',
+      ...product,
+      country: 'FR',
+      outcome: null,
+    },
+    { id: 1, createdAt: minutesAgo(81), kind: 'reserve', ...product, country: 'FR', outcome: null },
+  ];
+  const visit = (id, m, path, label, source, country, pages, nClicks) => ({
+    id,
+    createdAt: minutesAgo(m),
+    lastAt: minutesAgo(m - 6),
+    path,
+    label,
+    source,
+    country,
+    pages,
+    clicks: nClicks,
+  });
+  return {
+    days: 7,
+    clicks,
+    visits: {
+      total: 48,
+      byDay: [
+        { day: new Date().toISOString().slice(0, 10), count: 9 },
+        { day: new Date(Date.now() - 864e5).toISOString().slice(0, 10), count: 14 },
+        { day: new Date(Date.now() - 2 * 864e5).toISOString().slice(0, 10), count: 25 },
+      ],
+      byCountry: [
+        { country: 'ES', count: 41 },
+        { country: 'FR', count: 5 },
+        { country: null, count: 2 },
+      ],
+      bySource: [
+        { source: 'l.instagram.com', count: 22 },
+        { source: '', count: 15 },
+        { source: 'google.com', count: 11 },
+      ],
+      byPath: [
+        { path: '/', label: 'Главная', count: 20 },
+        { path: '/espejos/Espejo-Alto-F-05', label: 'Товар «Espejo Hollywood»', count: 18 },
+        { path: '/tocadores', label: 'Категория «Tocadores»', count: 10 },
+      ],
+      list: [
+        visit(1, 20, '/', 'Главная', 'l.instagram.com', 'ES', 4, 3),
+        visit(
+          2,
+          85,
+          '/espejos/Espejo-Alto-F-05',
+          'Товар «Espejo Hollywood»',
+          'google.com',
+          'FR',
+          2,
+          2,
+        ),
+        visit(3, 140, '/tocadores', 'Категория «Tocadores»', '', 'ES', 1, 0),
+      ],
+    },
+  };
+})();
+const DEMO_STATS_VISIT = {
+  id: 1,
+  steps: [
+    { type: 'page', at: minutesAgo(20), path: '/', label: 'Главная' },
+    { type: 'page', at: minutesAgo(18), path: '/espejos', label: 'Категория «Espejos»' },
+    {
+      type: 'page',
+      at: minutesAgo(16),
+      path: '/espejos/Espejo-Alto-F-05',
+      label: 'Товар «Espejo Hollywood»',
+    },
+    { type: 'click', at: minutesAgo(15), kind: 'reserve' },
+    { type: 'click', at: minutesAgo(14), kind: 'confirm', outcome: 'invalid' },
+    { type: 'click', at: minutesAgo(12), kind: 'confirm', outcome: 'sent' },
+  ],
+};
 const VERSIONS = [
   { id: 'v2', createdAt: new Date().toISOString(), categoryCount: 5, productCount: 124 },
   {
@@ -148,6 +249,8 @@ async function main() {
     '/api/settings': { settings },
     '/api/orders': { orders: ORDERS },
     '/api/orders/1/visit': { visit: DEMO_VISIT },
+    '/api/stats': DEMO_STATS,
+    '/api/stats/visits/1': { visit: DEMO_STATS_VISIT },
     '/api/versions': { versions: VERSIONS },
     '/api/guides': { guides },
     '/api/admin/rebuild/status': { configured: true, run: null },
@@ -390,6 +493,23 @@ async function main() {
   await settle(500);
   await shot('10b-order-visit');
   report.push(await measure('10b-order-visit'));
+
+  await openSection('Стат');
+  await settle(700);
+  await shot('10c-stats');
+  report.push(await measure('10c-stats'));
+
+  await page.evaluate(() =>
+    [...document.querySelectorAll('li > button[aria-expanded]')][0]?.click(),
+  );
+  await settle(500);
+  await shot('10d-stats-visit');
+  report.push(await measure('10d-stats-visit'));
+
+  await clickByText('Нажатия');
+  await settle(400);
+  await shot('10e-stats-clicks');
+  report.push(await measure('10e-stats-clicks'));
 
   await openSection('Главная');
   await settle(700);

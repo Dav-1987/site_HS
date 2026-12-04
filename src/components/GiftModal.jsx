@@ -162,6 +162,9 @@ export default function GiftModal({ gift, isOpen, onClose }) {
       role="dialog"
       aria-modal="true"
       aria-labelledby={titleId}
+      // The site's smooth scroll would otherwise turn the wheel into a scroll of
+      // the page behind the panel (see OrderModal).
+      data-lenis-prevent
     >
       <div
         className="absolute inset-0 bg-primary/40 backdrop-blur-sm"
@@ -187,7 +190,7 @@ export default function GiftModal({ gift, isOpen, onClose }) {
           shrinking and scrolls instead — a scroll in landscape is a fair price
           for a photo that stays legible, and it is what the panel already does
           when a long gift name outgrows the reserve. */}
-      <div className="relative max-h-[calc(100dvh-2rem)] w-full max-w-[max(17rem,min(28rem,calc((100dvh-14rem)*0.8)))] overflow-y-auto bg-background shadow-floating">
+      <div className="relative max-h-[calc(100dvh-2rem)] w-full max-w-[max(17rem,min(28rem,calc((100dvh-14rem)*0.8)))] overflow-y-auto overscroll-contain bg-background shadow-floating">
         <button
           type="button"
           onClick={onClose}
