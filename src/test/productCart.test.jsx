@@ -65,7 +65,7 @@ describe('product page order flow', () => {
     const { unmount } = renderProduct([{ ...category, products: [plain] }]);
     fireEvent.click(screen.getByText(/¡RESERVE AHORA!/i));
     let dialog = screen.getByRole('dialog');
-    const promo = within(dialog).getByText('Haga su reserva hoy y consiga envío y montaje gratis');
+    const promo = within(dialog).getByText('Haga su reserva hoy y consiga el montaje gratis');
     expect(promo.className).toContain('font-bold');
     expect(within(dialog).queryByText('Bombillas LED de regalo')).toBeNull();
     unmount();
