@@ -55,6 +55,13 @@ function renderWhenReady(tree) {
     });
 
     const stream = renderToPipeableStream(tree, {
+      // React outlines any Suspense boundary bigger than this (default ~12 KB)
+      // even when it is already complete: the page ships the RouteFallback
+      // skeleton in <main>, the real content in a hidden <div id="S:0"> at the
+      // end of the file and an inline $RC script that swaps them. Visitors saw
+      // the grey skeleton first. A snapshot is written whole, so inline every
+      // boundary and let the HTML show the finished page straight away.
+      progressiveChunkSize: Number.POSITIVE_INFINITY,
       onAllReady() {
         if (!settled) stream.pipe(destination);
       },

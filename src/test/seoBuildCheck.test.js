@@ -32,6 +32,18 @@ describe('validateSeoPage', () => {
     expect(validateSeoPage(html, expected).errors).toContain('missing rendered <h1> inside <main>');
   });
 
+  it('rejects a page React outlined behind the loading skeleton', () => {
+    const html = validPage().replace(
+      '<main><section><h1>Catálogo</h1></section></main></body>',
+      '<main><!--$?--><template id="B:0"></template><div role="status">Cargando</div><!--/$--></main>' +
+        '<div hidden id="S:0"><section><h1>Catálogo</h1></section></div>' +
+        '<script>$RC("B:0","S:0")</script></body>',
+    );
+    expect(validateSeoPage(html, expected).errors).toContain(
+      'page content is outlined behind the loading skeleton',
+    );
+  });
+
   it('rejects conflicting canonical and noindex directives', () => {
     const html = validPage('<meta name="robots" content="noindex" />').replace(
       '<link rel="canonical" href="https://makeup-muebles.com/catalogo" />',
