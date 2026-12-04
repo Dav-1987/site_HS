@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
 import { describe, expect, it } from 'vitest';
+import { BLACK_FRIDAY_END, isBlackFridayActive } from './blackFriday.js';
 
 const html = readFileSync('index.html', 'utf8');
 const [, endText, script] = html.match(
@@ -45,6 +46,12 @@ describe('Black Friday schedule', () => {
   it('uses Madrid midnight on 1 December 2026', () => {
     expect(endText).toBe('2026-12-01T00:00:00+01:00');
     expect(new Date(end).toISOString()).toBe('2026-11-30T23:00:00.000Z');
+  });
+
+  it('uses the same deadline in index.html as in the code', () => {
+    expect(end).toBe(BLACK_FRIDAY_END);
+    expect(isBlackFridayActive(end - 1)).toBe(true);
+    expect(isBlackFridayActive(end)).toBe(false);
   });
 
   it('removes the theme at the deadline in an open tab', () => {

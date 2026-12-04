@@ -26,12 +26,14 @@ import { CarouselArrows, CarouselTrack, useCarousel } from '../components/Produc
 import BlackFridayHero from '../components/BlackFridayHero.jsx';
 import { ChristmasGifts, ChristmasHero } from '../components/Christmas.jsx';
 import { SITE } from '../data/site.js';
+import { shownHomeHeroes } from '../data/homeHero.js';
 
 const FEATURED_CARD_CLASSNAME =
   'w-[calc(100%-80px)] flex-none snap-start sm:w-[calc(50%-18px)] md:w-[calc(50%-32px)] lg:w-[calc(33.333%-37px)]';
 const FEATURED_ASPECT_CLASSNAME = 'aspect-[9/16] sm:aspect-[4/5]';
 
-function Hero() {
+/** `offstage`: a season hero stands in for this one, so its photo must not download. */
+function Hero({ offstage = false }) {
   const { t } = useLanguage();
   const { settings } = useSettings();
   return (
@@ -52,6 +54,7 @@ function Hero() {
             alt={t('hero.eyebrow')}
             w={2000}
             eager
+            offstage={offstage}
           />
         )}
       </div>
@@ -281,6 +284,7 @@ export default function Home() {
   const seo = settings?.seo || {};
   const esPath = '/';
   const canonicalUrl = `${SITE}${localize(esPath)}`;
+  const heroes = shownHomeHeroes();
   return (
     <>
       <title>{t('home.meta.title')}</title>
@@ -293,9 +297,9 @@ export default function Home() {
         url={canonicalUrl}
         image={resolveOgImage(seo.image || settings?.hero?.image)}
       />
-      <Hero />
-      <BlackFridayHero />
-      <ChristmasHero />
+      <Hero offstage={!heroes.regular} />
+      <BlackFridayHero offstage={!heroes.blackFriday} />
+      <ChristmasHero shown={heroes.navidad} />
       <FeaturedSection />
       <HomeCatalogSection />
       <CategoriesSection />

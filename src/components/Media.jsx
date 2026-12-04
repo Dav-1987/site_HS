@@ -21,8 +21,20 @@ function uploadSrcSet(path) {
  *
  * When `idMobile` is provided a `<picture>` element is rendered with an extra
  * `<source>` that swaps in the mobile image on screens narrower than 768 px.
+ *
+ * `offstage` is for an `eager` hero that a season class on <html> hides right
+ * now: the markup stays the eager one (so it never depends on the date), but the
+ * image is lazy, and a lazy image inside a display:none block is never fetched.
  */
-export default function Media({ id, idMobile = '', alt = '', w = 900, className = '', eager = false }) {
+export default function Media({
+  id,
+  idMobile = '',
+  alt = '',
+  w = 900,
+  className = '',
+  eager = false,
+  offstage = false,
+}) {
   const [failed, setFailed] = useState(false);
   const [loaded, setLoaded] = useState(false);
   const prevSrc = useRef(null);
@@ -72,8 +84,8 @@ export default function Media({ id, idMobile = '', alt = '', w = 900, className 
       // named once — in the catalog — for its photos to be captioned, whether
       // the photo was uploaded before the name was written or after.
       title={alt || undefined}
-      loading={eager ? 'eager' : 'lazy'}
-      fetchPriority={eager ? 'high' : undefined}
+      loading={eager && !offstage ? 'eager' : 'lazy'}
+      fetchPriority={eager && !offstage ? 'high' : undefined}
       decoding="async"
       onLoad={eager ? undefined : () => setLoaded(true)}
       onError={() => setFailed(true)}
