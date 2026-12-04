@@ -33,6 +33,14 @@ export default class ErrorBoundary extends Component {
     console.error('[ErrorBoundary]', error, info);
   }
 
+  // A new `resetKey` (App passes the pathname) clears a caught error, so
+  // moving to another page recovers without remounting everything below.
+  componentDidUpdate(prevProps) {
+    if (this.state.hasError && prevProps.resetKey !== this.props.resetKey) {
+      this.setState({ hasError: false });
+    }
+  }
+
   render() {
     // `fallback` lets a small add-on (the music player) fail silently instead
     // of covering the page with the error screen.

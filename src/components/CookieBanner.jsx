@@ -1,19 +1,37 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useLanguage } from '../i18n/LanguageContext.jsx';
 
 const STORAGE_KEY = 'hs-cookie-banner-dismissed';
 
+function wasDismissed() {
+  try {
+    return window.localStorage.getItem(STORAGE_KEY) === '1';
+  } catch {
+    return false;
+  }
+}
+
 export default function CookieBanner() {
   const { t } = useLanguage();
-  const [dismissed, setDismissed] = useState(
-    () => typeof window !== 'undefined' && window.localStorage.getItem(STORAGE_KEY) === '1',
-  );
+  // Decided only after hydration. The static HTML cannot know what this
+  // browser stored, so reading localStorage during the first render made a
+  // returning visitor's tree differ from the HTML (React #418): React threw the
+  // whole page away and rebuilt it, showing the grey RouteFallback skeleton
+  // and shifting everything (CLS). The banner is position:fixed, so appearing
+  // a moment later moves nothing.
+  const [visible, setVisible] = useState(false);
 
-  if (dismissed) return null;
+  useEffect(() => {
+    if (!wasDismissed()) setVisible(true);
+  }, []);
+
+  if (!visible) return null;
 
   const dismiss = () => {
-    window.localStorage.setItem(STORAGE_KEY, '1');
-    setDismissed(true);
+    try {
+      window.localStorage.setItem(STORAGE_KEY, '1');
+    } catch {}
+    setVisible(false);
   };
 
   return (
