@@ -763,12 +763,15 @@ html.navidad .xmas-hero {
   background: #e9d6bf var(--xmas-photo-m) center / cover no-repeat;
 }
 
+/* Gifts on the photo's bottom edge (the green dome drops to it at the right,
+   so any lift would show a line of floor under their flat cut); the tree is
+   enlarged upward instead, its tip running off the top. */
 .xmas-hero-tree {
   position: absolute;
-  top: 0;
+  top: -16%;
   right: 0;
   bottom: 0;
-  aspect-ratio: 372 / 638;
+  aspect-ratio: 524 / 1364; /* the owner's half tree, cut at its right edge */
   background: url('/images/navidad/hero-tree.webp') 0 0 / 100% 100% no-repeat;
   pointer-events: none;
 }
@@ -838,6 +841,7 @@ html.navidad .xmas-hero {
   .xmas-hero-custom .xmas-hero-panel {
     background: url('/images/navidad/hero-panel.webp') 0 0 / 100% 100% no-repeat;
   }
+
 }
 
 /* ─── Section headings: serif title between gold rules, a sparkle beneath ─── */
