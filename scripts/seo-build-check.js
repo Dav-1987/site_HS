@@ -46,6 +46,12 @@ export function validateSeoPage(html, expected) {
   if (!title) errors.push('missing <title>');
   if (!description) errors.push('missing meta description');
   if (!/<main\b[^>]*>[\s\S]*?<h1\b/i.test(html)) errors.push('missing rendered <h1> inside <main>');
+  // React outlines a large Suspense boundary: the skeleton stays in <main> and
+  // the page waits in a hidden <div id="S:n"> for an inline $RC swap. The h1
+  // check above still passes (the hidden copy sits later in the file), but
+  // visitors see the grey RouteFallback first.
+  if (/<template id="B:\d+"|<div hidden id="S:\d+"/.test(html))
+    errors.push('page content is outlined behind the loading skeleton');
   if (canonicals.length !== 1) {
     errors.push(`expected one canonical, found ${canonicals.length}`);
   } else if (canonicals[0].href !== expected.loc) {

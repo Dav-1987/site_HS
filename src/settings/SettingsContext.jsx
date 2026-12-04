@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useMemo, useState } from 'react';
+import { createContext, startTransition, useContext, useEffect, useMemo, useState } from 'react';
 import { defaultSettings, mergeSettings } from '../data/settings.js';
 
 const SettingsContext = createContext(null);
@@ -32,7 +32,9 @@ export function SettingsProvider({ children, initialSettings }) {
       .then((r) => (r.ok ? r.json() : null))
       .then((data) => {
         if (alive && data?.settings) {
-          setSettings(mergeSettings(data.settings));
+          // Transition: see CatalogProvider — an urgent update here would
+          // replace a still-hydrating page with the loading skeleton.
+          startTransition(() => setSettings(mergeSettings(data.settings)));
           try {
             localStorage.setItem(CACHE_KEY, JSON.stringify(data.settings));
           } catch {}

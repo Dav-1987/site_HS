@@ -1,4 +1,12 @@
-import { createContext, useContext, useEffect, useMemo, useRef, useState } from 'react';
+import {
+  createContext,
+  startTransition,
+  useContext,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react';
 import {
   loadDefaultCatalog,
   findCategory,
@@ -51,7 +59,11 @@ export function CatalogProvider({ children, initialCatalog }) {
       .then((data) => {
         if (!alive) return;
         if (Array.isArray(data?.categories) && data.categories.length > 0) {
-          setCategories(data.categories);
+          // A transition, so an update that lands while a lazy route chunk is
+          // still hydrating waits for it instead of making React throw away
+          // the server HTML and flash the RouteFallback skeleton. Same for the
+          // other two setters below.
+          startTransition(() => setCategories(data.categories));
           writeCache(data.categories);
         } else {
           throw new Error('empty catalog response');
@@ -69,13 +81,13 @@ export function CatalogProvider({ children, initialCatalog }) {
         if (alive && !hasStartingData.current) {
           return loadDefaultCatalog()
             .then((data) => {
-              if (alive) setCategories(data);
+              if (alive) startTransition(() => setCategories(data));
             })
             .catch(() => {});
         }
       })
       .finally(() => {
-        if (alive) setLoaded(true);
+        if (alive) startTransition(() => setLoaded(true));
       });
     return () => {
       alive = false;
