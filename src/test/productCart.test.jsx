@@ -28,6 +28,16 @@ function renderProduct(catalog = defaultCatalog, path = `/${category.slug}/${pro
   );
 }
 
+// The dialog opens on the WhatsApp button; the form is one tap behind it.
+function openOrderForm(lang = 'es') {
+  fireEvent.click(screen.getByText(lang === 'en' ? /RESERVE NOW/i : /¡RESERVE AHORA!/i));
+  fireEvent.click(
+    screen.getByRole('button', {
+      name: lang === 'en' ? /leave my details/i : /Prefiero dejar mis datos/i,
+    }),
+  );
+}
+
 describe('product page order flow', () => {
   afterEach(() => {
     vi.unstubAllGlobals();
@@ -106,7 +116,7 @@ describe('product page order flow', () => {
 
   it('defaults to Spain and localizes the approved country options', () => {
     const spanish = renderProduct();
-    fireEvent.click(screen.getByText(/¡RESERVE AHORA!/i));
+    openOrderForm();
     const country = screen.getByLabelText(/País de entrega/i);
     expect(country.value).toBe('ES');
     expect([...country.options].map((option) => option.textContent)).toEqual([
@@ -117,7 +127,7 @@ describe('product page order flow', () => {
 
     spanish.unmount();
     renderProduct(defaultCatalog, `/en/${category.slug}/${product.id}`);
-    fireEvent.click(screen.getByText(/RESERVE NOW/i));
+    openOrderForm('en');
     expect(
       [...screen.getByLabelText(/Delivery country/i).options].map((option) => option.textContent),
     ).toEqual(['Spain', 'France', 'Portugal']);
@@ -125,7 +135,7 @@ describe('product page order flow', () => {
 
   it('asks for the WhatsApp number in both languages', () => {
     const spanish = renderProduct();
-    fireEvent.click(screen.getByText(/¡RESERVE AHORA!/i));
+    openOrderForm();
     // Exact strings: the icon sits between "(" and "WhatsApp", and a stray
     // space next to it would reach the field's accessible name.
     const phone = screen.getByLabelText('Teléfono (WhatsApp) *');
@@ -136,13 +146,13 @@ describe('product page order flow', () => {
 
     spanish.unmount();
     renderProduct(defaultCatalog, `/en/${category.slug}/${product.id}`);
-    fireEvent.click(screen.getByText(/RESERVE NOW/i));
+    openOrderForm('en');
     expect(screen.getByLabelText('Phone (WhatsApp) *').type).toBe('tel');
   });
 
   it('shows required-field errors when submitting an empty form', () => {
     renderProduct();
-    fireEvent.click(screen.getByText(/¡RESERVE AHORA!/i));
+    openOrderForm();
     const name = screen.getByLabelText(/Nombre/i);
     const phone = screen.getByLabelText(/Teléfono/i);
     const postalCode = screen.getByLabelText(/Código Postal/i);
@@ -168,7 +178,7 @@ describe('product page order flow', () => {
 
   it('rejects a malformed phone number', () => {
     renderProduct();
-    fireEvent.click(screen.getByText(/¡RESERVE AHORA!/i));
+    openOrderForm();
     fireEvent.change(screen.getByPlaceholderText('Tu nombre'), { target: { value: 'Ana' } });
     fireEvent.change(screen.getByLabelText(/Teléfono/i), { target: { value: 'abc' } });
     fireEvent.click(screen.getByText(/Confirmar pedido/i));
@@ -196,7 +206,7 @@ describe('product page order flow', () => {
     );
 
     renderProduct();
-    fireEvent.click(screen.getByText(/¡RESERVE AHORA!/i));
+    openOrderForm();
     fireEvent.change(screen.getByPlaceholderText('Tu nombre'), { target: { value: 'Ana' } });
     fireEvent.change(screen.getByLabelText(/Teléfono/i), {
       target: { value: '+34 600 000 000' },
@@ -240,7 +250,7 @@ describe('product page order flow', () => {
     window.gtag = gtag;
 
     renderProduct();
-    fireEvent.click(screen.getByText(/¡RESERVE AHORA!/i));
+    openOrderForm();
     fireEvent.change(screen.getByLabelText(/Nombre/i), { target: { value: 'Marie Dupont' } });
     fireEvent.change(screen.getByLabelText(/País de entrega/i), { target: { value: 'FR' } });
     fireEvent.change(screen.getByLabelText(/Teléfono/i), {

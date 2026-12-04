@@ -13,6 +13,11 @@ export default {
         danger: 'rgb(var(--color-danger) / <alpha-value>)',
         sale: 'rgb(var(--color-sale) / <alpha-value>)',
         promo: 'rgb(var(--color-promo) / <alpha-value>)',
+        // The reservation dialog's WhatsApp button, and nothing else: the
+        // green is what people recognise at a glance. Fixed, not themed — the
+        // ink is dark on every season's palette, white on this green would
+        // read 2:1.
+        whatsapp: { DEFAULT: '#25D366', hover: '#1EBE5A', ink: '#0B3B1F' },
       },
       fontFamily: {
         serif: ['"Oswald"', 'sans-serif'],

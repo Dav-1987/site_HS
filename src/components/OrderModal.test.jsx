@@ -1,8 +1,8 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { fireEvent, render, waitFor } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import OrderModal from './OrderModal.jsx';
-import { trackGoogleAdsLead, trackPixel } from '../lib/track.js';
+import { trackGa4Event, trackGoogleAdsLead, trackPixel } from '../lib/track.js';
 import { LanguageProvider } from '../i18n/LanguageContext.jsx';
 import { SettingsProvider } from '../settings/SettingsContext.jsx';
 
@@ -10,6 +10,7 @@ import { SettingsProvider } from '../settings/SettingsContext.jsx';
 // what these tests are about, and left real it fires network calls from jsdom.
 vi.mock('../lib/track.js', () => ({
   trackPixel: vi.fn(),
+  trackGa4Event: vi.fn(),
   setPixelUserData: vi.fn(),
   buildUserData: vi.fn(() => ({})),
   getFbCookies: vi.fn(() => ({})),
@@ -26,15 +27,22 @@ const product = {
   name: 'Tocador | blanco',
   price: 479,
   oldPrice: 600,
-  size: '100 × 40 × 160 cm',
+  subtitle: '100 × 40 × 160 cm',
+  perks: 'bulbs',
 };
 
-function renderModal({ isOpen = true, onClose = () => {} } = {}) {
+function renderModal({
+  isOpen = true,
+  onClose = () => {},
+  gift = null,
+  settings,
+  path = '/tocadores/Tocador-T-01',
+} = {}) {
   return render(
-    <MemoryRouter>
-      <SettingsProvider>
+    <MemoryRouter initialEntries={[path]}>
+      <SettingsProvider initialSettings={settings}>
         <LanguageProvider>
-          <OrderModal product={product} gift={null} isOpen={isOpen} onClose={onClose} />
+          <OrderModal product={product} gift={gift} isOpen={isOpen} onClose={onClose} />
         </LanguageProvider>
       </SettingsProvider>
     </MemoryRouter>,
@@ -106,6 +114,7 @@ describe('OrderModal — Google Shopping test orders', () => {
   async function submitAs(userAgent) {
     const ua = vi.spyOn(navigator, 'userAgent', 'get').mockReturnValue(userAgent);
     const { container } = renderModal();
+    fireEvent.click(screen.getByRole('button', { name: /Prefiero dejar mis datos/i }));
     const set = (name, value) =>
       fireEvent.change(container.querySelector(`[name="${name}"]`), { target: { value } });
     set('name', 'Lucía Pérez');
@@ -131,5 +140,58 @@ describe('OrderModal — Google Shopping test orders', () => {
     await submitAs(STOREBOT);
     expect(trackPixel).not.toHaveBeenCalledWith('Lead', expect.anything(), expect.anything());
     expect(trackGoogleAdsLead).not.toHaveBeenCalled();
+  });
+});
+
+describe('OrderModal — WhatsApp', () => {
+  beforeEach(() => {
+    history.replaceState(null, '');
+    vi.clearAllMocks();
+  });
+
+  const waLink = () => screen.getByRole('link', { name: /Reservar por WhatsApp/i });
+  const message = () => decodeURIComponent(new URL(waLink().href).searchParams.get('text'));
+
+  it('opens on a chat with the shop, the reservation already written', () => {
+    const { container } = renderModal({
+      gift: { name: 'Estantería 20 × 40 cm', shortName: 'Estantería' },
+    });
+    expect(container.querySelector('form')).toBeNull();
+    // The catalog link in /admin carries the number; the chat needs it bare.
+    expect(waLink().href.startsWith('https://wa.me/34614848301?text=')).toBe(true);
+    expect(waLink().target).toBe('_blank');
+    expect(message()).toBe(
+      '¡Hola! Quiero hacer una reserva: Tocador 100 × 40 × 160 cm (con Estantería y bombillas LED de regalo)\n' +
+        'https://makeup-muebles.com/tocadores/Tocador-T-01',
+    );
+  });
+
+  it('counts a tap as Contact, never as a Lead', () => {
+    renderModal();
+    fireEvent.click(waLink());
+    expect(trackPixel).toHaveBeenCalledWith(
+      'Contact',
+      expect.objectContaining({ content_ids: ['Tocador-T-01'] }),
+    );
+    expect(trackGa4Event).toHaveBeenCalledWith(
+      'whatsapp_click',
+      expect.objectContaining({ item_id: 'Tocador-T-01' }),
+    );
+    expect(trackPixel).not.toHaveBeenCalledWith('Lead', expect.anything(), expect.anything());
+    expect(trackGoogleAdsLead).not.toHaveBeenCalled();
+  });
+
+  it('keeps the form one tap away, and starts it at the first field', () => {
+    const { container } = renderModal();
+    fireEvent.click(screen.getByRole('button', { name: /Prefiero dejar mis datos/i }));
+    expect(container.querySelector('form')).toBeTruthy();
+    expect(screen.queryByRole('link', { name: /WhatsApp/i })).toBeNull();
+    expect(document.activeElement).toBe(container.querySelector('input[name="name"]'));
+  });
+
+  it('shows the form alone when /admin has no WhatsApp number', () => {
+    const { container } = renderModal({ settings: { contact: { whatsapp: '' } } });
+    expect(container.querySelector('form')).toBeTruthy();
+    expect(screen.queryByRole('link', { name: /WhatsApp/i })).toBeNull();
   });
 });
