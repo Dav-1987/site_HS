@@ -13,6 +13,7 @@ import {
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
+import { ogImageName, writeOgImage } from './og-image.js';
 
 import pool from './db.js';
 import {
@@ -245,6 +246,9 @@ async function runCleanup() {
             unlinkSync(join(UPLOADS_DIR, `${base}_${w}.webp`));
           } catch {}
         }
+        try {
+          unlinkSync(join(UPLOADS_DIR, ogImageName(base)));
+        } catch {}
         // Постер видеоотзыва и его версии: он выводится из имени видео, а не
         // хранится в настройках, поэтому сам под чистку никогда не попадёт —
         // убираем его здесь, иначе он останется висеть навсегда.
@@ -721,6 +725,15 @@ app.post('/api/upload', (req, res) => {
       }
       if (isImage && ext !== 'gif') {
         await generateWebpVariants(finalPath, base);
+        // Not for review screenshots: their original is dropped below and they
+        // never head a page, so the copy would only be left behind.
+        if (!discardOriginal) {
+          try {
+            await writeOgImage(sharp, finalPath, join(UPLOADS_DIR, ogImageName(base)));
+          } catch (err) {
+            console.error(`[sharp] ${ogImageName(base)}:`, err.message);
+          }
+        }
         // Review screenshots are the one upload nothing ever serves in its
         // original form: the site and the lightbox both read the WebP
         // variants, and unlike product photos these never go into the Meta

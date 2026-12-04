@@ -11,7 +11,7 @@ import NotFound from './NotFound.jsx';
 import JsonLd from '../components/JsonLd.jsx';
 import SocialMeta from '../components/SocialMeta.jsx';
 import HreflangLinks from '../components/HreflangLinks.jsx';
-import { listedProducts, OTHER_MODELS_SLUG, resolveImage } from '../data/catalog.js';
+import { listedProducts, OTHER_MODELS_SLUG, resolveOgImage } from '../data/catalog.js';
 import { breadcrumbSchema, productListSchema } from '../seo/schema.js';
 import { SITE, SITE_NAME } from '../data/site.js';
 
@@ -47,7 +47,7 @@ export default function Category() {
         title={`${catName} | ${SITE_NAME}`}
         description={catDesc}
         url={canonicalUrl}
-        image={resolveImage(category.image, 1600)}
+        image={resolveOgImage(category.image)}
       />
       <JsonLd
         data={[

@@ -43,6 +43,23 @@ export function resolveImage(image, w = 900) {
   return unsplash(image, w);
 }
 
+// An uploaded photo as /api/upload names it: the content hash plus its own
+// extension. GIFs get no derived files at all; anything else under /uploads/
+// (a video poster, a variant) is not an original.
+const UPLOADED_PHOTO = /^\/uploads\/([0-9a-f]{32})\.(?:jpe?g|png|webp|avif)$/i;
+
+/**
+ * The photo a link preview should show: for an upload, the JPEG copy the
+ * server makes for exactly this (`<base>_og.jpg`, server/og-image.js) —
+ * WhatsApp skips WebP and shows the site's icon instead. Anything else goes
+ * through resolveImage as before.
+ */
+export function resolveOgImage(image) {
+  const match = UPLOADED_PHOTO.exec(image ?? '');
+  if (match) return `/uploads/${match[1]}_og.jpg`;
+  return resolveImage(image, 1600);
+}
+
 /**
  * Unified, ordered media gallery for a product: a mix of photos and videos in
  * the exact order the admin arranged them. Each item is `{ type, src }` with

@@ -7,7 +7,7 @@ import GuideCard from '../components/guide/GuideCard.jsx';
 import NotFound from './NotFound.jsx';
 import { GUIDES } from '../guides/content.js';
 import { GUIDE_TOPICS, GUIDES_SLUG } from '../data/guides.js';
-import { resolveImage } from '../data/catalog.js';
+import { resolveOgImage } from '../data/catalog.js';
 import { breadcrumbSchema, guideListSchema } from '../seo/schema.js';
 import { SITE, SITE_NAME } from '../data/site.js';
 
@@ -37,7 +37,7 @@ export default function Guides() {
         title={title}
         description={t('guides.meta.description')}
         url={canonicalUrl}
-        image={resolveImage(GUIDES[0].cover, 1600)}
+        image={resolveOgImage(GUIDES[0].cover)}
       />
       <JsonLd
         data={[

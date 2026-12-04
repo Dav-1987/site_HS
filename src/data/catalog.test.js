@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import {
+  resolveOgImage,
   isInStock,
   productDiscount,
   productDisplayName,
@@ -242,6 +243,30 @@ describe('isInStock', () => {
     expect(d.onSale).toBe(true);
     expect(d.badge).toBe(true);
     expect(d.percent).toBe(13);
+  });
+});
+
+describe('resolveOgImage', () => {
+  it('names the JPEG preview copy of an uploaded photo', () => {
+    expect(resolveOgImage('/uploads/617a11b4aa9012577e24f0c4da627c61.jpg')).toBe(
+      '/uploads/617a11b4aa9012577e24f0c4da627c61_og.jpg',
+    );
+    expect(resolveOgImage('/uploads/0a76bec7e753c9ac40000fa3ab903c00.png')).toBe(
+      '/uploads/0a76bec7e753c9ac40000fa3ab903c00_og.jpg',
+    );
+  });
+
+  // No copy is made for these: a GIF gets no derived files, a poster or a
+  // variant is not an original.
+  it('leaves everything else to resolveImage', () => {
+    expect(resolveOgImage('/uploads/617a11b4aa9012577e24f0c4da627c61.gif')).toBe(
+      '/uploads/617a11b4aa9012577e24f0c4da627c61.gif'.replace('.gif', '_1600.webp'),
+    );
+    expect(resolveOgImage('/uploads/617a11b4aa9012577e24f0c4da627c61_poster.jpg')).toBe(
+      '/uploads/617a11b4aa9012577e24f0c4da627c61_poster_1600.webp',
+    );
+    expect(resolveOgImage('/logo-makeup.png')).toBe('/logo-makeup.png');
+    expect(resolveOgImage('')).toBeNull();
   });
 });
 

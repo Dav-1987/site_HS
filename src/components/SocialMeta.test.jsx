@@ -104,6 +104,18 @@ describe('SocialMeta — product tags', () => {
     );
   });
 
+  // WhatsApp shows the site's icon for a WebP preview, and it and Facebook
+  // take the first og:image — so that one is the JPEG copy made for previews.
+  it('leads with the JPEG preview copy of the cover, the rest stay WebP', () => {
+    const a = '/uploads/617a11b4aa9012577e24f0c4da627c61.jpg';
+    const b = '/uploads/0a76bec7e753c9ac40000fa3ab903c00.png';
+    renderMeta({ type: 'product', product, images: [a, b] });
+    expect(metaAll('og:image')).toEqual([
+      'https://makeup-muebles.com/uploads/617a11b4aa9012577e24f0c4da627c61_og.jpg',
+      'https://makeup-muebles.com/uploads/0a76bec7e753c9ac40000fa3ab903c00_1600.webp',
+    ]);
+  });
+
   // The feed sends the pre-discount price as `price` so Shopping can draw a
   // struck-through pair. A link preview has no room for that, so here the
   // number must be what the customer actually pays.

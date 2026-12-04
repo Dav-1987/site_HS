@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { useSettings } from '../settings/SettingsContext.jsx';
-import { isInStock, productDiscount, resolveImage } from '../data/catalog.js';
+import { isInStock, productDiscount, resolveImage, resolveOgImage } from '../data/catalog.js';
 import { absUrl } from '../seo/schema.js';
 import { shareDescription } from '../seo/description.js';
 import { SITE, SITE_NAME } from '../data/site.js';
@@ -52,10 +52,13 @@ export default function SocialMeta({
     window.dispatchEvent(new Event('react-head-ready'));
   }, [url]);
 
-  const seoFallback = settings?.seo?.image ? resolveImage(settings.seo.image, 1600) : null;
+  const seoFallback = settings?.seo?.image ? resolveOgImage(settings.seo.image) : null;
   const img = absUrl(image) || absUrl(seoFallback) || FALLBACK_IMAGE;
+  // The first photo as the JPEG preview copy: WhatsApp and Facebook take the
+  // first og:image, and WhatsApp shows the site's icon instead of a WebP.
+  // The rest stay WebP for Pinterest, which reads them all and handles it.
   const ogImages = (images ?? [])
-    .map((src) => absUrl(resolveImage(src, 1600)))
+    .map((src, i) => absUrl(i === 0 ? resolveOgImage(src) : resolveImage(src, 1600)))
     .filter(Boolean)
     .slice(0, MAX_OG_IMAGES);
   const desc = shareDescription(description);
