@@ -315,6 +315,8 @@ function listedVisit(row, catalog) {
     label: pageLabel(row.path, catalog),
     source: row.source,
     channel: visitChannel(row),
+    // What /admin filters by when a marker of an opened visit is pressed.
+    markers: visitMarkers(row.attribution),
     country: row.country,
     pages: row.pages,
     clicks: row.clicks,
@@ -352,7 +354,7 @@ export async function visitSummary({ from, to, tz }, categories = []) {
 }
 
 /**
- * What the visit's link carried, for the opened visit: the utm fields as they
+ * What the visit's link carried: the utm fields as they
  * came, and which ad click id (only its name — the id itself says nothing to
  * a person). Empty when the link carried none.
  */

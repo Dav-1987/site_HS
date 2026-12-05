@@ -65,6 +65,7 @@ const STATS = ({ from, to, tz }) => ({
         label: 'Контакты',
         source: '',
         channel: 'Google',
+        markers: [{ name: 'utm_source', value: 'google' }],
         country: 'FR',
         pages: 1,
         clicks: 1,
@@ -80,6 +81,11 @@ const STATS = ({ from, to, tz }) => ({
         label: 'Главная',
         source: 'instagram.com',
         channel: 'Meta Ads · Instagram — «dic»',
+        markers: [
+          { name: 'utm_source', value: 'ig' },
+          { name: 'utm_campaign', value: 'dic' },
+          { name: 'fbclid', value: 'есть' },
+        ],
         country: 'ES',
         pages: 2,
         clicks: 2,
@@ -220,6 +226,38 @@ describe('/admin «Статистика»', () => {
 
     fireEvent.click(screen.getByRole('button', { name: 'Сбросить фильтры' }));
     expect(rows()).toHaveLength(2);
+  });
+
+  it('filters by a marker pressed in an opened visit, and keeps the visit open', async () => {
+    openStats();
+    const list = () => within(screen.getByRole('region', { name: /Все посещения/ }));
+    const row = await screen.findByRole('button', { name: /Главная.*Meta Ads/ });
+    fireEvent.click(row);
+    const markers = await screen.findByRole('list', { name: 'Метки ссылки' });
+    fireEvent.click(within(markers).getByRole('button', { name: /utm_source: ?ig/ }));
+
+    expect(list().queryByRole('button', { name: /Контакты/ })).toBeNull();
+    expect(screen.getByText('Отобрано посещений: 1 из 2')).toBeTruthy();
+    expect(
+      list()
+        .getByRole('button', { name: /Главная.*Meta Ads/ })
+        .getAttribute('aria-expanded'),
+    ).toBe('true');
+    expect(
+      list()
+        .getByRole('button', { name: /utm_source: ?ig/ })
+        .getAttribute('aria-pressed'),
+    ).toBe('true');
+
+    fireEvent.click(screen.getByRole('button', { name: 'Убрать фильтр utm_source: ig' }));
+    expect(list().getByRole('button', { name: /Контакты/ })).toBeTruthy();
+  });
+
+  it('takes a marker filter from the address, and resets it', async () => {
+    openStats('?m_utm_source=google');
+    await screen.findByText('Отобрано посещений: 1 из 2');
+    fireEvent.click(screen.getByRole('button', { name: 'Сбросить фильтры' }));
+    expect(screen.queryByText(/Отобрано посещений/)).toBeNull();
   });
 
   it('asks for the dates picked, once they are whole', async () => {

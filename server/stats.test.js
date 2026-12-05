@@ -1,5 +1,6 @@
 // @vitest-environment node
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
+import pool from './db.js';
 import {
   cleanPath,
   cleanVisitKey,
@@ -10,6 +11,7 @@ import {
   parseVisit,
   visitChannel,
   visitMarkers,
+  visitSummary,
 } from './stats.js';
 
 const KEY = '3f2b8c1e-9a4d-4f6b-8e2a-1c5d7e9f0a3b';
@@ -185,5 +187,29 @@ describe('where a visit came from', () => {
       { name: 'gclid', value: 'есть' },
     ]);
     expect(visitMarkers(null)).toEqual([]);
+  });
+});
+
+describe('visitSummary', () => {
+  it('lists each visit with its link’s markers, to filter by', async () => {
+    const row = {
+      id: '5',
+      created_at: new Date('2026-12-05T10:00:00Z'),
+      path: '/',
+      source: '',
+      attribution: { utm_source: 'ig', clickIdParam: 'fbclid', clickId: 'secret' },
+      pages: 1,
+      clicks: 0,
+    };
+    const query = vi
+      .spyOn(pool, 'query')
+      .mockResolvedValueOnce({ rows: [{ count: 1 }] })
+      .mockResolvedValueOnce({ rows: [row] });
+    const { list } = await visitSummary({ from: '2026-12-05', to: '2026-12-05', tz: 'UTC' });
+    expect(list[0].markers).toEqual([
+      { name: 'utm_source', value: 'ig' },
+      { name: 'fbclid', value: 'есть' },
+    ]);
+    query.mockRestore();
   });
 });
