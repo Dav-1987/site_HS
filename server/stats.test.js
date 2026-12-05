@@ -1,12 +1,12 @@
 // @vitest-environment node
 import { describe, expect, it } from 'vitest';
 import {
-  channelCounts,
   cleanPath,
   cleanVisitKey,
   parseClick,
-  parseDays,
   parsePage,
+  parseRange,
+  parseTime,
   parseVisit,
   visitChannel,
   visitMarkers,
@@ -53,15 +53,35 @@ describe('visits', () => {
     expect(
       parseVisit({ key: KEY, path: '/tocadores?utm_source=ig#top', source: 'www.Instagram.com' }),
     ).toEqual({
-      visit: { key: KEY, path: '/tocadores', source: 'instagram.com', attribution: null },
+      visit: {
+        key: KEY,
+        path: '/tocadores',
+        source: 'instagram.com',
+        attribution: null,
+        visitor: null,
+      },
     });
     expect(parseVisit({ key: KEY, path: '/' }).visit.source).toBe('');
   });
 
   it('adds a page to a visit', () => {
-    expect(parsePage({ key: KEY, path: '/en/contact' })).toEqual({
-      page: { key: KEY, path: '/en/contact' },
+    expect(parsePage({ key: KEY, path: '/en/contact', seconds: 40 })).toEqual({
+      page: { key: KEY, path: '/en/contact', seconds: 40 },
     });
+    expect(parsePage({ key: KEY, path: '/', seconds: -1 }).page.seconds).toBe(null);
+  });
+
+  it('keeps the browser’s visitor id, if it is one', () => {
+    expect(parseVisit({ key: KEY, path: '/', visitor: KEY }).visit.visitor).toBe(KEY);
+    expect(parseVisit({ key: KEY, path: '/', visitor: 'me@example.com' }).visit.visitor).toBe(null);
+  });
+
+  it('takes the time on screen, no longer than a visit can be', () => {
+    expect(parseTime({ key: KEY, seconds: 95 })).toEqual({ time: { key: KEY, seconds: 95 } });
+    expect(parseTime({ key: KEY, seconds: 999999 }).time.seconds).toBe(12 * 3600);
+    expect(parseTime({ key: KEY }).error).toBeTruthy();
+    expect(parseTime({ key: KEY, seconds: '95' }).error).toBeTruthy();
+    expect(parseTime({ seconds: 95 }).error).toBeTruthy();
   });
 
   it('refuses a missing key, a path that is not one, a source that is not a host', () => {
@@ -80,13 +100,39 @@ describe('visits', () => {
   });
 });
 
-describe('parseDays', () => {
-  it('takes a period of 1 to 366 days, else 30', () => {
-    expect(parseDays('7')).toBe(7);
-    expect(parseDays('366')).toBe(366);
-    expect(parseDays('0')).toBe(30);
-    expect(parseDays('1.5')).toBe(30);
-    expect(parseDays(undefined)).toBe(30);
+describe('parseRange', () => {
+  // 22:30 UTC: already the 6th in Yerevan, still the 5th in Madrid.
+  const now = new Date('2026-12-05T22:30:00Z');
+
+  it('takes both days and the zone they are in', () => {
+    expect(parseRange({ from: '2026-12-01', to: '2026-12-03', tz: 'Asia/Yerevan' }, now)).toEqual({
+      from: '2026-12-01',
+      to: '2026-12-03',
+      tz: 'Asia/Yerevan',
+    });
+  });
+
+  it('is the last week up to today there when nothing is said', () => {
+    expect(parseRange({}, now)).toEqual({
+      from: '2026-11-29',
+      to: '2026-12-05',
+      tz: 'Europe/Madrid',
+    });
+    expect(parseRange({ tz: 'Asia/Yerevan' }, now).to).toBe('2026-12-06');
+  });
+
+  it('turns backwards days around and keeps a year at most', () => {
+    expect(parseRange({ from: '2026-12-04', to: '2026-12-01' }, now)).toMatchObject({
+      from: '2026-12-01',
+      to: '2026-12-04',
+    });
+    expect(parseRange({ from: '2020-01-01', to: '2026-12-31' }, now).from).toBe('2025-12-31');
+  });
+
+  it('ignores what is not a day or a zone', () => {
+    const range = parseRange({ from: '2026-02-30', to: "'; DROP", tz: '+04:00' }, now);
+    expect(range).toEqual({ from: '2026-11-29', to: '2026-12-05', tz: 'Europe/Madrid' });
+    expect(parseRange({ tz: 'Mars/Olympus' }, now).tz).toBe('Europe/Madrid');
   });
 });
 
@@ -128,20 +174,6 @@ describe('where a visit came from', () => {
     ).toBe('Instagram');
     expect(visitChannel({ attribution: null, source: 'l.instagram.com' })).toBe('Instagram');
     expect(visitChannel({ attribution: null, source: '' })).toBe('Directo / desconocido');
-  });
-
-  it('adds up channels that differ only in what does not name them', () => {
-    expect(
-      channelCounts([
-        { source: 'google.com', network: 'google_ads', utm_campaign: 'a', count: 2 },
-        { source: '', network: 'google_ads', utm_campaign: 'a', count: 3 },
-        { source: 'l.instagram.com', count: 4 },
-        { source: 'www.instagram.com', count: 1 },
-      ]),
-    ).toEqual([
-      { channel: 'Google Ads — «a»', count: 5 },
-      { channel: 'Instagram', count: 5 },
-    ]);
   });
 
   it('lists the utm fields as they came, and the click id by name only', () => {

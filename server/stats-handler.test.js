@@ -31,6 +31,7 @@ function setup(overrides = {}) {
     saveClick: vi.fn(async () => {}),
     saveVisit: vi.fn(async () => true),
     savePage: vi.fn(async () => true),
+    saveTime: vi.fn(async () => true),
     countryOf: vi.fn(() => 'ES'),
     ...overrides,
   };
@@ -110,6 +111,7 @@ describe('POST /api/stats/visit and /page', () => {
       path: '/tocadores',
       source: 'instagram.com',
       attribution: null,
+      visitor: null,
       country: 'ES',
     });
   });
@@ -117,7 +119,11 @@ describe('POST /api/stats/visit and /page', () => {
   it('adds a page to it', async () => {
     const { deps, handlers } = setup();
     await handlers.handlePage(request({ key: KEY, path: '/tocadores/T-01' }), response());
-    expect(deps.savePage).toHaveBeenCalledWith({ key: KEY, path: '/tocadores/T-01' });
+    expect(deps.savePage).toHaveBeenCalledWith({
+      key: KEY,
+      path: '/tocadores/T-01',
+      seconds: null,
+    });
   });
 
   it('does not count a robot’s visit', async () => {
@@ -138,5 +144,17 @@ describe('isRobot', () => {
         'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
       ),
     ).toBe(false);
+  });
+});
+
+describe('POST /api/stats/time', () => {
+  it('saves the time on screen, and nothing for a robot', async () => {
+    const { deps, handlers } = setup();
+    const res = response();
+    await handlers.handleTime(request({ key: KEY, seconds: 95 }), res);
+    expect(res.statusCode).toBe(204);
+    await handlers.handleTime(request({ key: KEY, seconds: 95 }, 'Googlebot'), response());
+    expect(deps.saveTime).toHaveBeenCalledTimes(1);
+    expect(deps.saveTime).toHaveBeenCalledWith({ key: KEY, seconds: 95 });
   });
 });

@@ -5,8 +5,11 @@
 // their cookies or their sampling.
 //
 // A visit is this browser tab: a random key in sessionStorage, gone when the
-// tab closes — no cookie, nothing that outlives the visit. The server adds
-// the time and the country, and keeps no IP (server/stats.js).
+// tab closes. A second random id in localStorage stays with the browser, so
+// the server can tell a first visit from a third. The tab counts the time it
+// is on screen and reports it with each further page and as it leaves the
+// screen. The server adds the time and the country, and keeps no IP
+// (server/stats.js).
 
 import { OWN_DOMAINS } from '../data/site.js';
 import { readAttribution } from './attribution.js';
@@ -14,7 +17,16 @@ import { readAttribution } from './attribution.js';
 export const CLICK_ENDPOINT = '/api/stats/click';
 export const VISIT_ENDPOINT = '/api/stats/visit';
 export const PAGE_ENDPOINT = '/api/stats/page';
+export const TIME_ENDPOINT = '/api/stats/time';
 const VISIT_KEY = 'mm_visit';
+const SHOWN_KEY = 'mm_visit_ms';
+const VISITOR_KEY = 'mm_visitor';
+// A page left on screen while its reader is away stops counting here.
+const MAX_STRETCH_MS = 30 * 60 * 1000;
+// When this tab's current stretch on screen began; null while it is hidden.
+let shownSince = null;
+
+const onScreen = () => document.visibilityState !== 'hidden';
 
 // Local dev talks to the live API (vite proxy), and a developer's visits and
 // clicks are not customers'.
@@ -49,6 +61,34 @@ function newKey() {
     window.crypto?.randomUUID?.() ??
     `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}-${Math.random().toString(36).slice(2)}`
   );
+}
+
+/** This browser's lasting random id, made on first use; null with no storage. */
+function visitorKey(storage) {
+  try {
+    // Inside the try, as in sessionStore.
+    const store = storage ?? window.localStorage;
+    let key = store.getItem(VISITOR_KEY);
+    if (!key) {
+      key = newKey();
+      store.setItem(VISITOR_KEY, key);
+    }
+    return key;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Adds the stretch on screen that is ending now to the visit's total and
+ * returns it in whole seconds. A new stretch starts if the page is still shown.
+ */
+function countShown(store, now, shown) {
+  let total = Number(store.getItem(SHOWN_KEY)) || 0;
+  if (shownSince !== null) total += Math.min(Math.max(0, now - shownSince), MAX_STRETCH_MS);
+  shownSince = shown ? now : null;
+  store.setItem(SHOWN_KEY, String(total));
+  return Math.round(total / 1000);
 }
 
 /** This tab's visit key, or null before its first page (or with no storage). */
@@ -94,7 +134,15 @@ function landingAttribution(url, referrer) {
  */
 export function recordPage(
   path,
-  { storage, referrer = document.referrer, url = window.location.href, dev = IS_DEV } = {},
+  {
+    storage,
+    visitorStorage,
+    referrer = document.referrer,
+    url = window.location.href,
+    now = Date.now(),
+    shown = onScreen(),
+    dev = IS_DEV,
+  } = {},
 ) {
   if (dev) return;
   const store = sessionStore(storage);
@@ -102,20 +150,59 @@ export function recordPage(
   try {
     const key = store.getItem(VISIT_KEY);
     if (key) {
-      send(PAGE_ENDPOINT, { key, path });
+      send(PAGE_ENDPOINT, { key, path, seconds: countShown(store, now, shown) });
       return;
     }
     const fresh = newKey();
     store.setItem(VISIT_KEY, fresh);
+    store.setItem(SHOWN_KEY, '0');
+    shownSince = shown ? now : null;
+    const visitor = visitorKey(visitorStorage);
     send(VISIT_ENDPOINT, {
       key: fresh,
       path,
       source: visitSource(referrer),
       attribution: landingAttribution(url, referrer),
+      ...(visitor ? { visitor } : null),
     });
   } catch {
     /* storage full or refused */
   }
+}
+
+/**
+ * Follows the tab on and off the screen: hidden, closed or left behind for
+ * another app, it reports the time it was shown. Returns the way to stop.
+ */
+export function watchScreenTime({ storage, dev = IS_DEV, now = Date.now } = {}) {
+  if (dev) return () => {};
+  const report = (shown) => {
+    const store = sessionStore(storage);
+    if (!store) return;
+    try {
+      const key = store.getItem(VISIT_KEY);
+      if (!key) return;
+      if (shown) {
+        shownSince ??= now();
+      } else if (shownSince !== null) {
+        send(TIME_ENDPOINT, { key, seconds: countShown(store, now(), false) });
+      }
+    } catch {
+      /* storage full or refused */
+    }
+  };
+  const onChange = () => report(onScreen());
+  const onHide = () => report(false);
+  document.addEventListener('visibilitychange', onChange);
+  // Some in-app browsers close a page without ever calling it hidden; and a
+  // page brought back by «back» is shown again without a visibility change.
+  window.addEventListener('pagehide', onHide);
+  window.addEventListener('pageshow', onChange);
+  return () => {
+    document.removeEventListener('visibilitychange', onChange);
+    window.removeEventListener('pagehide', onHide);
+    window.removeEventListener('pageshow', onChange);
+  };
 }
 
 /**

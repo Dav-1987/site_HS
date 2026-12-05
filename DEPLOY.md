@@ -240,7 +240,9 @@ ssh root@185.202.172.59 "PGPASSWORD='hs_secure_2024' psql -U hs_user -d hs_muebl
 ## Статистика в /admin: страна по IP (DB-IP)
 
 Раздел «Статистика» пишет посещения и нажатия в таблицы `site_visits`,
-`visit_pages`, `click_events` (`server/migrate.sql`, применить вручную). Страну
+`visit_pages`, `click_events` (`server/migrate.sql`, применить вручную; новые
+колонки `visitor_key` и `active_seconds` — **до** выкладки сервера, иначе новые
+посещения не записываются). Страну
 сервер определяет по IP в бесплатной базе **DB-IP IP to Country Lite**
 (CC BY 4.0, подпись «IP Geolocation by DB-IP» стоит в разделе). Сам IP нигде
 не сохраняется.

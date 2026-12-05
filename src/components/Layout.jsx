@@ -11,7 +11,7 @@ import JsonLd from './JsonLd.jsx';
 import { organizationSchema, websiteSchema } from '../seo/schema.js';
 import { stripLangPrefix } from '../i18n/routing.js';
 import { isPromoBarActive } from '../data/promoBar.js';
-import { recordPage } from '../lib/siteStats.js';
+import { recordPage, watchScreenTime } from '../lib/siteStats.js';
 
 export default function Layout() {
   const lenisRef = useRef(null);
@@ -24,6 +24,9 @@ export default function Layout() {
   useEffect(() => {
     recordPage(location.pathname);
   }, [location.pathname]);
+
+  // And how long the tab stays on screen.
+  useEffect(() => watchScreenTime(), []);
 
   // Smooth scroll (desktop) wired into the GSAP ticker so ScrollTrigger stays
   // in sync. Skipped entirely when the user prefers reduced motion.

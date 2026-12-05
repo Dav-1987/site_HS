@@ -133,47 +133,42 @@ const DEMO_STATS = (() => {
     },
     { id: 1, createdAt: minutesAgo(81), kind: 'reserve', ...product, country: 'FR', outcome: null },
   ];
-  const visit = (id, m, path, label, channel, country, pages, nClicks) => ({
+  const visit = (id, m, path, label, channel, country, pages, nClicks, extra = {}) => ({
     id,
     createdAt: minutesAgo(m),
     lastAt: minutesAgo(m - 6),
+    activeSeconds: 380,
     path,
     label,
     channel,
     country,
     pages,
     clicks: nClicks,
+    visitNumber: 1,
+    previousAt: null,
+    ...extra,
   });
+  const today = new Date().toISOString().slice(0, 10);
   return {
-    days: 7,
-    clicks,
+    from: today,
+    to: today,
+    clicks: clicks.map((c) => ({ ...c, visitId: c.country === 'FR' ? 2 : 1 })),
     visits: {
-      total: 48,
-      byDay: [
-        { day: new Date().toISOString().slice(0, 10), count: 9 },
-        { day: new Date(Date.now() - 864e5).toISOString().slice(0, 10), count: 14 },
-        { day: new Date(Date.now() - 2 * 864e5).toISOString().slice(0, 10), count: 25 },
-      ],
-      byCountry: [
-        { country: 'ES', count: 41 },
-        { country: 'FR', count: 5 },
-        { country: null, count: 2 },
-      ],
-      bySource: [
-        { channel: 'Meta Ads · Instagram — «demo-diciembre»', count: 18 },
-        { channel: 'Directo / desconocido', count: 15 },
-        { channel: 'Google', count: 11 },
-        { channel: 'Instagram', count: 4 },
-      ],
-      byPath: [
-        { path: '/', label: 'Главная', count: 20 },
-        { path: '/espejos/Espejo-Alto-F-05', label: 'Товар «Espejo Hollywood»', count: 18 },
-        { path: '/tocadores', label: 'Категория «Tocadores»', count: 10 },
-      ],
+      total: 4,
       list: [
-        visit(1, 20, '/', 'Главная', 'Meta Ads · Instagram — «demo-diciembre»', 'ES', 4, 3),
+        visit(1, 20, '/', 'Главная', 'Meta Ads · Instagram — «demo-diciembre»', 'ES', 4, 3, {
+          visitNumber: 3,
+          previousAt: minutesAgo(3 * 24 * 60),
+        }),
         visit(2, 85, '/espejos/Espejo-Alto-F-05', 'Товар «Espejo Hollywood»', 'Google', 'FR', 2, 2),
-        visit(3, 140, '/tocadores', 'Категория «Tocadores»', 'Directo / desconocido', 'ES', 1, 0),
+        visit(3, 140, '/tocadores', 'Категория «Tocadores»', 'Directo / desconocido', 'ES', 1, 0, {
+          activeSeconds: 12,
+        }),
+        visit(4, 1500, '/', 'Главная', 'Instagram', null, 1, 0, {
+          activeSeconds: null,
+          lastAt: minutesAgo(1500),
+          visitNumber: null,
+        }),
       ],
     },
   };
@@ -203,6 +198,19 @@ const DEMO_STATS_VISIT = {
     { type: 'click', at: minutesAgo(15), kind: 'reserve' },
     { type: 'click', at: minutesAgo(14), kind: 'confirm', outcome: 'invalid' },
     { type: 'click', at: minutesAgo(12), kind: 'confirm', outcome: 'sent' },
+  ],
+  others: [
+    {
+      id: 20,
+      createdAt: minutesAgo(3 * 24 * 60),
+      lastAt: minutesAgo(3 * 24 * 60 - 2),
+      activeSeconds: 95,
+      path: '/tocadores',
+      label: 'Категория «Tocadores»',
+      pages: 3,
+      clicks: 0,
+      visitNumber: 2,
+    },
   ],
 };
 const VERSIONS = [
