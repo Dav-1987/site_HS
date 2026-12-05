@@ -1,4 +1,4 @@
-import { useEffect, useId, useState } from 'react';
+import { createContext, useContext, useEffect, useId, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { fetchStats, fetchStatsVisit } from '../api.js';
 import { INPUT_BASE } from '../ui.js';
@@ -23,6 +23,8 @@ import {
   formatDuration,
   formatTime,
   localDay,
+  markerFilters,
+  markerKey,
   productTitle,
   rangeFrom,
   readFilters,
@@ -47,6 +49,8 @@ const ROW_GRID =
 const CELL = 'col-start-3 xl:col-start-auto';
 // Rows put on the page at a time: a long period holds thousands.
 const PAGE_SIZE = 100;
+// The markers filtered by, and how to switch one: an opened visit sits deep.
+const MarkerFilter = createContext({ filters: {}, toggle: () => {} });
 
 /**
  * Статистика: visits to the site (each one opens to show its pages and
@@ -205,6 +209,11 @@ function Report({ data, tab, params, filters, setAddress }) {
   const total = filtered ? picked.length : visits.total;
   // A new selection starts its list from the top.
   const selection = JSON.stringify([data.from, data.to, filters, params.get('sort')]);
+  const markers = markerFilters(filters);
+  const toggleMarker = (name, value) => {
+    const key = markerKey(name);
+    setAddress({ [key]: filters[key] === value ? null : value });
+  };
 
   return (
     <div className="space-y-6">
@@ -226,10 +235,21 @@ function Report({ data, tab, params, filters, setAddress }) {
             <span role="status">
               Отобрано посещений: {picked.length} из {visits.list.length}
             </span>
+            {markers.map((m) => (
+              <button
+                key={m.key}
+                type="button"
+                aria-label={`Убрать фильтр ${m.name}: ${m.value}`}
+                onClick={() => toggleMarker(m.name, m.value)}
+                className={`${markerClass(true)} text-xs`}
+              >
+                {m.name}: {m.value} <span aria-hidden="true">×</span>
+              </button>
+            ))}
             <button
               type="button"
               onClick={() =>
-                setAddress(Object.fromEntries(VISIT_FILTERS.map((f) => [f.key, null])))
+                setAddress(Object.fromEntries(Object.keys(filters).map((key) => [key, null])))
               }
               className="underline underline-offset-2 hover:text-accent-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             >
@@ -282,13 +302,15 @@ function Report({ data, tab, params, filters, setAddress }) {
       </div>
 
       {tab === 'visits' ? (
-        <VisitsPanel
-          key={selection}
-          visits={picked}
-          filtered={filtered}
-          sort={sortFrom(VISIT_SORTS, params.get('sort'))}
-          onSort={(key) => setAddress({ sort: key === VISIT_SORTS[0].key ? null : key })}
-        />
+        <MarkerFilter.Provider value={{ filters, toggle: toggleMarker }}>
+          <VisitsPanel
+            selection={selection}
+            visits={picked}
+            filtered={filtered}
+            sort={sortFrom(VISIT_SORTS, params.get('sort'))}
+            onSort={(key) => setAddress({ sort: key === VISIT_SORTS[0].key ? null : key })}
+          />
+        </MarkerFilter.Provider>
       ) : (
         <ClicksPanel
           clicks={pickedClicks}
@@ -335,8 +357,11 @@ function TopList({ title, rows, name }) {
   );
 }
 
-function VisitsPanel({ visits, filtered, sort, onSort }) {
-  const [shown, setShown] = useState(PAGE_SIZE);
+function VisitsPanel({ selection, visits, filtered, sort, onSort }) {
+  // A new selection counts its rows from the first page again. The panel itself
+  // stays, so a visit whose marker was just pressed is still open.
+  const [page, setPage] = useState({ selection, shown: PAGE_SIZE });
+  const shown = page.selection === selection ? page.shown : PAGE_SIZE;
   const summary = summarize(visits);
   const max = Math.max(1, ...summary.byDay.map((d) => d.count));
   const sorted = sortRows(visits, sort);
@@ -416,7 +441,7 @@ function VisitsPanel({ visits, filtered, sort, onSort }) {
           {sorted.length > shown && (
             <button
               type="button"
-              onClick={() => setShown(shown + PAGE_SIZE)}
+              onClick={() => setPage({ selection, shown: shown + PAGE_SIZE })}
               className={`${tabClass(false)} mt-3`}
             >
               Показать ещё (осталось {sorted.length - shown})
@@ -594,6 +619,30 @@ function OtherVisit({ visit }) {
   );
 }
 
+const markerClass = (pressed) =>
+  `break-all border px-1.5 py-0.5 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
+    pressed
+      ? 'border-primary bg-primary text-background'
+      : 'border-primary/20 hover:border-primary hover:bg-surface'
+  }`;
+
+/** One marker of a visit's link: a press shows only the visits that carry it. */
+function MarkerButton({ name, value }) {
+  const { filters, toggle } = useContext(MarkerFilter);
+  const pressed = filters[markerKey(name)] === value;
+  return (
+    <button
+      type="button"
+      aria-pressed={pressed}
+      title={pressed ? 'Убрать этот фильтр' : 'Показать только посещения с этой меткой'}
+      onClick={() => toggle(name, value)}
+      className={markerClass(pressed)}
+    >
+      <span className="opacity-75">{name}:</span> {value}
+    </button>
+  );
+}
+
 /**
  * Where the opened visit came from: the channel, the ad inside it, and the
  * markers its link carried, as they came — the campaign names the owner typed
@@ -610,8 +659,8 @@ function VisitOrigin({ detail }) {
       {detail.markers?.length > 0 && (
         <ul aria-label="Метки ссылки" className="flex flex-wrap gap-1.5 text-xs">
           {detail.markers.map((m) => (
-            <li key={m.name} className="border border-primary/20 px-1.5 py-0.5">
-              <span className="text-primary/75">{m.name}:</span> {m.value}
+            <li key={m.name}>
+              <MarkerButton {...m} />
             </li>
           ))}
         </ul>

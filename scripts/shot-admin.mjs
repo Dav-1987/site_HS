@@ -146,6 +146,7 @@ const DEMO_STATS = (() => {
     clicks: nClicks,
     visitNumber: 1,
     previousAt: null,
+    markers: id === 1 ? [{ name: 'utm_source', value: 'ig' }] : [],
     ...extra,
   });
   const today = new Date().toISOString().slice(0, 10);
@@ -516,6 +517,13 @@ async function main() {
   await settle(500);
   await shot('10d-stats-visit');
   report.push(await measure('10d-stats-visit'));
+
+  await clickByText('utm_source: ig');
+  await settle(400);
+  await shot('10d2-stats-marker');
+  report.push(await measure('10d2-stats-marker'));
+  await clickByText('Сбросить фильтры');
+  await settle(300);
 
   await clickByText('Нажатия');
   await settle(400);

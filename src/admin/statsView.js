@@ -198,7 +198,22 @@ export const VISIT_FILTERS = Object.freeze([
   }),
 ]);
 
-/** The filters the address asks for: `{ country: 'ES', who: 'back' }`. */
+// A link marker as a filter sits in the address under its name behind «m_»: a
+// bare utm_* there would read as a campaign the admin's own tab came in by.
+const MARKER_PREFIX = 'm_';
+export const markerKey = (name) => `${MARKER_PREFIX}${name}`;
+
+/** The markers among the filters: `[{ key: 'm_utm_source', name: 'utm_source', value: 'ig' }]`. */
+export function markerFilters(filters) {
+  return Object.entries(filters)
+    .filter(([key]) => key.startsWith(MARKER_PREFIX))
+    .map(([key, value]) => ({ key, name: key.slice(MARKER_PREFIX.length), value }));
+}
+
+const hasMarker = (visit, { name, value }) =>
+  (visit.markers ?? []).some((m) => m.name === name && m.value === value);
+
+/** The filters the address asks for: `{ country: 'ES', m_utm_source: 'ig' }`. */
 export function readFilters(params) {
   const filters = {};
   for (const filter of VISIT_FILTERS) {
@@ -207,13 +222,21 @@ export function readFilters(params) {
     if (filter.options && !filter.options.some((o) => o.value === value)) continue;
     filters[filter.key] = value;
   }
+  for (const [key, value] of params) {
+    if (key.startsWith(MARKER_PREFIX) && value) filters[key] = value;
+  }
   return filters;
 }
 
 export function filterVisits(visits, filters) {
   const active = VISIT_FILTERS.filter((f) => filters[f.key]);
-  if (!active.length) return visits;
-  return visits.filter((visit) => active.every((f) => f.matches(visit, filters[f.key])));
+  const markers = markerFilters(filters);
+  if (!active.length && !markers.length) return visits;
+  return visits.filter(
+    (visit) =>
+      active.every((f) => f.matches(visit, filters[f.key])) &&
+      markers.every((marker) => hasMarker(visit, marker)),
+  );
 }
 
 /**
