@@ -838,10 +838,17 @@ html.navidad .xmas-hero {
     background: #e9d6bf var(--xmas-photo) center / cover no-repeat;
   }
 
+  /* Under the panel, a 98×64 copy of it (712 bytes, inlined into this file by
+     Vite) is there the moment the styles are: until hero-panel.webp arrives the
+     title already sits on a green field with the curve, not on a flat block
+     with the photo box cut straight beside it. The copy stops 80 px (of 1960)
+     short of where the panel stops being opaque, so once the panel is in it
+     is hidden whatever filter upscales it. Re-make it if the panel changes. */
   .xmas-hero-custom .xmas-hero-panel {
-    background: url('/images/navidad/hero-panel.webp') 0 0 / 100% 100% no-repeat;
+    background:
+      url('/images/navidad/hero-panel.webp') 0 0 / 100% 100% no-repeat,
+      url('./assets/navidad/hero-panel-lqip.webp') 0 0 / 100% 100% no-repeat;
   }
-
 }
 
 /* ─── Section headings: serif title between gold rules, a sparkle beneath ─── */

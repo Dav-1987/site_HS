@@ -1,3 +1,4 @@
+import { readFileSync, statSync } from 'node:fs';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
@@ -102,6 +103,16 @@ describe('ChristmasHero', () => {
     );
     expect(preloads()).toEqual([]);
     unmount();
+  });
+});
+
+describe('ChristmasHero panel placeholder', () => {
+  it('stays small enough for Vite to inline it, so it arrives with the styles', () => {
+    const css = readFileSync('src/index.css', 'utf8');
+    expect(css).toContain("url('./assets/navidad/hero-panel-lqip.webp')");
+    // Vite inlines assets under build.assetsInlineLimit (4 KB by default); a
+    // separate request would arrive no sooner than the panel itself.
+    expect(statSync('src/assets/navidad/hero-panel-lqip.webp').size).toBeLessThan(4096);
   });
 });
 
