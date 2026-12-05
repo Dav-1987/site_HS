@@ -1,6 +1,7 @@
 // The site's reports for /admin «Статистика» (see stats.js):
 //   POST /api/stats/visit — a visit begins, on its first page
 //   POST /api/stats/page  — a further page of that visit
+//   POST /api/stats/time  — how long the tab has been on screen, as it leaves it
 //   POST /api/stats/click — «¡RESERVE AHORA!», WhatsApp or «Confirmar pedido»
 // All answer 204 whatever happens to the row: the page never waits on them
 // and has nothing to show for them.
@@ -8,7 +9,16 @@
 import { readOrSeedCatalog } from './store.js';
 import { resolveOrderProduct } from './order.js';
 import { isShoppingBot } from './device.js';
-import { parseClick, parsePage, parseVisit, saveClick, savePage, saveVisit } from './stats.js';
+import {
+  parseClick,
+  parsePage,
+  parseTime,
+  parseVisit,
+  saveClick,
+  savePage,
+  saveTime,
+  saveVisit,
+} from './stats.js';
 import { countryOf } from './geo.js';
 
 // Crawlers that run scripts open pages and may press buttons; so might a
@@ -28,6 +38,7 @@ const DEFAULT_DEPENDENCIES = {
   saveClick,
   saveVisit,
   savePage,
+  saveTime,
   countryOf,
 };
 
@@ -70,7 +81,8 @@ export function createStatsHandlers(overrides = {}) {
       'visit',
     ),
     handlePage: reportHandler(parsePage, (page) => deps.savePage(page), 'page'),
+    handleTime: reportHandler(parseTime, (time) => deps.saveTime(time), 'time'),
   };
 }
 
-export const { handleClick, handleVisit, handlePage } = createStatsHandlers();
+export const { handleClick, handleVisit, handlePage, handleTime } = createStatsHandlers();

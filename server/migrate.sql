@@ -267,9 +267,9 @@ CREATE TABLE IF NOT EXISTS guides_seeded (
 );
 
 -- ─── Статистика ─────────────────────────────────────────────────────────────
--- /admin «Статистика» (server/stats.js). No table keeps an IP address, a
--- cookie or anything that names a person: the country is looked up from the
--- IP when the row is written (server/geo.js) and only its two letters are kept.
+-- /admin «Статистика» (server/stats.js). No table keeps an IP address or
+-- anything that names a person: the country is looked up from the IP when the
+-- row is written (server/geo.js) and only its two letters are kept.
 --
 -- site_visits: one browser tab on the site. visit_key is a random id the tab
 -- makes and keeps in sessionStorage until it closes, so the pages and presses
@@ -289,6 +289,13 @@ CREATE INDEX IF NOT EXISTS idx_site_visits_created ON site_visits (created_at DE
 -- referrer — in the shape of orders.attribution (server/attribution.js keeps
 -- the whitelist). NULL for a visit whose link carried none.
 ALTER TABLE site_visits ADD COLUMN IF NOT EXISTS attribution JSONB;
+
+-- visitor_key is a random id the browser keeps in localStorage, the same for
+-- all its visits: it numbers them. active_seconds is how long the tab was on
+-- screen, as it last reported. Both NULL for visits made before them.
+ALTER TABLE site_visits ADD COLUMN IF NOT EXISTS visitor_key TEXT;
+ALTER TABLE site_visits ADD COLUMN IF NOT EXISTS active_seconds INTEGER;
+CREATE INDEX IF NOT EXISTS idx_site_visits_visitor ON site_visits (visitor_key, created_at);
 
 -- visit_pages: every page of a visit, the first included, in order.
 CREATE TABLE IF NOT EXISTS visit_pages (

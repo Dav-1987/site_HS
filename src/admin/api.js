@@ -156,14 +156,15 @@ export function fetchOrderVisit(id) {
 }
 
 /**
- * Visits and reservation clicks of the last `days` days:
- * `{ days, clicks: [...], visits: { total, byDay, byCountry, byPath, bySource, list } }`.
+ * Visits and reservation clicks between two days (both included) of the time
+ * zone `tz`: `{ from, to, tz, clicks: [...], visits: { total, list } }`.
  */
-export function fetchStats(days) {
-  return fetch(`/api/stats?days=${encodeURIComponent(days)}`, { method: 'GET' }).then(asJson);
+export function fetchStats({ from, to, tz }) {
+  const query = new URLSearchParams({ from, to, tz });
+  return fetch(`/api/stats?${query}`, { method: 'GET' }).then(asJson);
 }
 
-/** One visit, step by step: `{ visit: { id, steps: [...] } }`. */
+/** One visit, step by step: `{ visit: { id, steps: [...], others: [...] } }`. */
 export function fetchStatsVisit(id) {
   return fetch(`/api/stats/visits/${encodeURIComponent(id)}`, { method: 'GET' }).then(asJson);
 }

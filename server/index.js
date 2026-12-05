@@ -53,8 +53,8 @@ import { createQueue, isStale, revisionOf } from './revision.js';
 import { listOrders, deleteOrder, getOrderOrigin, parseOrderPatch, updateOrder } from './orders.js';
 import { findOrderVisit } from './visit.js';
 import { handleOrder } from './order-handler.js';
-import { handleClick, handlePage, handleVisit } from './stats-handler.js';
-import { listClicks, parseDays, visitDetail, visitSummary } from './stats.js';
+import { handleClick, handlePage, handleTime, handleVisit } from './stats-handler.js';
+import { listClicks, parseRange, visitDetail, visitSummary } from './stats.js';
 import { buildGoogleFeed, buildMetaFeed, buildPinterestFeed } from './feed.js';
 import { buildRedirectIndex, resolveRedirect, withQuery } from './redirects.js';
 import { rebuildConfigured, triggerRebuild, getLatestRun } from './rebuild.js';
@@ -853,14 +853,18 @@ const statsRateLimit = rateLimit({
 app.post('/api/stats/click', statsRateLimit, handleClick);
 app.post('/api/stats/visit', statsRateLimit, handleVisit);
 app.post('/api/stats/page', statsRateLimit, handlePage);
+app.post('/api/stats/time', statsRateLimit, handleTime);
 
 app.get('/api/stats', async (req, res) => {
   if (!isAuthenticated(req)) return res.status(401).json({ error: 'Unauthorized' });
-  const days = parseDays(req.query.days);
+  const range = parseRange(req.query);
   try {
     const categories = await readOrSeedCatalog();
-    const [clicks, visits] = await Promise.all([listClicks(days), visitSummary(days, categories)]);
-    res.json({ days, clicks, visits });
+    const [clicks, visits] = await Promise.all([
+      listClicks(range),
+      visitSummary(range, categories),
+    ]);
+    res.json({ ...range, clicks, visits });
   } catch (err) {
     console.error('stats GET failed', err);
     res.status(500).json({ error: 'Failed to load statistics' });
