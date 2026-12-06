@@ -67,3 +67,21 @@ describe('reservationMessage', () => {
     );
   });
 });
+
+describe('reservationMessage link', () => {
+  const item = 'Tocador 130 × 40 × 160 cm';
+  const base = { item, gift: '', bulbs: false, url: URL_ };
+
+  it('can leave the link out', () => {
+    expect(reservationMessage({ t: tr('es'), ...base, withLink: false })).toBe(
+      `¡Hola! Quiero hacer una reserva: ${item}`,
+    );
+  });
+
+  it('puts the link where the edited line says', () => {
+    const t = (k) => (k === 'order.whatsapp.link' ? 'Mira: {url}' : tr('es')(k));
+    expect(reservationMessage({ t, ...base })).toBe(
+      `¡Hola! Quiero hacer una reserva: ${item}\nMira: ${URL_}`,
+    );
+  });
+});

@@ -43,13 +43,16 @@ export function whatsappChatUrl(number, text) {
  * two the dialog itself lists, so the message promises nothing the page did
  * not. A colon, not "el …": the piece's gender changes with its type.
  *
- * `t` is the language's translate function; `item` the piece's short name and
+ * The line with the link is a text of its own (`{url}` is the page) and can be
+ * switched off in /admin (`withLink`). `t` is the language's translate function; `item` the piece's short name and
  * size; `gift` the short name of the gift or empty.
  */
-export function reservationMessage({ t, item, gift, bulbs, url }) {
+export function reservationMessage({ t, item, gift, bulbs, url, withLink = true }) {
   const free = [gift, bulbs ? t('order.whatsapp.bulbs') : ''].filter(Boolean);
   const gifts = free.length
     ? ` ${t('order.whatsapp.gifts').replace('{list}', free.join(` ${t('order.whatsapp.and')} `))}`
     : '';
-  return `${t('order.whatsapp.message').replace('{item}', item)}${gifts}\n${url}`;
+  const text = `${t('order.whatsapp.message').replace('{item}', item)}${gifts}`;
+  if (!withLink) return text;
+  return `${text}\n${t('order.whatsapp.link').replaceAll('{url}', url)}`;
 }

@@ -279,6 +279,7 @@ export default function OrderModal({ product, gift, isOpen, onClose }) {
           gift: gift?.shortName,
           bulbs: hasFreeBulbs(product),
           url: `${SITE}${pathname}`,
+          withLink: settings?.whatsappMessage?.link !== false,
         }),
       )
     : null;

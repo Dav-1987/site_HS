@@ -16,7 +16,12 @@ export default function SettingsSection() {
   return (
     <div className="space-y-4">
       <ContactEditor contact={settings.contact} onChange={settingsField('contact')} />
-      <WhatsAppMessageEditor texts={settings.texts} onChange={settingsField('texts')} />
+      <WhatsAppMessageEditor
+        texts={settings.texts}
+        onChange={settingsField('texts')}
+        whatsappMessage={settings.whatsappMessage}
+        onLinkChange={settingsField('whatsappMessage')}
+      />
       <SeoSettingsEditor settings={settings} onChange={updateSettings} />
       <PasswordSettings />
     </div>

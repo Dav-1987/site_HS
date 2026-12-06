@@ -50,6 +50,9 @@
     "catalogScroll": true,
     "contactsScroll": true
   },
+  "whatsappMessage": {
+    "link": true
+  },
   "reviews": [],
   "texts": {
     "es": {

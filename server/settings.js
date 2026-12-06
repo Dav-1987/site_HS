@@ -76,6 +76,12 @@ function sanitizeContact(c) {
   };
 }
 
+function sanitizeWhatsappMessage(input) {
+  // On unless explicitly switched off: a row saved before the switch existed
+  // keeps sending the link.
+  return { link: input?.link !== false };
+}
+
 function sanitizeHomeNavigation(input) {
   return {
     catalogScroll: input?.catalogScroll === true,
@@ -190,6 +196,7 @@ export function mergeSettings(input) {
     featuredCards: sanitizeFeaturedCards(input?.featuredCards),
     homeCatalogOrder: sanitizeHomeCatalogOrder(input?.homeCatalogOrder),
     homeNavigation: sanitizeHomeNavigation(input?.homeNavigation),
+    whatsappMessage: sanitizeWhatsappMessage(input?.whatsappMessage),
     reviews: sanitizeReviews(input?.reviews),
     texts: sanitizeTexts(input?.texts),
     contact: sanitizeContact(input?.contact),

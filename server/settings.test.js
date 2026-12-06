@@ -40,3 +40,15 @@ describe('server settings — home navigation', () => {
     ).toBe(false);
   });
 });
+
+describe('whatsappMessage', () => {
+  it('keeps the link unless it is switched off', () => {
+    expect(mergeSettings({}).whatsappMessage).toEqual({ link: true });
+    expect(mergeSettings({ whatsappMessage: { link: false } }).whatsappMessage).toEqual({
+      link: false,
+    });
+    expect(mergeSettings({ whatsappMessage: { link: 'no' } }).whatsappMessage).toEqual({
+      link: true,
+    });
+  });
+});

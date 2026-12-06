@@ -22,4 +22,19 @@ describe('WhatsAppMessageEditor', () => {
       'order.whatsapp.message': 'Hola, quiero reservar: {item}',
     });
   });
+
+  it('switches the link off, keeping the other settings as they are', () => {
+    const onLinkChange = vi.fn();
+    render(
+      <WhatsAppMessageEditor
+        texts={{ es: {}, en: {} }}
+        onChange={() => {}}
+        whatsappMessage={{ link: true }}
+        onLinkChange={onLinkChange}
+      />,
+    );
+    fireEvent.click(screen.getByRole('button', { name: /Сообщение в WhatsApp/ }));
+    fireEvent.click(screen.getByLabelText(/Добавлять в сообщение ссылку/));
+    expect(applyUpdate(onLinkChange.mock.calls[0][0], { link: true })).toEqual({ link: false });
+  });
 });

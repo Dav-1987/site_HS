@@ -8,15 +8,18 @@ import { translations } from '../../i18n/translations.js';
 const MESSAGE = 'order.whatsapp.message';
 const GIFTS = 'order.whatsapp.gifts';
 const BULBS = 'order.whatsapp.bulbs';
+const LINK = 'order.whatsapp.link';
 const LANGS = [
   ['es', 'Испанский (ES)'],
   ['en', 'Английский (EN)'],
 ];
 
-export default function WhatsAppMessageEditor({ texts, onChange }) {
+export default function WhatsAppMessageEditor({ texts, onChange, whatsappMessage, onLinkChange }) {
+  const linkOn = whatsappMessage?.link !== false;
   const value = (lang, key) => texts?.[lang]?.[key] ?? '';
   const set = (lang, key, v) => onChange((t) => ({ ...t, [lang]: { ...t?.[lang], [key]: v } }));
-  const edited = LANGS.some(([lang]) => [MESSAGE, GIFTS, BULBS].some((k) => value(lang, k)));
+  const edited =
+    !linkOn || LANGS.some(([lang]) => [MESSAGE, GIFTS, BULBS, LINK].some((k) => value(lang, k)));
 
   return (
     <Collapsible title="Сообщение в WhatsApp" summary={edited ? 'изменено' : 'из кода'}>
@@ -24,8 +27,26 @@ export default function WhatsAppMessageEditor({ texts, onChange }) {
         Текст, который появляется в чате после нажатия «Reservar por WhatsApp». Клиенту остаётся
         только отправить. В тексте приветствия оставьте <b>{'{item}'}</b>: туда подставляются тип и
         размер товара. В «подарках» — <b>{'{list}'}</b>: туда подставляется перечень подарков.
-        Ссылка на товар добавляется в конец сама. Пустое поле — текст по умолчанию.
+        Пустое поле — текст по умолчанию.
       </p>
+      <label className="flex items-center gap-2 text-sm text-primary">
+        <input
+          type="checkbox"
+          checked={linkOn}
+          onChange={(e) => {
+            const link = e.target.checked;
+            onLinkChange((v) => ({ ...v, link }));
+          }}
+          className="h-4 w-4 shrink-0 accent-primary"
+        />
+        Добавлять в сообщение ссылку на товар
+      </label>
+      {!linkOn && (
+        <p className="text-xs leading-relaxed text-primary/75">
+          Без ссылки сообщение не указывает, какой именно товар выбран: тип и размер совпадают у
+          многих товаров, и фото в чате не покажется.
+        </p>
+      )}
       {LANGS.map(([lang, name]) => (
         <div key={lang} className="space-y-3">
           <h4 className="text-sm font-medium text-primary">{name}</h4>
@@ -35,6 +56,14 @@ export default function WhatsAppMessageEditor({ texts, onChange }) {
             placeholder={translations[lang][MESSAGE]}
             onChange={(v) => set(lang, MESSAGE, v)}
           />
+          {linkOn && (
+            <Field
+              label="Строка со ссылкой: {url} — адрес товара"
+              value={value(lang, LINK)}
+              placeholder={translations[lang][LINK]}
+              onChange={(v) => set(lang, LINK, v)}
+            />
+          )}
           <div className="grid gap-4 sm:grid-cols-2">
             <Field
               label="Подарки (если есть)"
