@@ -14,6 +14,23 @@ const LANGS = [
   ['en', 'Английский (EN)'],
 ];
 
+const EXAMPLES = {
+  es: {
+    message: '¡Hola! Quiero reservar: {item}',
+    bulbs: 'bombillas LED',
+    link: 'Aquí está el producto: {url}',
+  },
+  en: {
+    message: 'Hi! I’d like to reserve: {item}',
+    bulbs: 'LED bulbs',
+    link: 'Here is the product: {url}',
+  },
+};
+
+const Hint = ({ children }) => (
+  <p className="mt-1 text-xs leading-relaxed text-primary/75">{children}</p>
+);
+
 export default function WhatsAppMessageEditor({ texts, onChange, whatsappMessage, onLinkChange }) {
   const linkOn = whatsappMessage?.link !== false;
   const value = (lang, key) => texts?.[lang]?.[key] ?? '';
@@ -24,10 +41,10 @@ export default function WhatsAppMessageEditor({ texts, onChange, whatsappMessage
   return (
     <Collapsible title="Сообщение в WhatsApp" summary={edited ? 'изменено' : 'из кода'}>
       <p className="text-xs leading-relaxed text-primary/75">
-        Текст, который появляется в чате после нажатия «Reservar por WhatsApp». Клиенту остаётся
-        только отправить. В тексте приветствия оставьте <b>{'{item}'}</b>: туда подставляются тип и
-        размер товара. В «подарках» — <b>{'{list}'}</b>: туда подставляется перечень подарков.
-        Пустое поле — текст по умолчанию.
+        Текст, который появляется в чате после нажатия «Reservar por WhatsApp»: клиенту остаётся
+        только отправить. Сообщение собирается из четырёх частей, по порядку ниже. Слова в фигурных
+        скобках ({'{item}'}, {'{list}'}, {'{url}'}) сайт заменяет сам, их не стирайте. Пустое поле —
+        текст по умолчанию (он виден в поле серым).
       </p>
       <label className="flex items-center gap-2 text-sm text-primary">
         <input
@@ -48,36 +65,60 @@ export default function WhatsAppMessageEditor({ texts, onChange, whatsappMessage
         </p>
       )}
       {LANGS.map(([lang, name]) => (
-        <div key={lang} className="space-y-3">
+        <div key={lang} className="space-y-4">
           <h4 className="text-sm font-medium text-primary">{name}</h4>
-          <TextArea
-            label="Приветствие"
-            value={value(lang, MESSAGE)}
-            placeholder={translations[lang][MESSAGE]}
-            onChange={(v) => set(lang, MESSAGE, v)}
-          />
-          {linkOn && (
-            <Field
-              label="Строка со ссылкой: {url} — адрес товара"
-              value={value(lang, LINK)}
-              placeholder={translations[lang][LINK]}
-              onChange={(v) => set(lang, LINK, v)}
+          <div>
+            <TextArea
+              label="1. Приветствие"
+              value={value(lang, MESSAGE)}
+              placeholder={translations[lang][MESSAGE]}
+              onChange={(v) => set(lang, MESSAGE, v)}
             />
-          )}
-          <div className="grid gap-4 sm:grid-cols-2">
-            <Field
-              label="Подарки (если есть)"
-              value={value(lang, GIFTS)}
-              placeholder={translations[lang][GIFTS]}
-              onChange={(v) => set(lang, GIFTS, v)}
-            />
-            <Field
-              label="Название «лампочек»"
-              value={value(lang, BULBS)}
-              placeholder={translations[lang][BULBS]}
-              onChange={(v) => set(lang, BULBS, v)}
-            />
+            <Hint>
+              Первая строка сообщения. <b>{'{item}'}</b> заменяется на тип и размер товара, например
+              «Tocador 100 × 40 × 80 cm». Пример: {EXAMPLES[lang].message}
+            </Hint>
           </div>
+          <div className="grid gap-4 sm:grid-cols-2">
+            <div>
+              <Field
+                label="2. Подарки"
+                value={value(lang, GIFTS)}
+                placeholder={translations[lang][GIFTS]}
+                onChange={(v) => set(lang, GIFTS, v)}
+              />
+              <Hint>
+                Дописывается в скобках после приветствия, только если у товара есть подарок.{' '}
+                <b>{'{list}'}</b> заменяется на перечень, например «Estantería y bombillas LED».
+              </Hint>
+            </div>
+            <div>
+              <Field
+                label="3. Название лампочек"
+                value={value(lang, BULBS)}
+                placeholder={translations[lang][BULBS]}
+                onChange={(v) => set(lang, BULBS, v)}
+              />
+              <Hint>
+                Как называются бесплатные лампочки в перечне подарков. Пример:{' '}
+                {EXAMPLES[lang].bulbs}
+              </Hint>
+            </div>
+          </div>
+          {linkOn && (
+            <div>
+              <Field
+                label="4. Строка со ссылкой"
+                value={value(lang, LINK)}
+                placeholder={translations[lang][LINK]}
+                onChange={(v) => set(lang, LINK, v)}
+              />
+              <Hint>
+                Отдельная строка под текстом. <b>{'{url}'}</b> заменяется на адрес страницы товара.
+                Оставьте только {'{url}'} или добавьте слова. Пример: {EXAMPLES[lang].link}
+              </Hint>
+            </div>
+          )}
         </div>
       ))}
     </Collapsible>

@@ -14,7 +14,7 @@ describe('WhatsAppMessageEditor', () => {
     const texts = { es: { other: 'x' }, en: {} };
     render(<WhatsAppMessageEditor texts={texts} onChange={onChange} />);
     fireEvent.click(screen.getByRole('button', { name: /Сообщение в WhatsApp/ }));
-    fireEvent.change(screen.getAllByLabelText('Приветствие')[0], {
+    fireEvent.change(screen.getAllByLabelText('1. Приветствие')[0], {
       target: { value: 'Hola, quiero reservar: {item}' },
     });
     expect(applyUpdate(onChange.mock.calls[0][0], texts).es).toEqual({
