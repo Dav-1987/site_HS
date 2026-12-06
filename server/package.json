@@ -13,8 +13,8 @@
     "express-rate-limit": "^8.7.5",
     "libphonenumber-js": "1.13.17",
     "mmdb-lib": "3.0.5",
-    "nodemailer": "^10.6.1",
+    "nodemailer": "^10.6.3",
     "pg": "^8.23.1",
-    "sharp": "^0.35.3"
+    "sharp": "^0.35.6"
   }
 }
