@@ -1,5 +1,6 @@
 import { useAdmin } from '../useAdmin.js';
 import ContactEditor from '../components/ContactEditor.jsx';
+import WhatsAppMessageEditor from '../components/WhatsAppMessageEditor.jsx';
 import SeoSettingsEditor from '../components/SeoSettingsEditor.jsx';
 import PasswordSettings from '../components/PasswordSettings.jsx';
 import SectionPending from './SectionPending.jsx';
@@ -15,6 +16,7 @@ export default function SettingsSection() {
   return (
     <div className="space-y-4">
       <ContactEditor contact={settings.contact} onChange={settingsField('contact')} />
+      <WhatsAppMessageEditor texts={settings.texts} onChange={settingsField('texts')} />
       <SeoSettingsEditor settings={settings} onChange={updateSettings} />
       <PasswordSettings />
     </div>
