@@ -111,6 +111,7 @@ const BLOCKS = [
   'homeCatalogDesktop',
   'collections',
   'heroPromo',
+  'heroCountdown',
   'reviews',
   'reviewsHome',
 ];
