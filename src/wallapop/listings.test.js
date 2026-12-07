@@ -353,23 +353,29 @@ describe('Wallapop listing preparation', () => {
     }
   });
 
-  // Shelves are the one measurement still read out of the description — L-11
-  // was the only product that ever carried it, and its rewritten description
-  // no longer does. Stated with its own data so the rule survives the rewrite;
-  // if the shelves are to come back, they need a field, the way the mirror got.
-  it('adds shelf measurements for the one vanity that has them, and no other', () => {
+  // The shelves measurement lives in the `shelvesSize` field. Which vanities
+  // carry one is the owner's call in /admin (L-11 first, then the A/AB/C/E
+  // series), so the set is read from the catalog rather than pinned here.
+  it('adds the shelf measurement to the vanities that carry one, and to no other', () => {
     const category = defaultCatalog.find((item) => item.slug === 'tocadores');
-    const withShelves = category.products.filter((product) => vanityShelvesWallapopSize(product));
+    const hasShelves = (product) => String(product.shelvesSize ?? '').trim() !== '';
+    const withShelves = category.products.filter(hasShelves);
 
-    expect(withShelves.map((product) => product.reference)).toEqual(['L-11']);
-    expect(vanityShelvesWallapopSize(withShelves[0])).toBe('20 × 80 cm');
-    expect(buildWallapopDescription(withShelves[0], category)).toContain(
+    expect(withShelves.length).toBeGreaterThan(0);
+    for (const product of category.products) {
+      const description = buildWallapopDescription(product, category);
+      if (hasShelves(product)) {
+        expect(vanityShelvesWallapopSize(product)).toMatch(/^\d+ × \d+ cm$/);
+        expect(description).toContain(`• Estanterías: ${vanityShelvesWallapopSize(product)}`);
+      } else {
+        expect(description).not.toContain('• Estanterías:');
+      }
+    }
+
+    const sample = { ...withShelves[0], mirrorSize: '100 × 80 cm', shelvesSize: '20 × 80 cm' };
+    expect(buildWallapopDescription(sample, category)).toContain(
       '• Espejo: 100 × 80 cm\n• Estanterías: 20 × 80 cm',
     );
-
-    for (const product of category.products.filter((item) => item.reference !== 'L-11')) {
-      expect(buildWallapopDescription(product, category)).not.toContain('• Estanterías:');
-    }
   });
 
   // Both measurements moved out of the descriptions into fields, and the
@@ -403,7 +409,8 @@ describe('Wallapop listing preparation', () => {
             ? EXPECTED_COMPACT_PROMOTION_FOOTER
             : EXPECTED_PROMOTION_FOOTER;
 
-        expect(Number(product.oldPrice)).toBeGreaterThan(Number(product.price));
+        const discounted = Number(product.oldPrice) > Number(product.price);
+        expect(listingPriceBlock(product).includes('antes:')).toBe(discounted);
         expect(description).toContain(listingPriceBlock(product));
         expect(description.indexOf(listingPriceBlock(product))).toBeLessThan(
           description.indexOf(detailsMarker),

@@ -113,14 +113,76 @@
           "es": "Latón",
           "en": "Brass"
         },
-        "size": "80 × 185 cm",
+        "size": "70 × 175 cm",
         "mirrorSize": "",
         "shelvesSize": "",
         "reference": "F-06",
-        "subtitle": "80 × 185 cm",
+        "subtitle": "70 × 175 cm",
         "description": {
           "es": "Espejo Hollywood de cuerpo entero con marco blanco, base estable y bombillas LED perimetrales para una iluminación frontal homogénea. Su gran formato ofrece una visión completa y cómoda, perfecta para maquillaje, peluquería, pruebas de vestuario y cuidado personal. El acabado blanco aporta luminosidad y combina con dormitorios, vestidores, recibidores y espacios de estilo moderno o romántico. También es una excelente opción como espejo profesional para camerino, boutique, estudio de belleza, peluquería o centro de estética. Elegante, funcional y decorativo.\n\n🎁 Bombillas LED de regalo",
           "en": "A full-length Hollywood mirror with a white frame, stable base and LED bulbs positioned around the perimeter for balanced front lighting. Its generous format provides a clear head-to-toe reflection, ideal for makeup, hairstyling, outfit checks and daily personal care. The white finish brightens the room and works beautifully in bedrooms, dressing rooms, hallways and modern or romantic interiors. It is also an excellent professional mirror for backstage dressing rooms, boutiques, beauty studios, hair salons and makeup areas. Elegant, functional and decorative.\n\n🎁 Free LED bulbs"
+        },
+        "related": [],
+        "gift": {},
+        "perks": "bulbs",
+        "visibility": "off",
+        "onHomeCatalog": true,
+        "showDiscountBadge": true,
+        "showBulbsBadge": null,
+        "inStock": true,
+        "updatedAt": "2026-12-03T22:54:20.951Z"
+      },
+      {
+        "id": "Espejo-M-01",
+        "name": "Espejo | De maquillaje con bombillas LED, de mesa o pared, blanco (estilo Hollywood)",
+        "nameEn": "Mirror | For makeup with LED bulbs, tabletop or wall-mounted, white (Hollywood style)",
+        "price": 179,
+        "oldPrice": 240,
+        "image": "/uploads/96ec486c3c73476f308d4164838ad473.jpg",
+        "imageMobile": "",
+        "images": [
+          "/uploads/96ec486c3c73476f308d4164838ad473.jpg",
+          "/uploads/a574fbcfdaa36288a6dc48fd1a2f8898.jpg",
+          "/uploads/548084a9b860f123bbf141956c1be972.jpg",
+          "/uploads/7b58e02db6d19de63d13ffcafb8f56c7.jpg",
+          "/uploads/0a5050bbf7ecff99cedac0434ccadf55.jpg"
+        ],
+        "video": "",
+        "videoFirst": false,
+        "media": [
+          {
+            "src": "/uploads/96ec486c3c73476f308d4164838ad473.jpg",
+            "type": "image"
+          },
+          {
+            "src": "/uploads/a574fbcfdaa36288a6dc48fd1a2f8898.jpg",
+            "type": "image"
+          },
+          {
+            "src": "/uploads/548084a9b860f123bbf141956c1be972.jpg",
+            "type": "image"
+          },
+          {
+            "src": "/uploads/7b58e02db6d19de63d13ffcafb8f56c7.jpg",
+            "type": "image"
+          },
+          {
+            "src": "/uploads/0a5050bbf7ecff99cedac0434ccadf55.jpg",
+            "type": "image"
+          }
+        ],
+        "material": {
+          "es": "Latón",
+          "en": "Brass"
+        },
+        "size": "60 × 80 cm",
+        "mirrorSize": "",
+        "shelvesSize": "",
+        "reference": "M-01",
+        "subtitle": "60 × 80 cm",
+        "description": {
+          "es": "Espejo de maquillaje estilo Hollywood con marco blanco y bombillas LED en todo el contorno, que iluminan el rostro de frente y de forma uniforme. Se adapta a tu espacio: colócalo sobre el tocador, una cómoda o un escritorio gracias a su base de apoyo, o cuélgalo en la pared como espejo de camerino. El interruptor en el lateral del marco enciende todas las luces a la vez. Ideal para maquillarse, peinarse, cuidar la piel o grabar contenido de belleza. Un espejo con luces práctico para dormitorio, vestidor, peluquería, salón de belleza o estudio de maquillaje.\n\n🎁 Bombillas LED de regalo",
+          "en": "A Hollywood-style makeup mirror with a white frame and LED bulbs all around it that light your face evenly from the front. It fits wherever you need it: stand it on a dressing table, chest of drawers or desk using its built-in base, or hang it on the wall as a dressing-room mirror. A switch on the side of the frame turns all the lights on at once. Ideal for makeup, hairstyling, skincare and recording beauty content. A practical lighted vanity mirror for bedrooms, dressing rooms, hair salons, beauty salons and makeup studios.\n\n🎁 Free LED bulbs"
         },
         "related": [],
         "gift": {},
@@ -130,7 +192,7 @@
         "showDiscountBadge": true,
         "showBulbsBadge": null,
         "inStock": true,
-        "updatedAt": "2026-11-25T20:19:06.903Z"
+        "updatedAt": "2026-12-07T10:19:46.228Z"
       },
       {
         "id": "Espejo-Alto-F-05",
@@ -495,11 +557,11 @@
           "es": "Latón",
           "en": "Brass"
         },
-        "size": "80 × 185 cm",
+        "size": "70 × 175 cm",
         "mirrorSize": "",
         "shelvesSize": "",
         "reference": "F-08",
-        "subtitle": "80 × 185 cm",
+        "subtitle": "70 × 175 cm",
         "description": {
           "es": "Espejo Hollywood extragrande de cuerpo entero con diseño sin marco, amplia base y bombillas LED colocadas alrededor del cristal. La iluminación frontal ayuda a ver el rostro, el cabello y la ropa con claridad, mientras su gran formato ofrece un reflejo amplio de pies a cabeza. Su estética limpia y profesional lo convierte en un espejo de pie ideal para dormitorio, vestidor, recibidor, boutique o showroom. También es perfecto como espejo de maquillaje para camerino, peluquería, academia, centro de estética o salón de belleza. Moderno, luminoso y versátil.\n\n🎁 Bombillas LED de regalo",
           "en": "An extra-large full-length Hollywood mirror with a frameless design, wide base and LED bulbs arranged around the glass. The front lighting provides a clear view of the face, hair and clothing, while the generous format offers a spacious head-to-toe reflection. Its clean and professional appearance makes it an ideal freestanding mirror for a bedroom, dressing room, hallway, boutique or showroom. It is also perfect as a makeup mirror for backstage dressing rooms, hair salons, beauty schools, makeup studios and beauty centres. Modern, bright and versatile.\n\n🎁 Free LED bulbs"
@@ -507,12 +569,12 @@
         "related": [],
         "gift": {},
         "perks": "bulbs",
-        "visibility": "public",
+        "visibility": "off",
         "onHomeCatalog": true,
         "showDiscountBadge": true,
         "showBulbsBadge": null,
         "inStock": true,
-        "updatedAt": "2026-11-25T20:19:06.903Z"
+        "updatedAt": "2026-12-03T22:54:20.951Z"
       },
       {
         "id": "Espejo-Alto-F-02",
@@ -574,12 +636,12 @@
         "related": [],
         "gift": {},
         "perks": "bulbs",
-        "visibility": "public",
+        "visibility": "off",
         "onHomeCatalog": true,
         "showDiscountBadge": true,
         "showBulbsBadge": null,
         "inStock": true,
-        "updatedAt": "2026-11-25T20:19:06.903Z"
+        "updatedAt": "2026-12-03T22:06:59.256Z"
       },
       {
         "id": "Espejo-Alto-F-09",
@@ -1057,6 +1119,1656 @@
     "updatedAt": "2026-08-06T11:17:56.452Z",
     "products": [
       {
+        "id": "Tocador-A-01",
+        "name": "Tocador | Blanco con espejo y bombillas, tapa de cristal y tiradores transparentes (estilo Hollywood)",
+        "nameEn": "Dressing Table | With mirror, bulbs, glass top and clear handles, white (Hollywood style)",
+        "price": 449,
+        "oldPrice": 560,
+        "image": "/uploads/fdec67a85f47309edd1f62b8a223e154.jpg",
+        "imageMobile": "",
+        "images": [
+          "/uploads/fdec67a85f47309edd1f62b8a223e154.jpg",
+          "/uploads/617a11b4aa9012577e24f0c4da627c61.jpg",
+          "/uploads/4ab495a786780b7dfbd651c98a742fe0.jpg",
+          "/uploads/14c5ff40df7da622b2186e799471abe0.jpg",
+          "/uploads/4c36e4936e74c546072a0cf563d1028b.jpg",
+          "/uploads/c31e82e92c46c8360eaad4b9b136757e.jpg",
+          "/uploads/483be0c5f7bcb2da7ee7fa7953d79ef2.jpg"
+        ],
+        "video": "",
+        "videoFirst": false,
+        "media": [
+          {
+            "src": "/uploads/fdec67a85f47309edd1f62b8a223e154.jpg",
+            "type": "image"
+          },
+          {
+            "src": "/uploads/617a11b4aa9012577e24f0c4da627c61.jpg",
+            "type": "image"
+          },
+          {
+            "src": "/uploads/4ab495a786780b7dfbd651c98a742fe0.jpg",
+            "type": "image"
+          },
+          {
+            "src": "/uploads/14c5ff40df7da622b2186e799471abe0.jpg",
+            "type": "image"
+          },
+          {
+            "src": "/uploads/4c36e4936e74c546072a0cf563d1028b.jpg",
+            "type": "image"
+          },
+          {
+            "src": "/uploads/c31e82e92c46c8360eaad4b9b136757e.jpg",
+            "type": "image"
+          },
+          {
+            "src": "/uploads/483be0c5f7bcb2da7ee7fa7953d79ef2.jpg",
+            "type": "image"
+          }
+        ],
+        "material": {
+          "es": "Lacado mate",
+          "en": "Matte lacquer"
+        },
+        "size": "100 × 40 × 80 cm",
+        "mirrorSize": "60 × 80 cm",
+        "shelvesSize": "20 × 80 cm",
+        "reference": "A-01",
+        "subtitle": "100 × 40 × 80 cm",
+        "description": {
+          "es": "Tocador de maquillaje blanco con espejo Hollywood, bombillas alrededor del cristal y una amplia zona de trabajo protegida con superficie de vidrio. Su distribución con cajones superiores y dos módulos laterales ofrece gran capacidad para organizar maquillaje, cosméticos, joyas, brochas, secadores y productos de belleza. Los tiradores transparentes realzan su estilo elegante y contemporáneo. Ideal como tocador con espejo y luces para dormitorio, vestidor, peluquería, centro de estética o estudio profesional, combina orden, comodidad y una presencia sofisticada.\n\n🎁 Bombillas LED de regalo",
+          "en": "White makeup vanity with a Hollywood mirror, bulbs surrounding the glass and a spacious glass-covered worktop. Upper drawers and two side storage units provide plenty of room for makeup, cosmetics, jewellery, brushes, hair tools and beauty products. Crystal-style handles enhance its elegant contemporary look. Ideal as a dressing table with mirror and lights for a bedroom, dressing room, hair salon, beauty centre or professional makeup studio, this vanity combines generous storage, everyday comfort and sophisticated design.\n\n🎁 Free LED bulbs"
+        },
+        "related": [
+          "toc-alba",
+          "toc-vera",
+          "toc-mara",
+          "toc-lina"
+        ],
+        "gift": {
+          "mode": "own",
+          "source": "catalog",
+          "productId": "Estanteria-E-002",
+          "name": {
+            "es": "Estantería",
+            "en": "Shelving Unit"
+          },
+          "size": "20 x 40 cm",
+          "image": "/uploads/5ac1d28526209a8057a999af8def7bef.png",
+          "badgeImage": "/uploads/7620482aefabd461217e93ac77aea6ed.png",
+          "qty": 2
+        },
+        "perks": "bulbs",
+        "visibility": "public",
+        "onHomeCatalog": true,
+        "showDiscountBadge": true,
+        "showBulbsBadge": null,
+        "inStock": true,
+        "updatedAt": "2026-12-07T08:57:17.917Z"
+      },
+      {
+        "id": "Tocador-A-02",
+        "name": "Tocador | Blanco con espejo y bombillas, tapa de cristal y tiradores transparentes (estilo Hollywood)",
+        "nameEn": "Dressing Table | With mirror, bulbs, glass top and clear handles, white (Hollywood style)",
+        "price": 479,
+        "oldPrice": 590,
+        "image": "/uploads/02922d1e8e46d50a1c56310b0979d633.jpg",
+        "imageMobile": "",
+        "images": [
+          "/uploads/02922d1e8e46d50a1c56310b0979d633.jpg",
+          "/uploads/a66fbf5dab088c3af6ef2f3f272ed984.jpg",
+          "/uploads/8cbdb9bad6f0d4a9a905422d12ed2e53.jpg",
+          "/uploads/0fb7cea9892347e74b84c5c9ad7fa4a7.jpg",
+          "/uploads/c6276dab654a395d4389f53c17b2d0c1.jpg"
+        ],
+        "video": "",
+        "videoFirst": false,
+        "media": [
+          {
+            "src": "/uploads/02922d1e8e46d50a1c56310b0979d633.jpg",
+            "type": "image"
+          },
+          {
+            "src": "/uploads/a66fbf5dab088c3af6ef2f3f272ed984.jpg",
+            "type": "image"
+          },
+          {
+            "src": "/uploads/8cbdb9bad6f0d4a9a905422d12ed2e53.jpg",
+            "type": "image"
+          },
+          {
+            "src": "/uploads/0fb7cea9892347e74b84c5c9ad7fa4a7.jpg",
+            "type": "image"
+          },
+          {
+            "src": "/uploads/c6276dab654a395d4389f53c17b2d0c1.jpg",
+            "type": "image"
+          }
+        ],
+        "material": {
+          "es": "Lacado mate",
+          "en": "Matte lacquer"
+        },
+        "size": "100 × 40 × 80 cm",
+        "mirrorSize": "60 × 80 cm",
+        "shelvesSize": "20 × 80 cm",
+        "reference": "A-02",
+        "subtitle": "100 × 40 × 80 cm",
+        "description": {
+          "es": "Tocador de maquillaje blanco con espejo Hollywood, bombillas alrededor del cristal y una amplia zona de trabajo protegida con superficie de vidrio. Su distribución con cajones superiores y dos módulos laterales ofrece gran capacidad para organizar maquillaje, cosméticos, joyas, brochas, secadores y productos de belleza. Los tiradores transparentes realzan su estilo elegante y contemporáneo. Ideal como tocador con espejo y luces para dormitorio, vestidor, peluquería, centro de estética o estudio profesional, combina orden, comodidad y una presencia sofisticada.\n\n🎁 Bombillas LED de regalo",
+          "en": "White makeup vanity with a Hollywood mirror, bulbs surrounding the glass and a spacious glass-covered worktop. Upper drawers and two side storage units provide plenty of room for makeup, cosmetics, jewellery, brushes, hair tools and beauty products. Crystal-style handles enhance its elegant contemporary look. Ideal as a dressing table with mirror and lights for a bedroom, dressing room, hair salon, beauty centre or professional makeup studio, this vanity combines generous storage, everyday comfort and sophisticated design.\n\n🎁 Free LED bulbs"
+        },
+        "related": [
+          "toc-alba",
+          "toc-vera",
+          "toc-mara",
+          "toc-lina"
+        ],
+        "gift": {
+          "mode": "own",
+          "source": "catalog",
+          "productId": "Estanteria-E-002",
+          "name": {
+            "es": "Estantería",
+            "en": "Shelving Unit"
+          },
+          "size": "20 x 40 cm",
+          "image": "/uploads/5ac1d28526209a8057a999af8def7bef.png",
+          "badgeImage": "/uploads/7620482aefabd461217e93ac77aea6ed.png",
+          "qty": 2
+        },
+        "perks": "bulbs",
+        "visibility": "public",
+        "onHomeCatalog": true,
+        "showDiscountBadge": true,
+        "showBulbsBadge": null,
+        "inStock": true,
+        "updatedAt": "2026-12-07T08:57:17.917Z"
+      },
+      {
+        "id": "Tocador-A-01-copy-mx7azqlw2se",
+        "name": "Tocador | Blanco con espejo y bombillas, tapa de cristal y tiradores transparentes (estilo Hollywood)",
+        "nameEn": "Dressing Table | With mirror, bulbs, glass top and clear handles, white (Hollywood style)",
+        "price": 589,
+        "oldPrice": 710,
+        "image": "/uploads/3e617f7a91d40a3770b0cb92559ccf9f.jpg",
+        "imageMobile": "",
+        "images": [
+          "/uploads/3e617f7a91d40a3770b0cb92559ccf9f.jpg",
+          "/uploads/9ba81900c9a0a52d268015fdc084fdef.jpg",
+          "/uploads/885fc2aee89e9c02ede422cf5935977a.jpg",
+          "/uploads/e10e4aa8c1671ad4db173a226dd42c7a.jpg",
+          "/uploads/4a434f0f17ee9f89867910edfd41927f.jpg",
+          "/uploads/5a557e0c4686a0e25509366bcbe29805.jpg"
+        ],
+        "video": "",
+        "videoFirst": false,
+        "media": [
+          {
+            "src": "/uploads/3e617f7a91d40a3770b0cb92559ccf9f.jpg",
+            "type": "image"
+          },
+          {
+            "src": "/uploads/9ba81900c9a0a52d268015fdc084fdef.jpg",
+            "type": "image"
+          },
+          {
+            "src": "/uploads/885fc2aee89e9c02ede422cf5935977a.jpg",
+            "type": "image"
+          },
+          {
+            "src": "/uploads/e10e4aa8c1671ad4db173a226dd42c7a.jpg",
+            "type": "image"
+          },
+          {
+            "src": "/uploads/4a434f0f17ee9f89867910edfd41927f.jpg",
+            "type": "image"
+          },
+          {
+            "src": "/uploads/5a557e0c4686a0e25509366bcbe29805.jpg",
+            "type": "image"
+          }
+        ],
+        "material": {
+          "es": "Lacado mate",
+          "en": "Matte lacquer"
+        },
+        "size": "100 × 40 × 80 cm",
+        "mirrorSize": "60 × 80 cm",
+        "shelvesSize": "20 × 80 cm",
+        "reference": "A-03",
+        "subtitle": "100 × 40 × 80 cm",
+        "description": {
+          "es": "Tocador de maquillaje blanco con espejo Hollywood, bombillas alrededor del cristal y una amplia zona de trabajo protegida con superficie de vidrio. Su distribución con cajones superiores y dos módulos laterales ofrece gran capacidad para organizar maquillaje, cosméticos, joyas, brochas, secadores y productos de belleza. Los tiradores transparentes realzan su estilo elegante y contemporáneo. Ideal como tocador con espejo y luces para dormitorio, vestidor, peluquería, centro de estética o estudio profesional, combina orden, comodidad y una presencia sofisticada.",
+          "en": "White makeup vanity with a Hollywood mirror, bulbs surrounding the glass and a spacious glass-covered worktop. Upper drawers and two side storage units provide plenty of room for makeup, cosmetics, jewellery, brushes, hair tools and beauty products. Crystal-style handles enhance its elegant contemporary look. Ideal as a dressing table with mirror and lights for a bedroom, dressing room, hair salon, beauty centre or professional makeup studio, this vanity combines generous storage, everyday comfort and sophisticated design."
+        },
+        "related": [
+          "toc-alba",
+          "toc-vera",
+          "toc-mara",
+          "toc-lina"
+        ],
+        "gift": {
+          "mode": "own",
+          "source": "catalog",
+          "productId": "Estanteria-E-002",
+          "name": {
+            "es": "Estantería",
+            "en": "Shelving Unit"
+          },
+          "size": "20 x 40 cm",
+          "image": "/uploads/5ac1d28526209a8057a999af8def7bef.png",
+          "badgeImage": "/uploads/7620482aefabd461217e93ac77aea6ed.png",
+          "qty": 2
+        },
+        "perks": "led",
+        "visibility": "public",
+        "onHomeCatalog": true,
+        "showDiscountBadge": true,
+        "showBulbsBadge": null,
+        "inStock": true,
+        "updatedAt": "2026-12-07T08:57:17.917Z"
+      },
+      {
+        "id": "Tocador-AB-01",
+        "name": "Tocador | Blanco con espejo y bombillas, tapa de cristal y tiradores transparentes (estilo Hollywood)",
+        "nameEn": "Dressing Table | With mirror, bulbs, glass top and clear handles, white (Hollywood style)",
+        "price": 469,
+        "oldPrice": 590,
+        "image": "/uploads/44a81487f51cb6eb06538eb584d76f8d.jpg",
+        "imageMobile": "",
+        "images": [
+          "/uploads/44a81487f51cb6eb06538eb584d76f8d.jpg",
+          "/uploads/d003f5a09f7fbbe5cd3def023e5ae79c.jpg",
+          "/uploads/0bf4a0cb4508407153e2b3373b1a5043.jpg",
+          "/uploads/49b6b07bef9c8e85b485fc13e598f999.jpg",
+          "/uploads/2b831f650ddc80a1616f7b84da8aa2c4.jpg",
+          "/uploads/7c9610d2c54053feead3ee885f4f6846.jpg",
+          "/uploads/da68d30098433756aa6e55998f20e42e.jpg"
+        ],
+        "video": "",
+        "videoFirst": false,
+        "media": [
+          {
+            "src": "/uploads/44a81487f51cb6eb06538eb584d76f8d.jpg",
+            "type": "image"
+          },
+          {
+            "src": "/uploads/d003f5a09f7fbbe5cd3def023e5ae79c.jpg",
+            "type": "image"
+          },
+          {
+            "src": "/uploads/0bf4a0cb4508407153e2b3373b1a5043.jpg",
+            "type": "image"
+          },
+          {
+            "src": "/uploads/49b6b07bef9c8e85b485fc13e598f999.jpg",
+            "type": "image"
+          },
+          {
+            "src": "/uploads/2b831f650ddc80a1616f7b84da8aa2c4.jpg",
+            "type": "image"
+          },
+          {
+            "src": "/uploads/7c9610d2c54053feead3ee885f4f6846.jpg",
+            "type": "image"
+          },
+          {
+            "src": "/uploads/da68d30098433756aa6e55998f20e42e.jpg",
+            "type": "image"
+          }
+        ],
+        "material": {
+          "es": "Lacado mate",
+          "en": "Matte lacquer"
+        },
+        "size": "100 × 40 × 80 cm",
+        "mirrorSize": "80 × 80 cm",
+        "shelvesSize": "20 × 80 cm",
+        "reference": "AB-01",
+        "subtitle": "100 × 40 × 80 cm",
+        "description": {
+          "es": "Tocador de maquillaje blanco con espejo Hollywood, bombillas alrededor del cristal y una amplia zona de trabajo protegida con superficie de vidrio. Su distribución con cajones superiores y dos módulos laterales ofrece gran capacidad para organizar maquillaje, cosméticos, joyas, brochas, secadores y productos de belleza. Los tiradores transparentes realzan su estilo elegante y contemporáneo. Ideal como tocador con espejo y luces para dormitorio, vestidor, peluquería, centro de estética o estudio profesional, combina orden, comodidad y una presencia sofisticada.\n\n🎁 Bombillas LED de regalo",
+          "en": "White makeup vanity with a Hollywood mirror, bulbs surrounding the glass and a spacious glass-covered worktop. Upper drawers and two side storage units provide plenty of room for makeup, cosmetics, jewellery, brushes, hair tools and beauty products. Crystal-style handles enhance its elegant contemporary look. Ideal as a dressing table with mirror and lights for a bedroom, dressing room, hair salon, beauty centre or professional makeup studio, this vanity combines generous storage, everyday comfort and sophisticated design.\n\n🎁 Free LED bulbs"
+        },
+        "related": [
+          "toc-alba",
+          "toc-vera",
+          "toc-mara",
+          "toc-lina"
+        ],
+        "gift": {
+          "mode": "own",
+          "source": "catalog",
+          "productId": "Estanteria-E-002",
+          "name": {
+            "es": "Estantería",
+            "en": "Shelving Unit"
+          },
+          "size": "20 x 40 cm",
+          "image": "/uploads/5ac1d28526209a8057a999af8def7bef.png",
+          "badgeImage": "/uploads/a78640fcb57cb6eab45ba598c3ff3d7d.jpg"
+        },
+        "perks": "bulbs",
+        "visibility": "public",
+        "onHomeCatalog": true,
+        "showDiscountBadge": true,
+        "showBulbsBadge": null,
+        "inStock": true,
+        "updatedAt": "2026-12-07T08:57:17.917Z"
+      },
+      {
+        "id": "Tocador-AB-02",
+        "name": "Tocador | Blanco con espejo y bombillas, tapa de cristal y tiradores transparentes (estilo Hollywood)",
+        "nameEn": "Dressing Table | With mirror, bulbs, glass top and clear handles, white (Hollywood style)",
+        "price": 499,
+        "oldPrice": 620,
+        "image": "/uploads/a2f6ccf0d00336e217d71a5f4b8bfd9b.jpg",
+        "imageMobile": "",
+        "images": [
+          "/uploads/a2f6ccf0d00336e217d71a5f4b8bfd9b.jpg",
+          "/uploads/18e1aed029b3c04f381d0f3119315496.jpg",
+          "/uploads/3116fa9c22d212c57b1548b42ba40ba2.jpg",
+          "/uploads/ef712358bf50ae0ef26f174aceefa057.jpg",
+          "/uploads/e461ae516d829c62652c75ae96ae248c.jpg"
+        ],
+        "video": "",
+        "videoFirst": false,
+        "media": [
+          {
+            "src": "/uploads/a2f6ccf0d00336e217d71a5f4b8bfd9b.jpg",
+            "type": "image"
+          },
+          {
+            "src": "/uploads/18e1aed029b3c04f381d0f3119315496.jpg",
+            "type": "image"
+          },
+          {
+            "src": "/uploads/3116fa9c22d212c57b1548b42ba40ba2.jpg",
+            "type": "image"
+          },
+          {
+            "src": "/uploads/ef712358bf50ae0ef26f174aceefa057.jpg",
+            "type": "image"
+          },
+          {
+            "src": "/uploads/e461ae516d829c62652c75ae96ae248c.jpg",
+            "type": "image"
+          }
+        ],
+        "material": {
+          "es": "Lacado mate",
+          "en": "Matte lacquer"
+        },
+        "size": "100 × 40 × 80 cm",
+        "mirrorSize": "80 × 80 cm",
+        "shelvesSize": "20 × 80 cm",
+        "reference": "AB-02",
+        "subtitle": "100 × 40 × 80 cm",
+        "description": {
+          "es": "Tocador de maquillaje blanco con espejo Hollywood, bombillas alrededor del cristal y una amplia zona de trabajo protegida con superficie de vidrio. Su distribución con cajones superiores y dos módulos laterales ofrece gran capacidad para organizar maquillaje, cosméticos, joyas, brochas, secadores y productos de belleza. Los tiradores transparentes realzan su estilo elegante y contemporáneo. Ideal como tocador con espejo y luces para dormitorio, vestidor, peluquería, centro de estética o estudio profesional, combina orden, comodidad y una presencia sofisticada.\n\n🎁 Bombillas LED de regalo",
+          "en": "White makeup vanity with a Hollywood mirror, bulbs surrounding the glass and a spacious glass-covered worktop. Upper drawers and two side storage units provide plenty of room for makeup, cosmetics, jewellery, brushes, hair tools and beauty products. Crystal-style handles enhance its elegant contemporary look. Ideal as a dressing table with mirror and lights for a bedroom, dressing room, hair salon, beauty centre or professional makeup studio, this vanity combines generous storage, everyday comfort and sophisticated design.\n\n🎁 Free LED bulbs"
+        },
+        "related": [
+          "toc-alba",
+          "toc-vera",
+          "toc-mara",
+          "toc-lina"
+        ],
+        "gift": {
+          "mode": "own",
+          "source": "catalog",
+          "productId": "Estanteria-E-002",
+          "name": {
+            "es": "Estantería",
+            "en": "Shelving Unit"
+          },
+          "size": "20 x 40 cm",
+          "image": "/uploads/5ac1d28526209a8057a999af8def7bef.png",
+          "badgeImage": "/uploads/a78640fcb57cb6eab45ba598c3ff3d7d.jpg"
+        },
+        "perks": "bulbs",
+        "visibility": "public",
+        "onHomeCatalog": true,
+        "showDiscountBadge": true,
+        "showBulbsBadge": null,
+        "inStock": true,
+        "updatedAt": "2026-12-07T08:57:17.917Z"
+      },
+      {
+        "id": "Tocador-AB-03",
+        "name": "Tocador | Blanco con espejo y bombillas, tapa de cristal y tiradores transparentes (estilo Hollywood)",
+        "nameEn": "Dressing Table | With mirror, bulbs, glass top and clear handles, white (Hollywood style)",
+        "price": 599,
+        "oldPrice": 720,
+        "image": "/uploads/925ad986eca168552c5819fe98dad2d3.jpg",
+        "imageMobile": "",
+        "images": [
+          "/uploads/925ad986eca168552c5819fe98dad2d3.jpg",
+          "/uploads/e0d67514bcca11d1724176afb659590d.jpg",
+          "/uploads/ded24bc816920a65468818a436332bb2.jpg",
+          "/uploads/5b9d8541dbe92da1b8ce29b3dd635239.jpg",
+          "/uploads/fb15f09161097b8835317bbc7d26b37f.jpg"
+        ],
+        "video": "",
+        "videoFirst": false,
+        "media": [
+          {
+            "src": "/uploads/925ad986eca168552c5819fe98dad2d3.jpg",
+            "type": "image"
+          },
+          {
+            "src": "/uploads/e0d67514bcca11d1724176afb659590d.jpg",
+            "type": "image"
+          },
+          {
+            "src": "/uploads/ded24bc816920a65468818a436332bb2.jpg",
+            "type": "image"
+          },
+          {
+            "src": "/uploads/5b9d8541dbe92da1b8ce29b3dd635239.jpg",
+            "type": "image"
+          },
+          {
+            "src": "/uploads/fb15f09161097b8835317bbc7d26b37f.jpg",
+            "type": "image"
+          }
+        ],
+        "material": {
+          "es": "Lacado mate",
+          "en": "Matte lacquer"
+        },
+        "size": "100 × 40 × 80 cm",
+        "mirrorSize": "80 × 80 cm",
+        "shelvesSize": "20 × 80 cm",
+        "reference": "AB-03",
+        "subtitle": "100 × 40 × 80 cm",
+        "description": {
+          "es": "Tocador de maquillaje blanco con espejo Hollywood, bombillas alrededor del cristal y una amplia zona de trabajo protegida con superficie de vidrio. Su distribución con cajones superiores y dos módulos laterales ofrece gran capacidad para organizar maquillaje, cosméticos, joyas, brochas, secadores y productos de belleza. Los tiradores transparentes realzan su estilo elegante y contemporáneo. Ideal como tocador con espejo y luces para dormitorio, vestidor, peluquería, centro de estética o estudio profesional, combina orden, comodidad y una presencia sofisticada.",
+          "en": "White makeup vanity with a Hollywood mirror, bulbs surrounding the glass and a spacious glass-covered worktop. Upper drawers and two side storage units provide plenty of room for makeup, cosmetics, jewellery, brushes, hair tools and beauty products. Crystal-style handles enhance its elegant contemporary look. Ideal as a dressing table with mirror and lights for a bedroom, dressing room, hair salon, beauty centre or professional makeup studio, this vanity combines generous storage, everyday comfort and sophisticated design"
+        },
+        "related": [
+          "toc-alba",
+          "toc-vera",
+          "toc-mara",
+          "toc-lina"
+        ],
+        "gift": {
+          "mode": "own",
+          "source": "catalog",
+          "productId": "Estanteria-E-002",
+          "name": {
+            "es": "Estantería",
+            "en": "Shelving Unit"
+          },
+          "size": "20 x 40 cm",
+          "image": "/uploads/5ac1d28526209a8057a999af8def7bef.png",
+          "badgeImage": "/uploads/a78640fcb57cb6eab45ba598c3ff3d7d.jpg"
+        },
+        "perks": "led",
+        "visibility": "public",
+        "onHomeCatalog": true,
+        "showDiscountBadge": true,
+        "showBulbsBadge": null,
+        "inStock": true,
+        "updatedAt": "2026-12-07T09:00:54.595Z"
+      },
+      {
+        "id": "Tocador-B-01",
+        "name": "Tocador | Blanco con espejo, bombillas y cajonera izquierda (estilo Hollywood)",
+        "nameEn": "Dressing Table | With mirror, bulbs and left-hand drawer unit, white (Hollywood style)",
+        "price": 489,
+        "oldPrice": 620,
+        "image": "/uploads/5cb9791f196a0455d81603c88cc4addd.jpg",
+        "imageMobile": "",
+        "images": [
+          "/uploads/5cb9791f196a0455d81603c88cc4addd.jpg",
+          "/uploads/0a9091e9d62a5c21d40e72ea901e2d45.jpg",
+          "/uploads/56c2c69b75244f8fca5832cea14a7542.jpg",
+          "/uploads/4a07c3e5eb192b8a54dbd71138f82509.jpg",
+          "/uploads/de22ffd3391b59419b2e69084dbce07d.jpg",
+          "/uploads/c033794ea73d8e6e8d67e58df7d848e2.jpg",
+          "/uploads/c5aef77bfd9a47839969b7863015a607.jpg"
+        ],
+        "video": "",
+        "videoFirst": false,
+        "media": [
+          {
+            "src": "/uploads/5cb9791f196a0455d81603c88cc4addd.jpg",
+            "type": "image"
+          },
+          {
+            "src": "/uploads/0a9091e9d62a5c21d40e72ea901e2d45.jpg",
+            "type": "image"
+          },
+          {
+            "src": "/uploads/56c2c69b75244f8fca5832cea14a7542.jpg",
+            "type": "image"
+          },
+          {
+            "src": "/uploads/4a07c3e5eb192b8a54dbd71138f82509.jpg",
+            "type": "image"
+          },
+          {
+            "src": "/uploads/de22ffd3391b59419b2e69084dbce07d.jpg",
+            "type": "image"
+          },
+          {
+            "src": "/uploads/c033794ea73d8e6e8d67e58df7d848e2.jpg",
+            "type": "image"
+          },
+          {
+            "src": "/uploads/c5aef77bfd9a47839969b7863015a607.jpg",
+            "type": "image"
+          }
+        ],
+        "material": {
+          "es": "Lacado mate",
+          "en": "Matte lacquer"
+        },
+        "size": "100 × 40 × 80 cm",
+        "mirrorSize": "100 × 80 cm",
+        "shelvesSize": "",
+        "reference": "B-01",
+        "subtitle": "100 × 40 × 80 cm",
+        "description": {
+          "es": "Tocador de maquillaje blanco con espejo Hollywood enmarcado y bombillas visibles, ideal para crear un rincón de belleza luminoso en el dormitorio o vestidor. La cajonera lateral y los cajones superiores ofrecen espacio para guardar maquillaje, cosméticos, brochas, perfumes, joyas y accesorios de uso diario. La superficie de vidrio añade un acabado elegante y fácil de mantener, mientras los tiradores transparentes refuerzan su estilo sofisticado. Su diseño compacto y funcional también encaja en peluquerías, salones de belleza y estudios de maquillaje que necesitan orden y comodidad.\n\n🎁 Bombillas LED de regalo",
+          "en": "White makeup vanity with a framed Hollywood mirror and exposed bulbs, ideal for creating a bright beauty corner in a bedroom or dressing room. The side drawer unit and upper drawers provide convenient storage for makeup, cosmetics, brushes, perfumes, jewellery and everyday accessories. A glass worktop adds an elegant, easy-to-maintain finish, while crystal-style handles enhance its sophisticated appearance. Its compact and functional design is also suitable for hair salons, beauty studios and professional makeup spaces that require comfort and organisation.\n\n🎁 Free LED bulbs"
+        },
+        "related": [
+          "toc-alba",
+          "toc-vera",
+          "toc-mara",
+          "toc-lina"
+        ],
+        "gift": {
+          "mode": "off"
+        },
+        "perks": "bulbs",
+        "visibility": "public",
+        "onHomeCatalog": true,
+        "showDiscountBadge": true,
+        "showBulbsBadge": null,
+        "inStock": true,
+        "updatedAt": "2026-12-07T09:00:54.595Z"
+      },
+      {
+        "id": "Tocador-B-02",
+        "name": "Tocador | Blanco con espejo, bombillas y cajonera izquierda (estilo Hollywood)",
+        "nameEn": "Dressing Table | With mirror, bulbs and left-hand drawer unit, white (Hollywood style)",
+        "price": 539,
+        "oldPrice": 670,
+        "image": "/uploads/2bf08dd50b7190d737cdd88c060fe50d.jpg",
+        "imageMobile": "",
+        "images": [
+          "/uploads/2bf08dd50b7190d737cdd88c060fe50d.jpg",
+          "/uploads/6757f41f9782b35a9edc2c8e41864366.jpg",
+          "/uploads/a944610014669d2a3084d730dd49f3aa.jpg",
+          "/uploads/38a54e54f100010f152f9f105b94295c.jpg",
+          "/uploads/b30b3142f9184c6e5342e638409dfa7e.jpg",
+          "/uploads/3daf19fd4ae3c45ce2afb3441fa853cc.jpg"
+        ],
+        "video": "",
+        "videoFirst": false,
+        "media": [
+          {
+            "src": "/uploads/2bf08dd50b7190d737cdd88c060fe50d.jpg",
+            "type": "image"
+          },
+          {
+            "src": "/uploads/6757f41f9782b35a9edc2c8e41864366.jpg",
+            "type": "image"
+          },
+          {
+            "src": "/uploads/a944610014669d2a3084d730dd49f3aa.jpg",
+            "type": "image"
+          },
+          {
+            "src": "/uploads/38a54e54f100010f152f9f105b94295c.jpg",
+            "type": "image"
+          },
+          {
+            "src": "/uploads/b30b3142f9184c6e5342e638409dfa7e.jpg",
+            "type": "image"
+          },
+          {
+            "src": "/uploads/3daf19fd4ae3c45ce2afb3441fa853cc.jpg",
+            "type": "image"
+          }
+        ],
+        "material": {
+          "es": "Lacado mate",
+          "en": "Matte lacquer"
+        },
+        "size": "100 × 40 × 80 cm",
+        "mirrorSize": "100 × 80 cm",
+        "shelvesSize": "",
+        "reference": "B-02",
+        "subtitle": "100 × 40 × 80 cm",
+        "description": {
+          "es": "Tocador de maquillaje blanco con espejo Hollywood enmarcado y bombillas visibles, ideal para crear un rincón de belleza luminoso en el dormitorio o vestidor. La cajonera lateral y los cajones superiores ofrecen espacio para guardar maquillaje, cosméticos, brochas, perfumes, joyas y accesorios de uso diario. La superficie de vidrio añade un acabado elegante y fácil de mantener, mientras los tiradores transparentes refuerzan su estilo sofisticado. Su diseño compacto y funcional también encaja en peluquerías, salones de belleza y estudios de maquillaje que necesitan orden y comodidad.\n\n🎁 Bombillas LED de regalo",
+          "en": "White makeup vanity with a framed Hollywood mirror and exposed bulbs, ideal for creating a bright beauty corner in a bedroom or dressing room. The side drawer unit and upper drawers provide convenient storage for makeup, cosmetics, brushes, perfumes, jewellery and everyday accessories. A glass worktop adds an elegant, easy-to-maintain finish, while crystal-style handles enhance its sophisticated appearance. Its compact and functional design is also suitable for hair salons, beauty studios and professional makeup spaces that require comfort and organisation.\n\n🎁 Free LED bulbs"
+        },
+        "related": [
+          "toc-alba",
+          "toc-vera",
+          "toc-mara",
+          "toc-lina"
+        ],
+        "gift": {
+          "mode": "off"
+        },
+        "perks": "bulbs",
+        "visibility": "public",
+        "onHomeCatalog": true,
+        "showDiscountBadge": true,
+        "showBulbsBadge": null,
+        "inStock": true,
+        "updatedAt": "2026-12-07T09:08:39.802Z"
+      },
+      {
+        "id": "Tocador-B-03",
+        "name": "Tocador | Blanco con espejo, bombillas y cajonera izquierda (estilo Hollywood)",
+        "nameEn": "Dressing Table | With mirror, bulbs and left-hand drawer unit, white (Hollywood style)",
+        "price": 639,
+        "oldPrice": 770,
+        "image": "/uploads/81e3df0d0efa7faeb918f8b1caf8091e.jpg",
+        "imageMobile": "",
+        "images": [
+          "/uploads/81e3df0d0efa7faeb918f8b1caf8091e.jpg",
+          "/uploads/c9774cb8215270315fed2ab78af77956.jpg"
+        ],
+        "video": "",
+        "videoFirst": false,
+        "media": [
+          {
+            "src": "/uploads/81e3df0d0efa7faeb918f8b1caf8091e.jpg",
+            "type": "image"
+          },
+          {
+            "src": "/uploads/c9774cb8215270315fed2ab78af77956.jpg",
+            "type": "image"
+          }
+        ],
+        "material": {
+          "es": "Lacado mate",
+          "en": "Matte lacquer"
+        },
+        "size": "100 × 40 × 80 cm",
+        "mirrorSize": "100 × 80 cm",
+        "shelvesSize": "",
+        "reference": "B-03",
+        "subtitle": "100 × 40 × 80 cm",
+        "description": {
+          "es": "Tocador de maquillaje blanco con espejo Hollywood enmarcado y bombillas visibles, ideal para crear un rincón de belleza luminoso en el dormitorio o vestidor. La cajonera lateral y los cajones superiores ofrecen espacio para guardar maquillaje, cosméticos, brochas, perfumes, joyas y accesorios de uso diario. La superficie de vidrio añade un acabado elegante y fácil de mantener, mientras los tiradores transparentes refuerzan su estilo sofisticado. Su diseño compacto y funcional también encaja en peluquerías, salones de belleza y estudios de maquillaje que necesitan orden y comodidad.",
+          "en": "White makeup vanity with a framed Hollywood mirror and exposed bulbs, ideal for creating a bright beauty corner in a bedroom or dressing room. The side drawer unit and upper drawers provide convenient storage for makeup, cosmetics, brushes, perfumes, jewellery and everyday accessories. A glass worktop adds an elegant, easy-to-maintain finish, while crystal-style handles enhance its sophisticated appearance. Its compact and functional design is also suitable for hair salons, beauty studios and professional makeup spaces that require comfort and organisation."
+        },
+        "related": [
+          "toc-alba",
+          "toc-vera",
+          "toc-mara",
+          "toc-lina"
+        ],
+        "gift": {
+          "mode": "off"
+        },
+        "perks": "led",
+        "visibility": "public",
+        "onHomeCatalog": true,
+        "showDiscountBadge": true,
+        "showBulbsBadge": null,
+        "inStock": true,
+        "updatedAt": "2026-12-07T09:08:39.802Z"
+      },
+      {
+        "id": "Tocador-C-01",
+        "name": "Tocador | Blanco con espejo y bombillas, tapa de cristal y tiradores transparentes (estilo Hollywood)",
+        "nameEn": "Dressing Table | With mirror, bulbs, glass top and clear handles, white (Hollywood style)",
+        "price": 559,
+        "oldPrice": 700,
+        "image": "/uploads/d51f58d449301ee9ffb129655e19ae31.jpg",
+        "imageMobile": "",
+        "images": [
+          "/uploads/d51f58d449301ee9ffb129655e19ae31.jpg",
+          "/uploads/594ccd178f1c8584d586b52325326464.jpg"
+        ],
+        "video": "",
+        "videoFirst": false,
+        "media": [
+          {
+            "src": "/uploads/d51f58d449301ee9ffb129655e19ae31.jpg",
+            "type": "image"
+          },
+          {
+            "src": "/uploads/594ccd178f1c8584d586b52325326464.jpg",
+            "type": "image"
+          }
+        ],
+        "material": {
+          "es": "Lacado mate",
+          "en": "Matte lacquer"
+        },
+        "size": "120 × 40 × 80 cm",
+        "mirrorSize": "80 × 80 cm",
+        "shelvesSize": "20 × 80 cm",
+        "reference": "C-01",
+        "subtitle": "120 × 40 × 80 cm",
+        "description": {
+          "es": "Tocador de maquillaje blanco con espejo Hollywood, bombillas alrededor del cristal y una amplia zona de trabajo protegida con superficie de vidrio. Su distribución con cajones superiores y dos módulos laterales ofrece gran capacidad para organizar maquillaje, cosméticos, joyas, brochas, secadores y productos de belleza. Los tiradores transparentes realzan su estilo elegante y contemporáneo. Ideal como tocador con espejo y luces para dormitorio, vestidor, peluquería, centro de estética o estudio profesional, combina orden, comodidad y una presencia sofisticada.\n\n🎁 Bombillas LED de regalo",
+          "en": "White makeup vanity with a Hollywood mirror, bulbs surrounding the glass and a spacious glass-covered worktop. Upper drawers and two side storage units provide plenty of room for makeup, cosmetics, jewellery, brushes, hair tools and beauty products. Crystal-style handles enhance its elegant contemporary look. Ideal as a dressing table with mirror and lights for a bedroom, dressing room, hair salon, beauty centre or professional makeup studio, this vanity combines generous storage, everyday comfort and sophisticated design.\n\n🎁 Free LED bulbs"
+        },
+        "related": [
+          "toc-alba",
+          "toc-vera",
+          "toc-mara",
+          "toc-lina"
+        ],
+        "gift": {
+          "mode": "own",
+          "source": "catalog",
+          "productId": "Estanteria-E-002",
+          "name": {
+            "es": "Estantería",
+            "en": "Shelving Unit"
+          },
+          "size": "20 x 40 cm",
+          "image": "/uploads/5ac1d28526209a8057a999af8def7bef.png",
+          "badgeImage": "/uploads/7620482aefabd461217e93ac77aea6ed.png",
+          "qty": 2
+        },
+        "perks": "bulbs",
+        "visibility": "public",
+        "onHomeCatalog": true,
+        "showDiscountBadge": true,
+        "showBulbsBadge": null,
+        "inStock": true,
+        "updatedAt": "2026-12-07T09:08:39.802Z"
+      },
+      {
+        "id": "Tocador-C-02",
+        "name": "Tocador | Blanco con espejo y bombillas, tapa de cristal y tiradores transparentes (estilo Hollywood)",
+        "nameEn": "Dressing Table | With mirror, bulbs, glass top and clear handles, white (Hollywood style)",
+        "price": 589,
+        "oldPrice": 730,
+        "image": "/uploads/fc2376347dffc2fd70b33e8987a42023.jpg",
+        "imageMobile": "",
+        "images": [
+          "/uploads/fc2376347dffc2fd70b33e8987a42023.jpg",
+          "/uploads/ceef4c6822409459fa913ab22f522afb.jpg"
+        ],
+        "video": "",
+        "videoFirst": false,
+        "media": [
+          {
+            "src": "/uploads/fc2376347dffc2fd70b33e8987a42023.jpg",
+            "type": "image"
+          },
+          {
+            "src": "/uploads/ceef4c6822409459fa913ab22f522afb.jpg",
+            "type": "image"
+          }
+        ],
+        "material": {
+          "es": "Lacado mate",
+          "en": "Matte lacquer"
+        },
+        "size": "120 × 40 × 80 cm",
+        "mirrorSize": "80 × 80 cm",
+        "shelvesSize": "20 × 80 cm",
+        "reference": "C-02",
+        "subtitle": "120 × 40 × 80 cm",
+        "description": {
+          "es": "Tocador de maquillaje blanco con espejo Hollywood, bombillas alrededor del cristal y una amplia zona de trabajo protegida con superficie de vidrio. Su distribución con cajones superiores y dos módulos laterales ofrece gran capacidad para organizar maquillaje, cosméticos, joyas, brochas, secadores y productos de belleza. Los tiradores transparentes realzan su estilo elegante y contemporáneo. Ideal como tocador con espejo y luces para dormitorio, vestidor, peluquería, centro de estética o estudio profesional, combina orden, comodidad y una presencia sofisticada.\n\n🎁 Bombillas LED de regalo",
+          "en": "White makeup vanity with a Hollywood mirror, bulbs surrounding the glass and a spacious glass-covered worktop. Upper drawers and two side storage units provide plenty of room for makeup, cosmetics, jewellery, brushes, hair tools and beauty products. Crystal-style handles enhance its elegant contemporary look. Ideal as a dressing table with mirror and lights for a bedroom, dressing room, hair salon, beauty centre or professional makeup studio, this vanity combines generous storage, everyday comfort and sophisticated design.\n\n🎁 Free LED bulbs"
+        },
+        "related": [
+          "toc-alba",
+          "toc-vera",
+          "toc-mara",
+          "toc-lina"
+        ],
+        "gift": {
+          "mode": "own",
+          "source": "catalog",
+          "productId": "Estanteria-E-002",
+          "name": {
+            "es": "Estantería",
+            "en": "Shelving Unit"
+          },
+          "size": "20 x 40 cm",
+          "image": "/uploads/5ac1d28526209a8057a999af8def7bef.png",
+          "badgeImage": "/uploads/7620482aefabd461217e93ac77aea6ed.png",
+          "qty": 2
+        },
+        "perks": "bulbs",
+        "visibility": "public",
+        "onHomeCatalog": true,
+        "showDiscountBadge": true,
+        "showBulbsBadge": null,
+        "inStock": true,
+        "updatedAt": "2026-12-07T09:08:39.802Z"
+      },
+      {
+        "id": "Tocador-C-03",
+        "name": "Tocador | Blanco con espejo y bombillas, tapa de cristal y tiradores transparentes (estilo Hollywood)",
+        "nameEn": "Dressing Table | With mirror, bulbs, glass top and clear handles, white (Hollywood style)",
+        "price": 699,
+        "oldPrice": 840,
+        "image": "/uploads/07bd3d502726006cbff6731e476050ae.jpg",
+        "imageMobile": "",
+        "images": [
+          "/uploads/07bd3d502726006cbff6731e476050ae.jpg",
+          "/uploads/ad520438b48ae322d48b1a7d4088510e.jpg"
+        ],
+        "video": "",
+        "videoFirst": false,
+        "media": [
+          {
+            "src": "/uploads/07bd3d502726006cbff6731e476050ae.jpg",
+            "type": "image"
+          },
+          {
+            "src": "/uploads/ad520438b48ae322d48b1a7d4088510e.jpg",
+            "type": "image"
+          }
+        ],
+        "material": {
+          "es": "Lacado mate",
+          "en": "Matte lacquer"
+        },
+        "size": "120 × 40 × 80 cm",
+        "mirrorSize": "80 × 80 cm",
+        "shelvesSize": "20 × 80 cm",
+        "reference": "C-03",
+        "subtitle": "120 × 40 × 80 cm",
+        "description": {
+          "es": "Tocador de maquillaje blanco con espejo Hollywood, bombillas alrededor del cristal y una amplia zona de trabajo protegida con superficie de vidrio. Su distribución con cajones superiores y dos módulos laterales ofrece gran capacidad para organizar maquillaje, cosméticos, joyas, brochas, secadores y productos de belleza. Los tiradores transparentes realzan su estilo elegante y contemporáneo. Ideal como tocador con espejo y luces para dormitorio, vestidor, peluquería, centro de estética o estudio profesional, combina orden, comodidad y una presencia sofisticada.",
+          "en": "White makeup vanity with a Hollywood mirror, bulbs surrounding the glass and a spacious glass-covered worktop. Upper drawers and two side storage units provide plenty of room for makeup, cosmetics, jewellery, brushes, hair tools and beauty products. Crystal-style handles enhance its elegant contemporary look. Ideal as a dressing table with mirror and lights for a bedroom, dressing room, hair salon, beauty centre or professional makeup studio, this vanity combines generous storage, everyday comfort and sophisticated design."
+        },
+        "related": [
+          "toc-alba",
+          "toc-vera",
+          "toc-mara",
+          "toc-lina"
+        ],
+        "gift": {
+          "mode": "own",
+          "source": "catalog",
+          "productId": "Estanteria-E-002",
+          "name": {
+            "es": "Estantería",
+            "en": "Shelving Unit"
+          },
+          "size": "20 x 40 cm",
+          "image": "/uploads/5ac1d28526209a8057a999af8def7bef.png",
+          "badgeImage": "/uploads/7620482aefabd461217e93ac77aea6ed.png",
+          "qty": 2
+        },
+        "perks": "led",
+        "visibility": "public",
+        "onHomeCatalog": true,
+        "showDiscountBadge": true,
+        "showBulbsBadge": null,
+        "inStock": true,
+        "updatedAt": "2026-12-07T09:08:39.802Z"
+      },
+      {
+        "id": "Tocador-D-01",
+        "name": "Tocador | Blanco con espejo, bombillas y cajonera izquierda (estilo Hollywood)",
+        "nameEn": "Dressing Table | With mirror, bulbs and left-hand drawer unit, white (Hollywood style)",
+        "price": 599,
+        "oldPrice": 750,
+        "image": "/uploads/e7230575195239613cd344dab3ac0158.jpg",
+        "imageMobile": "",
+        "images": [
+          "/uploads/e7230575195239613cd344dab3ac0158.jpg",
+          "/uploads/1d9f857c82f6bd9e46b1387df6df8e55.jpg"
+        ],
+        "video": "",
+        "videoFirst": false,
+        "media": [
+          {
+            "src": "/uploads/e7230575195239613cd344dab3ac0158.jpg",
+            "type": "image"
+          },
+          {
+            "src": "/uploads/1d9f857c82f6bd9e46b1387df6df8e55.jpg",
+            "type": "image"
+          }
+        ],
+        "material": {
+          "es": "Lacado mate",
+          "en": "Matte lacquer"
+        },
+        "size": "120 × 40 × 80 cm",
+        "mirrorSize": "120 × 80 cm",
+        "shelvesSize": "",
+        "reference": "D-01",
+        "subtitle": "120 × 40 × 80 cm",
+        "description": {
+          "es": "Tocador de maquillaje blanco con espejo Hollywood enmarcado y bombillas visibles, ideal para crear un rincón de belleza luminoso en el dormitorio o vestidor. La cajonera lateral y los cajones superiores ofrecen espacio para guardar maquillaje, cosméticos, brochas, perfumes, joyas y accesorios de uso diario. La superficie de vidrio añade un acabado elegante y fácil de mantener, mientras los tiradores transparentes refuerzan su estilo sofisticado. Su diseño compacto y funcional también encaja en peluquerías, salones de belleza y estudios de maquillaje que necesitan orden y comodidad.\n\n🎁 Bombillas LED de regalo",
+          "en": "White makeup vanity with a framed Hollywood mirror and exposed bulbs, ideal for creating a bright beauty corner in a bedroom or dressing room. The side drawer unit and upper drawers provide convenient storage for makeup, cosmetics, brushes, perfumes, jewellery and everyday accessories. A glass worktop adds an elegant, easy-to-maintain finish, while crystal-style handles enhance its sophisticated appearance. Its compact and functional design is also suitable for hair salons, beauty studios and professional makeup spaces that require comfort and organisation.\n\n🎁 Free LED bulbs"
+        },
+        "related": [
+          "toc-alba",
+          "toc-vera",
+          "toc-mara",
+          "toc-lina"
+        ],
+        "gift": {
+          "mode": "off"
+        },
+        "perks": "bulbs",
+        "visibility": "public",
+        "onHomeCatalog": true,
+        "showDiscountBadge": true,
+        "showBulbsBadge": null,
+        "inStock": true,
+        "updatedAt": "2026-12-07T09:08:39.802Z"
+      },
+      {
+        "id": "Tocador-D-02",
+        "name": "Tocador | Blanco con espejo, bombillas y cajonera izquierda (estilo Hollywood)",
+        "nameEn": "Dressing Table | With mirror, bulbs and left-hand drawer unit, white (Hollywood style)",
+        "price": 639,
+        "oldPrice": 790,
+        "image": "/uploads/ba2a30aa2fcda0659020f2ba9916667c.jpg",
+        "imageMobile": "",
+        "images": [
+          "/uploads/ba2a30aa2fcda0659020f2ba9916667c.jpg",
+          "/uploads/5547376b066c285ec121db59a8ccca2d.jpg"
+        ],
+        "video": "",
+        "videoFirst": false,
+        "media": [
+          {
+            "src": "/uploads/ba2a30aa2fcda0659020f2ba9916667c.jpg",
+            "type": "image"
+          },
+          {
+            "src": "/uploads/5547376b066c285ec121db59a8ccca2d.jpg",
+            "type": "image"
+          }
+        ],
+        "material": {
+          "es": "Lacado mate",
+          "en": "Matte lacquer"
+        },
+        "size": "120 × 40 × 80 cm",
+        "mirrorSize": "120 × 80 cm",
+        "shelvesSize": "",
+        "reference": "D-02",
+        "subtitle": "120 × 40 × 80 cm",
+        "description": {
+          "es": "Tocador de maquillaje blanco con espejo Hollywood enmarcado y bombillas visibles, ideal para crear un rincón de belleza luminoso en el dormitorio o vestidor. La cajonera lateral y los cajones superiores ofrecen espacio para guardar maquillaje, cosméticos, brochas, perfumes, joyas y accesorios de uso diario. La superficie de vidrio añade un acabado elegante y fácil de mantener, mientras los tiradores transparentes refuerzan su estilo sofisticado. Su diseño compacto y funcional también encaja en peluquerías, salones de belleza y estudios de maquillaje que necesitan orden y comodidad.\n\n🎁 Bombillas LED de regalo",
+          "en": "White makeup vanity with a framed Hollywood mirror and exposed bulbs, ideal for creating a bright beauty corner in a bedroom or dressing room. The side drawer unit and upper drawers provide convenient storage for makeup, cosmetics, brushes, perfumes, jewellery and everyday accessories. A glass worktop adds an elegant, easy-to-maintain finish, while crystal-style handles enhance its sophisticated appearance. Its compact and functional design is also suitable for hair salons, beauty studios and professional makeup spaces that require comfort and organisation.\n\n🎁 Free LED bulbs"
+        },
+        "related": [
+          "toc-alba",
+          "toc-vera",
+          "toc-mara",
+          "toc-lina"
+        ],
+        "gift": {
+          "mode": "off"
+        },
+        "perks": "bulbs",
+        "visibility": "public",
+        "onHomeCatalog": true,
+        "showDiscountBadge": true,
+        "showBulbsBadge": null,
+        "inStock": true,
+        "updatedAt": "2026-12-07T09:08:39.802Z"
+      },
+      {
+        "id": "Tocador-D-03",
+        "name": "Tocador | Blanco con espejo, bombillas y cajonera izquierda (estilo Hollywood)",
+        "nameEn": "Dressing Table | With mirror, bulbs and left-hand drawer unit, white (Hollywood style)",
+        "price": 719,
+        "oldPrice": 870,
+        "image": "/uploads/37139aa175f51f8ecd4915545faf128f.jpg",
+        "imageMobile": "",
+        "images": [
+          "/uploads/37139aa175f51f8ecd4915545faf128f.jpg",
+          "/uploads/6c43b6bdd8a2eca3742f9ea1b5599d3f.jpg"
+        ],
+        "video": "",
+        "videoFirst": false,
+        "media": [
+          {
+            "src": "/uploads/37139aa175f51f8ecd4915545faf128f.jpg",
+            "type": "image"
+          },
+          {
+            "src": "/uploads/6c43b6bdd8a2eca3742f9ea1b5599d3f.jpg",
+            "type": "image"
+          }
+        ],
+        "material": {
+          "es": "Lacado mate",
+          "en": "Matte lacquer"
+        },
+        "size": "120 × 40 × 80 cm",
+        "mirrorSize": "120 × 80 cm",
+        "shelvesSize": "",
+        "reference": "D-03",
+        "subtitle": "120 × 40 × 80 cm",
+        "description": {
+          "es": "Tocador de maquillaje blanco con espejo Hollywood enmarcado y bombillas visibles, ideal para crear un rincón de belleza luminoso en el dormitorio o vestidor. La cajonera lateral y los cajones superiores ofrecen espacio para guardar maquillaje, cosméticos, brochas, perfumes, joyas y accesorios de uso diario. La superficie de vidrio añade un acabado elegante y fácil de mantener, mientras los tiradores transparentes refuerzan su estilo sofisticado. Su diseño compacto y funcional también encaja en peluquerías, salones de belleza y estudios de maquillaje que necesitan orden y comodidad.",
+          "en": "White makeup vanity with a framed Hollywood mirror and exposed bulbs, ideal for creating a bright beauty corner in a bedroom or dressing room. The side drawer unit and upper drawers provide convenient storage for makeup, cosmetics, brushes, perfumes, jewellery and everyday accessories. A glass worktop adds an elegant, easy-to-maintain finish, while crystal-style handles enhance its sophisticated appearance. Its compact and functional design is also suitable for hair salons, beauty studios and professional makeup spaces that require comfort and organisation."
+        },
+        "related": [
+          "toc-alba",
+          "toc-vera",
+          "toc-mara",
+          "toc-lina"
+        ],
+        "gift": {
+          "mode": "off"
+        },
+        "perks": "led",
+        "visibility": "public",
+        "onHomeCatalog": true,
+        "showDiscountBadge": true,
+        "showBulbsBadge": null,
+        "inStock": true,
+        "updatedAt": "2026-12-07T09:08:39.802Z"
+      },
+      {
+        "id": "Tocador-E-01",
+        "name": "Tocador | Blanco con espejo y bombillas, tapa de cristal y tiradores transparentes (estilo Hollywood)",
+        "nameEn": "Dressing Table | With mirror, bulbs, glass top and clear handles, white (Hollywood style)",
+        "price": 689,
+        "oldPrice": 890,
+        "image": "/uploads/10ad676779bbecf83fe696adc8d15bca.jpg",
+        "imageMobile": "",
+        "images": [
+          "/uploads/10ad676779bbecf83fe696adc8d15bca.jpg",
+          "/uploads/18aa5ed1794a52bbc7aa687c101d846d.jpg"
+        ],
+        "video": "",
+        "videoFirst": false,
+        "media": [
+          {
+            "src": "/uploads/10ad676779bbecf83fe696adc8d15bca.jpg",
+            "type": "image"
+          },
+          {
+            "src": "/uploads/18aa5ed1794a52bbc7aa687c101d846d.jpg",
+            "type": "image"
+          }
+        ],
+        "material": {
+          "es": "Lacado mate",
+          "en": "Matte lacquer"
+        },
+        "size": "140 × 40 × 80 cm",
+        "mirrorSize": "100 × 80 cm",
+        "shelvesSize": "20 × 80 cm",
+        "reference": "E-01",
+        "subtitle": "140 × 40 × 80 cm",
+        "description": {
+          "es": "Tocador de maquillaje blanco con espejo Hollywood, bombillas alrededor del cristal y una amplia zona de trabajo protegida con superficie de vidrio. Su distribución con cajones superiores y dos módulos laterales ofrece gran capacidad para organizar maquillaje, cosméticos, joyas, brochas, secadores y productos de belleza. Los tiradores transparentes realzan su estilo elegante y contemporáneo. Ideal como tocador con espejo y luces para dormitorio, vestidor, peluquería, centro de estética o estudio profesional, combina orden, comodidad y una presencia sofisticada.\n\n🎁 Bombillas LED de regalo",
+          "en": "White makeup vanity with a Hollywood mirror, bulbs surrounding the glass and a spacious glass-covered worktop. Upper drawers and two side storage units provide plenty of room for makeup, cosmetics, jewellery, brushes, hair tools and beauty products. Crystal-style handles enhance its elegant contemporary look. Ideal as a dressing table with mirror and lights for a bedroom, dressing room, hair salon, beauty centre or professional makeup studio, this vanity combines generous storage, everyday comfort and sophisticated design.\n\n🎁 Free LED bulbs"
+        },
+        "related": [
+          "toc-alba",
+          "toc-vera",
+          "toc-mara",
+          "toc-lina"
+        ],
+        "gift": {
+          "mode": "own",
+          "source": "catalog",
+          "productId": "Estanteria-E-002",
+          "name": {
+            "es": "Estantería",
+            "en": "Shelving Unit"
+          },
+          "size": "20 x 40 cm",
+          "image": "/uploads/5ac1d28526209a8057a999af8def7bef.png",
+          "badgeImage": "/uploads/7620482aefabd461217e93ac77aea6ed.png",
+          "qty": 2
+        },
+        "perks": "bulbs",
+        "visibility": "public",
+        "onHomeCatalog": true,
+        "showDiscountBadge": true,
+        "showBulbsBadge": null,
+        "inStock": true,
+        "updatedAt": "2026-12-07T09:08:39.802Z"
+      },
+      {
+        "id": "Tocador-E-02",
+        "name": "Tocador | Blanco con espejo y bombillas, tapa de cristal y tiradores transparentes (estilo Hollywood)",
+        "nameEn": "Dressing Table | With mirror, bulbs, glass top and clear handles, white (Hollywood style)",
+        "price": 729,
+        "oldPrice": 930,
+        "image": "/uploads/b44740044c170454b0dcefc876045edf.jpg",
+        "imageMobile": "",
+        "images": [
+          "/uploads/b44740044c170454b0dcefc876045edf.jpg",
+          "/uploads/76061d08e271d67d0421cb2086644e6e.jpg",
+          "/uploads/deb1f31599d891a99e069debdaa9fd14.jpg",
+          "/uploads/0941104089511f0aad3695a52caf8223.jpg"
+        ],
+        "video": "",
+        "videoFirst": false,
+        "media": [
+          {
+            "src": "/uploads/b44740044c170454b0dcefc876045edf.jpg",
+            "type": "image"
+          },
+          {
+            "src": "/uploads/76061d08e271d67d0421cb2086644e6e.jpg",
+            "type": "image"
+          },
+          {
+            "src": "/uploads/deb1f31599d891a99e069debdaa9fd14.jpg",
+            "type": "image"
+          },
+          {
+            "src": "/uploads/0941104089511f0aad3695a52caf8223.jpg",
+            "type": "image"
+          }
+        ],
+        "material": {
+          "es": "Lacado mate",
+          "en": "Matte lacquer"
+        },
+        "size": "140 × 40 × 80 cm",
+        "mirrorSize": "100 × 80 cm",
+        "shelvesSize": "20 × 80 cm",
+        "reference": "E-02",
+        "subtitle": "140 × 40 × 80 cm",
+        "description": {
+          "es": "Tocador de maquillaje blanco con espejo Hollywood, bombillas alrededor del cristal y una amplia zona de trabajo protegida con superficie de vidrio. Su distribución con cajones superiores y dos módulos laterales ofrece gran capacidad para organizar maquillaje, cosméticos, joyas, brochas, secadores y productos de belleza. Los tiradores transparentes realzan su estilo elegante y contemporáneo. Ideal como tocador con espejo y luces para dormitorio, vestidor, peluquería, centro de estética o estudio profesional, combina orden, comodidad y una presencia sofisticada.\n\n🎁 Bombillas LED de regalo",
+          "en": "White makeup vanity with a Hollywood mirror, bulbs surrounding the glass and a spacious glass-covered worktop. Upper drawers and two side storage units provide plenty of room for makeup, cosmetics, jewellery, brushes, hair tools and beauty products. Crystal-style handles enhance its elegant contemporary look. Ideal as a dressing table with mirror and lights for a bedroom, dressing room, hair salon, beauty centre or professional makeup studio, this vanity combines generous storage, everyday comfort and sophisticated design.\n\n🎁 Free LED bulbs"
+        },
+        "related": [
+          "toc-alba",
+          "toc-vera",
+          "toc-mara",
+          "toc-lina"
+        ],
+        "gift": {
+          "mode": "own",
+          "source": "catalog",
+          "productId": "Estanteria-E-002",
+          "name": {
+            "es": "Estantería",
+            "en": "Shelving Unit"
+          },
+          "size": "20 x 40 cm",
+          "image": "/uploads/5ac1d28526209a8057a999af8def7bef.png",
+          "badgeImage": "/uploads/7620482aefabd461217e93ac77aea6ed.png",
+          "qty": 2
+        },
+        "perks": "bulbs",
+        "visibility": "public",
+        "onHomeCatalog": true,
+        "showDiscountBadge": true,
+        "showBulbsBadge": null,
+        "inStock": true,
+        "updatedAt": "2026-12-07T09:08:39.802Z"
+      },
+      {
+        "id": "Tocador-E-03",
+        "name": "Tocador | Blanco con espejo y bombillas, tapa de cristal y tiradores transparentes (estilo Hollywood)",
+        "nameEn": "Dressing Table | With mirror, bulbs, glass top and clear handles, white (Hollywood style)",
+        "price": 799,
+        "oldPrice": 990,
+        "image": "/uploads/ce7f0d1f45bc8093f841aaa0a21373fb.jpg",
+        "imageMobile": "",
+        "images": [
+          "/uploads/ce7f0d1f45bc8093f841aaa0a21373fb.jpg",
+          "/uploads/27bbf7c238275503486d7abbbcf10ca5.jpg",
+          "/uploads/e37103bcf617f7540ab8722b7a0a6c01.jpg"
+        ],
+        "video": "",
+        "videoFirst": false,
+        "media": [
+          {
+            "src": "/uploads/ce7f0d1f45bc8093f841aaa0a21373fb.jpg",
+            "type": "image"
+          },
+          {
+            "src": "/uploads/27bbf7c238275503486d7abbbcf10ca5.jpg",
+            "type": "image"
+          },
+          {
+            "src": "/uploads/e37103bcf617f7540ab8722b7a0a6c01.jpg",
+            "type": "image"
+          }
+        ],
+        "material": {
+          "es": "Lacado mate",
+          "en": "Matte lacquer"
+        },
+        "size": "140 × 40 × 80 cm",
+        "mirrorSize": "100 × 80 cm",
+        "shelvesSize": "20 × 80 cm",
+        "reference": "E-03",
+        "subtitle": "140 × 40 × 80 cm",
+        "description": {
+          "es": "Tocador de maquillaje blanco con espejo Hollywood, bombillas alrededor del cristal y una amplia zona de trabajo protegida con superficie de vidrio. Su distribución con cajones superiores y dos módulos laterales ofrece gran capacidad para organizar maquillaje, cosméticos, joyas, brochas, secadores y productos de belleza. Los tiradores transparentes realzan su estilo elegante y contemporáneo. Ideal como tocador con espejo y luces para dormitorio, vestidor, peluquería, centro de estética o estudio profesional, combina orden, comodidad y una presencia sofisticada.",
+          "en": "White makeup vanity with a Hollywood mirror, bulbs surrounding the glass and a spacious glass-covered worktop. Upper drawers and two side storage units provide plenty of room for makeup, cosmetics, jewellery, brushes, hair tools and beauty products. Crystal-style handles enhance its elegant contemporary look. Ideal as a dressing table with mirror and lights for a bedroom, dressing room, hair salon, beauty centre or professional makeup studio, this vanity combines generous storage, everyday comfort and sophisticated design."
+        },
+        "related": [
+          "toc-alba",
+          "toc-vera",
+          "toc-mara",
+          "toc-lina"
+        ],
+        "gift": {
+          "mode": "own",
+          "source": "catalog",
+          "productId": "Estanteria-E-002",
+          "name": {
+            "es": "Estantería",
+            "en": "Shelving Unit"
+          },
+          "size": "20 x 40 cm",
+          "image": "/uploads/5ac1d28526209a8057a999af8def7bef.png",
+          "badgeImage": "/uploads/7620482aefabd461217e93ac77aea6ed.png",
+          "qty": 2
+        },
+        "perks": "led",
+        "visibility": "public",
+        "onHomeCatalog": true,
+        "showDiscountBadge": true,
+        "showBulbsBadge": null,
+        "inStock": true,
+        "updatedAt": "2026-12-07T09:09:57.541Z"
+      },
+      {
+        "id": "Tocador-T-01",
+        "name": "Tocador | Blanco compacto con espejo, bombillas y cajón (estilo Hollywood)",
+        "nameEn": "Dressing Table | With mirror, bulbs and drawer, compact white design (Hollywood style)",
+        "price": 299,
+        "oldPrice": 400,
+        "image": "/uploads/ee12d80f55bd604857d600f0c266268d.jpg",
+        "imageMobile": "",
+        "images": [
+          "/uploads/ee12d80f55bd604857d600f0c266268d.jpg"
+        ],
+        "video": "",
+        "videoFirst": false,
+        "media": [
+          {
+            "src": "/uploads/ee12d80f55bd604857d600f0c266268d.jpg",
+            "type": "image"
+          }
+        ],
+        "material": {
+          "es": "Roble",
+          "en": "Oak"
+        },
+        "size": "60 × 40 × 160 cm",
+        "mirrorSize": "60 × 80 cm",
+        "shelvesSize": "",
+        "reference": "T-01",
+        "subtitle": "60 × 40 × 160 cm",
+        "description": {
+          "es": "Tocador de maquillaje compacto en color blanco con espejo Hollywood y bombillas. Su formato estrecho aprovecha bien habitaciones pequeñas sin renunciar a una superficie cómoda, y el cajón frontal guarda los cosméticos esenciales. El acabado blanco refleja la luz y combina con dormitorios juveniles, vestidores y rincones de belleza minimalistas. Una solución funcional para maquillaje diario y organización personal.\n\n🎁 Bombillas LED de regalo",
+          "en": "Compact white makeup dressing table with a Hollywood mirror and bulbs. Its narrow design fits smaller bedrooms while still providing a comfortable beauty surface, and the front drawer stores everyday cosmetics and accessories. The white finish reflects light and blends easily with modern or minimal interiors. A practical choice for bedrooms, dressing areas, walk-in wardrobes and compact makeup studios.\n\n🎁 Free LED bulbs"
+        },
+        "related": [
+          "toc-vera",
+          "toc-mara",
+          "toc-alba",
+          "toc-vera-copy-mq6vhosq"
+        ],
+        "gift": {},
+        "perks": "bulbs",
+        "visibility": "public",
+        "onHomeCatalog": true,
+        "showDiscountBadge": true,
+        "showBulbsBadge": null,
+        "inStock": true,
+        "updatedAt": "2026-12-07T09:25:45.470Z"
+      },
+      {
+        "id": "Tocador-T-02",
+        "name": "Tocador | Blanco con espejo, bombillas y dos cajones (estilo Hollywood)",
+        "nameEn": "Dressing Table | With mirror, bulbs and two drawers, white (Hollywood style)",
+        "price": 339,
+        "oldPrice": 440,
+        "image": "/uploads/01cdad410024eea97e9917f64a2a75a3.jpg",
+        "imageMobile": "",
+        "images": [
+          "/uploads/01cdad410024eea97e9917f64a2a75a3.jpg",
+          "/uploads/44fb9652d7ecb0dbcdcc92e60cc45788.jpg",
+          "/uploads/aff773706fd48c3550dd6bd45ec8839a.jpg",
+          "/uploads/1f7113c1a4b88a1a02ad17bb74cbce4a.jpg",
+          "/uploads/f64a17f4b931b35ba8a117ecffa8fb45.jpg",
+          "/uploads/6a5c904cc3e572e44e5579536503b419.jpg"
+        ],
+        "video": "",
+        "videoFirst": false,
+        "media": [
+          {
+            "src": "/uploads/01cdad410024eea97e9917f64a2a75a3.jpg",
+            "type": "image"
+          },
+          {
+            "src": "/uploads/44fb9652d7ecb0dbcdcc92e60cc45788.jpg",
+            "type": "image"
+          },
+          {
+            "src": "/uploads/aff773706fd48c3550dd6bd45ec8839a.jpg",
+            "type": "image"
+          },
+          {
+            "src": "/uploads/1f7113c1a4b88a1a02ad17bb74cbce4a.jpg",
+            "type": "image"
+          },
+          {
+            "src": "/uploads/f64a17f4b931b35ba8a117ecffa8fb45.jpg",
+            "type": "image"
+          },
+          {
+            "src": "/uploads/6a5c904cc3e572e44e5579536503b419.jpg",
+            "type": "image"
+          }
+        ],
+        "material": {
+          "es": "Lacado mate",
+          "en": "Matte lacquer"
+        },
+        "size": "60 × 40 × 160 cm",
+        "mirrorSize": "60 × 80 cm",
+        "shelvesSize": "",
+        "reference": "T-02",
+        "subtitle": "60 × 40 × 160 cm",
+        "description": {
+          "es": "Tocador Hollywood blanco con espejo y bombillas, diseñado para crear un espacio de maquillaje luminoso y ordenado. Los dos cajones independientes permiten clasificar cosméticos, brochas, perfumes y accesorios, y la superficie lisa resulta sencilla de limpiar. Su diseño compacto y atemporal combina con dormitorios modernos, habitaciones juveniles y vestidores. También es una opción práctica para pequeños estudios de maquillaje.\n\n🎁 Bombillas LED de regalo",
+          "en": "White Hollywood makeup vanity with a mirror and bulbs, designed to create a bright and organised beauty station. Two separate drawers help sort cosmetics, brushes, perfumes and accessories, while the smooth surface is easy to maintain. Its compact, timeless design suits modern bedrooms, teenage rooms and walk-in wardrobes. It also works as a practical vanity for a small makeup studio.\n\n🎁 Free LED bulbs"
+        },
+        "related": [
+          "toc-vera-copy-mq6vhosq",
+          "toc-mara",
+          "toc-lina",
+          "toc-alba"
+        ],
+        "gift": {},
+        "perks": "bulbs",
+        "visibility": "public",
+        "onHomeCatalog": true,
+        "showDiscountBadge": true,
+        "showBulbsBadge": null,
+        "inStock": true,
+        "updatedAt": "2026-12-07T09:30:00.621Z"
+      },
+      {
+        "id": "Tocador-T-03",
+        "name": "Tocador | Blanco con espejo amplio, bombillas y dos cajones (estilo Hollywood)",
+        "nameEn": "Dressing Table | With large mirror, bulbs and two drawers, white (Hollywood style)",
+        "price": 359,
+        "oldPrice": 450,
+        "image": "/uploads/5ba0f6b02bcd1228497b2ee12ccb22fb.jpg",
+        "imageMobile": "",
+        "images": [
+          "/uploads/5ba0f6b02bcd1228497b2ee12ccb22fb.jpg"
+        ],
+        "video": "",
+        "videoFirst": false,
+        "media": [
+          {
+            "src": "/uploads/5ba0f6b02bcd1228497b2ee12ccb22fb.jpg",
+            "type": "image"
+          }
+        ],
+        "material": {
+          "es": "Lacado mate",
+          "en": "Matte lacquer"
+        },
+        "size": "80 × 40 × 160 cm",
+        "mirrorSize": "80 × 80 cm",
+        "shelvesSize": "",
+        "reference": "T-03",
+        "subtitle": "80 × 40 × 160 cm",
+        "description": {
+          "es": "Tocador de maquillaje blanco con espejo Hollywood amplio y bombillas alrededor del reflejo. Sus dos cajones frontales ofrecen almacenaje accesible para productos de belleza, mientras que la estructura de paneles laterales crea una base limpia y estable. El color blanco aporta luminosidad y se adapta a distintos estilos de dormitorio. Ideal como tocador personal, mesa de maquillaje para vestidor o estación compacta de belleza.\n\n🎁 Bombillas LED de regalo",
+          "en": "White makeup dressing table with a large Hollywood mirror and bulbs around the reflection area. Two front drawers provide accessible storage for beauty products, while the solid side panels create a clean and stable base. The bright white finish adapts easily to different bedroom styles. Ideal as a personal vanity table, walk-in wardrobe makeup station or compact workstation for beauty professionals.\n\n🎁 Free LED bulbs"
+        },
+        "related": [
+          "toc-alba",
+          "toc-vera",
+          "toc-mara",
+          "toc-lina"
+        ],
+        "gift": {},
+        "perks": "bulbs",
+        "visibility": "public",
+        "onHomeCatalog": true,
+        "showDiscountBadge": true,
+        "showBulbsBadge": null,
+        "inStock": true,
+        "updatedAt": "2026-12-07T10:08:11.860Z"
+      },
+      {
+        "id": "Tocador-T-04",
+        "name": "Tocador | Blanco compacto con espejo, bombillas y dos cajones (estilo Hollywood)",
+        "nameEn": "Dressing Table | With mirror, bulbs and two drawers, compact white design (Hollywood style)",
+        "price": 399,
+        "oldPrice": 500,
+        "image": "/uploads/78c10b9b1676d3384478c6cc9ff3bafe.jpg",
+        "imageMobile": "",
+        "images": [
+          "/uploads/78c10b9b1676d3384478c6cc9ff3bafe.jpg",
+          "/uploads/9914bdf6b861045f6e1ed0334f5f9c8f.jpg",
+          "/uploads/1ea1aef1947b515965f431e9fab22d8a.jpg",
+          "/uploads/020461d3dc0edf2839702256fa332efa.jpg",
+          "/uploads/8bf494828dcbbaa241f3c298325fc267.jpg",
+          "/uploads/ef80108c509957fff06ac8ccb5107497.jpg",
+          "/uploads/2440176054bb1b5e1618a6384e8d6bb5.jpg",
+          "/uploads/cfcf7c6253a8c248036d50fd57b88eb8.jpg",
+          "/uploads/c210a75322f678915e167c9acc57802e.jpg",
+          "/uploads/137e50bca7d73e9fad5da7b4f42504d1.jpg"
+        ],
+        "video": "",
+        "videoFirst": false,
+        "media": [
+          {
+            "src": "/uploads/78c10b9b1676d3384478c6cc9ff3bafe.jpg",
+            "type": "image"
+          },
+          {
+            "src": "/uploads/9914bdf6b861045f6e1ed0334f5f9c8f.jpg",
+            "type": "image"
+          },
+          {
+            "src": "/uploads/1ea1aef1947b515965f431e9fab22d8a.jpg",
+            "type": "image"
+          },
+          {
+            "src": "/uploads/020461d3dc0edf2839702256fa332efa.jpg",
+            "type": "image"
+          },
+          {
+            "src": "/uploads/8bf494828dcbbaa241f3c298325fc267.jpg",
+            "type": "image"
+          },
+          {
+            "src": "/uploads/ef80108c509957fff06ac8ccb5107497.jpg",
+            "type": "image"
+          },
+          {
+            "src": "/uploads/2440176054bb1b5e1618a6384e8d6bb5.jpg",
+            "type": "image"
+          },
+          {
+            "src": "/uploads/cfcf7c6253a8c248036d50fd57b88eb8.jpg",
+            "type": "image"
+          },
+          {
+            "src": "/uploads/c210a75322f678915e167c9acc57802e.jpg",
+            "type": "image"
+          },
+          {
+            "src": "/uploads/137e50bca7d73e9fad5da7b4f42504d1.jpg",
+            "type": "image"
+          }
+        ],
+        "material": {
+          "es": "Lacado mate",
+          "en": "Matte lacquer"
+        },
+        "size": "80 × 40 × 160 cm",
+        "mirrorSize": "80 × 80 cm",
+        "shelvesSize": "",
+        "reference": "T-04",
+        "subtitle": "80 × 40 × 160 cm",
+        "description": {
+          "es": "Tocador de maquillaje blanco con espejo vertical estilo Hollywood y bombillas distribuidas alrededor del cristal. Su diseño compacto incorpora dos cajones superiores para mantener ordenados cosméticos, maquillaje, brochas, perfumes, joyas y accesorios sin recargar la superficie. La tapa de vidrio aporta un acabado luminoso y fácil de cuidar, mientras la zona inferior queda despejada para sentarse con comodidad. Ideal para dormitorios, vestidores, habitaciones juveniles, peluquerías y estudios de maquillaje, ofrece una solución funcional para crear un rincón de belleza moderno incluso en espacios reducidos.\n\n🎁 Bombillas LED de regalo",
+          "en": "White makeup vanity with a vertical Hollywood-style mirror and bulbs positioned around the glass. Its compact design includes two upper drawers for organising cosmetics, makeup, brushes, perfumes, jewellery and accessories without cluttering the worktop. The glass surface creates a bright finish and is easy to maintain, while the open lower area provides comfortable seating space. Ideal for bedrooms, dressing rooms, teenage rooms, hair salons and makeup studios, it creates a modern and functional beauty corner even where available space is limited.\n\n🎁 Free LED bulbs"
+        },
+        "related": [
+          "toc-alba",
+          "toc-vera",
+          "toc-mara",
+          "toc-lina"
+        ],
+        "gift": {},
+        "perks": "bulbs",
+        "visibility": "public",
+        "onHomeCatalog": true,
+        "showDiscountBadge": true,
+        "showBulbsBadge": null,
+        "inStock": true,
+        "updatedAt": "2026-12-07T10:08:11.860Z"
+      },
+      {
+        "id": "Tocador-T-09",
+        "name": "Tocador | Blanco compacto con espejo enmarcado, bombillas y cajón (estilo Hollywood)",
+        "nameEn": "Dressing Table | With framed mirror, bulbs and drawer, compact white design (Hollywood style)",
+        "price": 259,
+        "oldPrice": 430,
+        "image": "/uploads/cfe9b3489a985b6d5036bc8856caae05.jpg",
+        "imageMobile": "",
+        "images": [
+          "/uploads/cfe9b3489a985b6d5036bc8856caae05.jpg",
+          "/uploads/38799916c0b5472fe8f6c681773c8db7.jpg",
+          "/uploads/42825111de12c7c6db9b502fdc7442f2.jpg",
+          "/uploads/2c4bf4862b24d592ad9470493bc24eba.jpg"
+        ],
+        "video": "",
+        "videoFirst": false,
+        "media": [
+          {
+            "src": "/uploads/cfe9b3489a985b6d5036bc8856caae05.jpg",
+            "type": "image"
+          },
+          {
+            "src": "/uploads/38799916c0b5472fe8f6c681773c8db7.jpg",
+            "type": "image"
+          },
+          {
+            "src": "/uploads/42825111de12c7c6db9b502fdc7442f2.jpg",
+            "type": "image"
+          },
+          {
+            "src": "/uploads/2c4bf4862b24d592ad9470493bc24eba.jpg",
+            "type": "image"
+          }
+        ],
+        "material": {
+          "es": "Roble claro",
+          "en": "Light oak"
+        },
+        "size": "60 × 40 × 160 cm",
+        "mirrorSize": "60 × 80 cm",
+        "shelvesSize": "",
+        "reference": "T-09",
+        "subtitle": "60 × 40 × 160 cm",
+        "description": {
+          "es": "Tocador de maquillaje blanco compacto con espejo Hollywood enmarcado y bombillas visibles, pensado para crear una zona de belleza funcional sin ocupar demasiado espacio. El cajón central permite guardar maquillaje, brochas, cosméticos, joyas y accesorios cotidianos, mientras la superficie superior queda libre para los productos de uso frecuente. Su diseño sencillo, luminoso y fácil de combinar encaja en dormitorios, vestidores pequeños y habitaciones juveniles. También puede utilizarse como tocador auxiliar en peluquerías, salones de belleza o estudios de maquillaje que buscan una solución práctica y elegante.\n\n🎁 Bombillas LED de regalo",
+          "en": "Compact white makeup vanity with a framed Hollywood mirror and exposed bulbs, designed to create a functional beauty area without taking up excessive space. The central drawer stores makeup, brushes, cosmetics, jewellery and everyday accessories, leaving the worktop clear for frequently used products. Its simple, bright and versatile design suits bedrooms, small dressing rooms and teenage rooms. It can also be used as an auxiliary dressing table in hair salons, beauty studios or makeup rooms that require a practical and elegant space-saving solution.\n\n🎁 Free LED bulbs"
+        },
+        "related": [
+          "toc-vera",
+          "toc-lina",
+          "toc-mara"
+        ],
+        "gift": {},
+        "perks": "bulbs",
+        "visibility": "off",
+        "onHomeCatalog": false,
+        "showDiscountBadge": true,
+        "showBulbsBadge": null,
+        "inStock": true,
+        "updatedAt": "2026-12-07T09:25:45.470Z"
+      },
+      {
+        "id": "Tocador-L-06",
+        "name": "Tocador | Blanco con espejo, bombillas y doble cajonera (estilo Hollywood)",
+        "nameEn": "Dressing Table | With mirror, bulbs and twin drawer units, white (Hollywood style)",
+        "price": 699,
+        "oldPrice": 790,
+        "image": "/uploads/0a1128c2018c997ff3dd871a210b1fe7.jpg",
+        "imageMobile": "",
+        "images": [
+          "/uploads/0a1128c2018c997ff3dd871a210b1fe7.jpg",
+          "/uploads/4095578b64bac0bb1e2a6608dbac463c.jpg",
+          "/uploads/1776dd75500c9d92703d05af5fc1c1e0.jpg",
+          "/uploads/4307916214e07d3027a47e57dd88a2a1.jpg",
+          "/uploads/870b772e154068c0d59ed5ac9862fb51.jpg"
+        ],
+        "video": "",
+        "videoFirst": false,
+        "media": [
+          {
+            "src": "/uploads/0a1128c2018c997ff3dd871a210b1fe7.jpg",
+            "type": "image"
+          },
+          {
+            "src": "/uploads/4095578b64bac0bb1e2a6608dbac463c.jpg",
+            "type": "image"
+          },
+          {
+            "src": "/uploads/1776dd75500c9d92703d05af5fc1c1e0.jpg",
+            "type": "image"
+          },
+          {
+            "src": "/uploads/4307916214e07d3027a47e57dd88a2a1.jpg",
+            "type": "image"
+          },
+          {
+            "src": "/uploads/870b772e154068c0d59ed5ac9862fb51.jpg",
+            "type": "image"
+          }
+        ],
+        "material": {
+          "es": "Lacado mate",
+          "en": "Matte lacquer"
+        },
+        "size": "120 × 40 × 160 cm",
+        "mirrorSize": "120 × 80 cm",
+        "shelvesSize": "",
+        "reference": "L-06",
+        "subtitle": "120 × 40 × 160 cm",
+        "description": {
+          "es": "Tocador blanco con espejo de maquillaje estilo Hollywood y bombillas distribuidas alrededor del cristal para crear un espacio de belleza luminoso y elegante. La estructura incorpora cajones superiores y dos cajoneras laterales, perfectas para clasificar cosméticos, maquillaje, brochas, perfumes, joyas y accesorios. Su diseño simétrico aporta orden visual y convierte el mueble en un punto protagonista del dormitorio o vestidor. También resulta práctico para salones de belleza, maquilladores y centros de estética que buscan almacenaje abundante y una zona de trabajo cómoda.\n\n🎁 Bombillas LED de regalo",
+          "en": "White dressing table with a Hollywood-style makeup mirror and bulbs positioned around the glass to create a bright and elegant beauty area. Upper drawers and two side drawer units provide practical storage for cosmetics, makeup, brushes, perfumes, jewellery and accessories. Its balanced, symmetrical design creates a neat appearance and makes the vanity a focal point in any bedroom or dressing room. It is also ideal for beauty salons, makeup artists and aesthetic centres that need generous storage and a comfortable workspace.\n\n🎁 Free LED bulbs"
+        },
+        "related": [
+          "toc-alba",
+          "toc-vera",
+          "toc-mara",
+          "toc-lina"
+        ],
+        "gift": {},
+        "perks": "bulbs",
+        "visibility": "off",
+        "onHomeCatalog": true,
+        "showDiscountBadge": true,
+        "showBulbsBadge": null,
+        "inStock": true,
+        "updatedAt": "2026-12-03T09:17:07.153Z"
+      },
+      {
         "id": "Tocador-L-22",
         "name": "Tocador | Blanco con espejo y bombillas, tapa de cristal y tiradores transparentes (estilo Hollywood)",
         "nameEn": "Dressing Table | With mirror, bulbs, glass top and clear handles, white (Hollywood style)",
@@ -1123,79 +2835,12 @@
           "qty": 2
         },
         "perks": "bulbs",
-        "visibility": "public",
+        "visibility": "off",
         "onHomeCatalog": true,
         "showDiscountBadge": true,
         "showBulbsBadge": null,
         "inStock": true,
-        "updatedAt": "2026-11-25T20:19:06.903Z"
-      },
-      {
-        "id": "Tocador-L-06",
-        "name": "Tocador | Blanco con espejo, bombillas y doble cajonera (estilo Hollywood)",
-        "nameEn": "Dressing Table | With mirror, bulbs and twin drawer units, white (Hollywood style)",
-        "price": 699,
-        "oldPrice": 790,
-        "image": "/uploads/0a1128c2018c997ff3dd871a210b1fe7.jpg",
-        "imageMobile": "",
-        "images": [
-          "/uploads/0a1128c2018c997ff3dd871a210b1fe7.jpg",
-          "/uploads/4095578b64bac0bb1e2a6608dbac463c.jpg",
-          "/uploads/1776dd75500c9d92703d05af5fc1c1e0.jpg",
-          "/uploads/4307916214e07d3027a47e57dd88a2a1.jpg",
-          "/uploads/870b772e154068c0d59ed5ac9862fb51.jpg"
-        ],
-        "video": "",
-        "videoFirst": false,
-        "media": [
-          {
-            "src": "/uploads/0a1128c2018c997ff3dd871a210b1fe7.jpg",
-            "type": "image"
-          },
-          {
-            "src": "/uploads/4095578b64bac0bb1e2a6608dbac463c.jpg",
-            "type": "image"
-          },
-          {
-            "src": "/uploads/1776dd75500c9d92703d05af5fc1c1e0.jpg",
-            "type": "image"
-          },
-          {
-            "src": "/uploads/4307916214e07d3027a47e57dd88a2a1.jpg",
-            "type": "image"
-          },
-          {
-            "src": "/uploads/870b772e154068c0d59ed5ac9862fb51.jpg",
-            "type": "image"
-          }
-        ],
-        "material": {
-          "es": "Lacado mate",
-          "en": "Matte lacquer"
-        },
-        "size": "120 × 40 × 160 cm",
-        "mirrorSize": "120 × 80 cm",
-        "shelvesSize": "",
-        "reference": "L-06",
-        "subtitle": "120 × 40 × 160 cm",
-        "description": {
-          "es": "Tocador blanco con espejo de maquillaje estilo Hollywood y bombillas distribuidas alrededor del cristal para crear un espacio de belleza luminoso y elegante. La estructura incorpora cajones superiores y dos cajoneras laterales, perfectas para clasificar cosméticos, maquillaje, brochas, perfumes, joyas y accesorios. Su diseño simétrico aporta orden visual y convierte el mueble en un punto protagonista del dormitorio o vestidor. También resulta práctico para salones de belleza, maquilladores y centros de estética que buscan almacenaje abundante y una zona de trabajo cómoda.\n\n🎁 Bombillas LED de regalo",
-          "en": "White dressing table with a Hollywood-style makeup mirror and bulbs positioned around the glass to create a bright and elegant beauty area. Upper drawers and two side drawer units provide practical storage for cosmetics, makeup, brushes, perfumes, jewellery and accessories. Its balanced, symmetrical design creates a neat appearance and makes the vanity a focal point in any bedroom or dressing room. It is also ideal for beauty salons, makeup artists and aesthetic centres that need generous storage and a comfortable workspace.\n\n🎁 Free LED bulbs"
-        },
-        "related": [
-          "toc-alba",
-          "toc-vera",
-          "toc-mara",
-          "toc-lina"
-        ],
-        "gift": {},
-        "perks": "bulbs",
-        "visibility": "public",
-        "onHomeCatalog": true,
-        "showDiscountBadge": true,
-        "showBulbsBadge": null,
-        "inStock": true,
-        "updatedAt": "2026-11-25T20:19:06.903Z"
+        "updatedAt": "2026-12-03T08:01:16.588Z"
       },
       {
         "id": "Tocador-L-07",
@@ -1242,15 +2887,15 @@
         ],
         "gift": {},
         "perks": "bulbs",
-        "visibility": "public",
+        "visibility": "off",
         "onHomeCatalog": true,
         "showDiscountBadge": true,
         "showBulbsBadge": null,
         "inStock": true,
-        "updatedAt": "2026-11-25T20:19:06.903Z"
+        "updatedAt": "2026-12-03T09:17:07.153Z"
       },
       {
-        "id": "Tocador-T-04",
+        "id": "Tocador-T-02-2",
         "name": "Tocador | Nogal con Espejo LED Abatible",
         "nameEn": "Dressing Table | Walnut Vanity with Folding LED Mirror",
         "price": 639,
@@ -1290,7 +2935,7 @@
         "size": "140 × 60 × 76 cm",
         "mirrorSize": "70 × 80 cm",
         "shelvesSize": "",
-        "reference": "T-04",
+        "reference": "T-04-3",
         "subtitle": "140 × 60 × 76 cm",
         "description": {
           "es": "Tocador de maquillaje en tono nogal con veta de madera, espejo abatible e iluminación LED integrada que aporta un ambiente cálido y elegante. Bajo la tapa se encuentra un organizador interior con compartimentos para separar cosméticos, brochas, joyas, perfumes y accesorios de belleza. El módulo lateral de cajones amplía el almacenaje y mantiene cada producto en su sitio. Cerrado, funciona como una superficie discreta y decorativa; abierto, ofrece una estación de maquillaje completa. Su diseño contemporáneo combina especialmente bien con dormitorios, vestidores e interiores en tonos naturales.",
@@ -1304,12 +2949,12 @@
         ],
         "gift": {},
         "perks": "led",
-        "visibility": "public",
+        "visibility": "off",
         "onHomeCatalog": true,
         "showDiscountBadge": true,
         "showBulbsBadge": null,
         "inStock": true,
-        "updatedAt": "2026-11-25T20:19:06.903Z"
+        "updatedAt": "2026-12-07T09:49:37.382Z"
       },
       {
         "id": "Tocador-T-04-2",
@@ -1361,12 +3006,12 @@
         ],
         "gift": {},
         "perks": "led",
-        "visibility": "public",
+        "visibility": "off",
         "onHomeCatalog": true,
         "showDiscountBadge": true,
         "showBulbsBadge": null,
         "inStock": true,
-        "updatedAt": "2026-11-25T20:19:06.903Z"
+        "updatedAt": "2026-12-03T09:17:07.153Z"
       },
       {
         "id": "Tocador-L-08",
@@ -1428,12 +3073,12 @@
         ],
         "gift": {},
         "perks": "bulbs",
-        "visibility": "public",
+        "visibility": "off",
         "onHomeCatalog": true,
         "showDiscountBadge": true,
         "showBulbsBadge": null,
         "inStock": true,
-        "updatedAt": "2026-11-25T20:19:06.903Z"
+        "updatedAt": "2026-12-03T09:17:07.153Z"
       },
       {
         "id": "Tocador-L-23",
@@ -1537,12 +3182,12 @@
         ],
         "gift": {},
         "perks": "bulbs",
-        "visibility": "public",
+        "visibility": "off",
         "onHomeCatalog": true,
         "showDiscountBadge": true,
         "showBulbsBadge": null,
         "inStock": true,
-        "updatedAt": "2026-11-25T20:19:06.903Z"
+        "updatedAt": "2026-12-03T09:17:07.153Z"
       },
       {
         "id": "Tocador-L-11",
@@ -1599,12 +3244,12 @@
         ],
         "gift": {},
         "perks": "led",
-        "visibility": "public",
+        "visibility": "off",
         "onHomeCatalog": true,
         "showDiscountBadge": true,
         "showBulbsBadge": null,
         "inStock": true,
-        "updatedAt": "2026-11-25T20:19:06.903Z"
+        "updatedAt": "2026-12-03T09:17:07.153Z"
       },
       {
         "id": "Tocador-L-10",
@@ -1950,12 +3595,12 @@
         ],
         "gift": {},
         "perks": "bulbs",
-        "visibility": "public",
+        "visibility": "off",
         "onHomeCatalog": true,
         "showDiscountBadge": true,
         "showBulbsBadge": null,
         "inStock": true,
-        "updatedAt": "2026-11-25T20:19:06.903Z"
+        "updatedAt": "2026-12-03T09:17:07.153Z"
       },
       {
         "id": "Tocador-T-01-2",
@@ -2034,73 +3679,6 @@
         "updatedAt": "2026-10-30T10:31:53.717Z"
       },
       {
-        "id": "Tocador-T-02-2",
-        "name": "Tocador | Blanco compacto con espejo, bombillas y dos cajones (estilo Hollywood)",
-        "nameEn": "Dressing Table | With mirror, bulbs and two drawers, compact white design (Hollywood style)",
-        "price": 359,
-        "oldPrice": 490,
-        "image": "/uploads/c087ee159cd89a85fec7030b08b0acab.jpg",
-        "imageMobile": "",
-        "images": [
-          "/uploads/c087ee159cd89a85fec7030b08b0acab.jpg",
-          "/uploads/bbaf72fd934103bd0705ba116ff8205d.jpg",
-          "/uploads/b912fbad36e4626d7a5610fbbdb93393.jpg",
-          "/uploads/23dce1208208ca430031c57649aeabfe.jpg",
-          "/uploads/bce652b44899a2984bdd0d1f111dd212.jpg"
-        ],
-        "video": "",
-        "videoFirst": false,
-        "media": [
-          {
-            "src": "/uploads/c087ee159cd89a85fec7030b08b0acab.jpg",
-            "type": "image"
-          },
-          {
-            "src": "/uploads/bbaf72fd934103bd0705ba116ff8205d.jpg",
-            "type": "image"
-          },
-          {
-            "src": "/uploads/b912fbad36e4626d7a5610fbbdb93393.jpg",
-            "type": "image"
-          },
-          {
-            "src": "/uploads/23dce1208208ca430031c57649aeabfe.jpg",
-            "type": "image"
-          },
-          {
-            "src": "/uploads/bce652b44899a2984bdd0d1f111dd212.jpg",
-            "type": "image"
-          }
-        ],
-        "material": {
-          "es": "Lacado mate",
-          "en": "Matte lacquer"
-        },
-        "size": "80 × 40 × 160 cm",
-        "mirrorSize": "60 × 80 cm",
-        "shelvesSize": "",
-        "reference": "T-02-2",
-        "subtitle": "80 × 40 × 160 cm",
-        "description": {
-          "es": "Tocador de maquillaje blanco con espejo vertical estilo Hollywood y bombillas distribuidas alrededor del cristal. Su diseño compacto incorpora dos cajones superiores para mantener ordenados cosméticos, maquillaje, brochas, perfumes, joyas y accesorios sin recargar la superficie. La tapa de vidrio aporta un acabado luminoso y fácil de cuidar, mientras la zona inferior queda despejada para sentarse con comodidad. Ideal para dormitorios, vestidores, habitaciones juveniles, peluquerías y estudios de maquillaje, ofrece una solución funcional para crear un rincón de belleza moderno incluso en espacios reducidos.\n\n🎁 Bombillas LED de regalo",
-          "en": "White makeup vanity with a vertical Hollywood-style mirror and bulbs positioned around the glass. Its compact design includes two upper drawers for organising cosmetics, makeup, brushes, perfumes, jewellery and accessories without cluttering the worktop. The glass surface creates a bright finish and is easy to maintain, while the open lower area provides comfortable seating space. Ideal for bedrooms, dressing rooms, teenage rooms, hair salons and makeup studios, it creates a modern and functional beauty corner even where available space is limited.\n\n🎁 Free LED bulbs"
-        },
-        "related": [
-          "toc-alba",
-          "toc-vera",
-          "toc-mara",
-          "toc-lina"
-        ],
-        "gift": {},
-        "perks": "bulbs",
-        "visibility": "off",
-        "onHomeCatalog": false,
-        "showDiscountBadge": true,
-        "showBulbsBadge": null,
-        "inStock": true,
-        "updatedAt": "2026-10-30T10:31:53.717Z"
-      },
-      {
         "id": "Tocador-T-03-2",
         "name": "Tocador | Blanco con espejo, bombillas y tapa de cristal (estilo Hollywood)",
         "nameEn": "Dressing Table | With mirror, bulbs and glass top, white (Hollywood style)",
@@ -2165,67 +3743,6 @@
         "showDiscountBadge": true,
         "showBulbsBadge": null,
         "inStock": true,
-        "updatedAt": "2026-10-30T10:31:53.717Z"
-      },
-      {
-        "id": "Tocador-T-09",
-        "name": "Tocador | Blanco compacto con espejo enmarcado, bombillas y cajón (estilo Hollywood)",
-        "nameEn": "Dressing Table | With framed mirror, bulbs and drawer, compact white design (Hollywood style)",
-        "price": 259,
-        "oldPrice": 430,
-        "image": "/uploads/cfe9b3489a985b6d5036bc8856caae05.jpg",
-        "imageMobile": "",
-        "images": [
-          "/uploads/cfe9b3489a985b6d5036bc8856caae05.jpg",
-          "/uploads/38799916c0b5472fe8f6c681773c8db7.jpg",
-          "/uploads/42825111de12c7c6db9b502fdc7442f2.jpg",
-          "/uploads/2c4bf4862b24d592ad9470493bc24eba.jpg"
-        ],
-        "video": "",
-        "videoFirst": false,
-        "media": [
-          {
-            "src": "/uploads/cfe9b3489a985b6d5036bc8856caae05.jpg",
-            "type": "image"
-          },
-          {
-            "src": "/uploads/38799916c0b5472fe8f6c681773c8db7.jpg",
-            "type": "image"
-          },
-          {
-            "src": "/uploads/42825111de12c7c6db9b502fdc7442f2.jpg",
-            "type": "image"
-          },
-          {
-            "src": "/uploads/2c4bf4862b24d592ad9470493bc24eba.jpg",
-            "type": "image"
-          }
-        ],
-        "material": {
-          "es": "Roble claro",
-          "en": "Light oak"
-        },
-        "size": "60 × 40 × 160 cm",
-        "mirrorSize": "60 × 80 cm",
-        "shelvesSize": "",
-        "reference": "T-09",
-        "subtitle": "60 × 40 × 160 cm",
-        "description": {
-          "es": "Tocador de maquillaje blanco compacto con espejo Hollywood enmarcado y bombillas visibles, pensado para crear una zona de belleza funcional sin ocupar demasiado espacio. El cajón central permite guardar maquillaje, brochas, cosméticos, joyas y accesorios cotidianos, mientras la superficie superior queda libre para los productos de uso frecuente. Su diseño sencillo, luminoso y fácil de combinar encaja en dormitorios, vestidores pequeños y habitaciones juveniles. También puede utilizarse como tocador auxiliar en peluquerías, salones de belleza o estudios de maquillaje que buscan una solución práctica y elegante.\n\n🎁 Bombillas LED de regalo",
-          "en": "Compact white makeup vanity with a framed Hollywood mirror and exposed bulbs, designed to create a functional beauty area without taking up excessive space. The central drawer stores makeup, brushes, cosmetics, jewellery and everyday accessories, leaving the worktop clear for frequently used products. Its simple, bright and versatile design suits bedrooms, small dressing rooms and teenage rooms. It can also be used as an auxiliary dressing table in hair salons, beauty studios or makeup rooms that require a practical and elegant space-saving solution.\n\n🎁 Free LED bulbs"
-        },
-        "related": [
-          "toc-vera",
-          "toc-lina",
-          "toc-mara"
-        ],
-        "gift": {},
-        "perks": "bulbs",
-        "visibility": "off",
-        "onHomeCatalog": false,
-        "showDiscountBadge": true,
-        "showBulbsBadge": null,
-        "inStock": false,
         "updatedAt": "2026-10-30T10:31:53.717Z"
       },
       {
@@ -2315,12 +3832,12 @@
         ],
         "gift": {},
         "perks": "led",
-        "visibility": "public",
+        "visibility": "off",
         "onHomeCatalog": true,
         "showDiscountBadge": true,
         "showBulbsBadge": null,
         "inStock": true,
-        "updatedAt": "2026-11-25T20:19:06.903Z"
+        "updatedAt": "2026-12-03T09:17:07.153Z"
       },
       {
         "id": "Tocador-L-97",
@@ -2383,8 +3900,8 @@
         "id": "Estanteria-E-002",
         "name": "Estantería | blanca",
         "nameEn": "Shelving Unit | White",
-        "price": 59,
-        "oldPrice": 110,
+        "price": 110,
+        "oldPrice": 0,
         "image": "/uploads/a78640fcb57cb6eab45ba598c3ff3d7d.jpg",
         "imageMobile": "",
         "images": [
@@ -2407,11 +3924,11 @@
           "es": "Lacado mate",
           "en": "Matte lacquer"
         },
-        "size": "20 × 40 cm",
+        "size": "20 × 80 cm",
         "mirrorSize": "",
         "shelvesSize": "",
         "reference": "E-002",
-        "subtitle": "20× 40 cm",
+        "subtitle": "20× 80 cm",
         "description": {
           "es": "",
           "en": ""
@@ -2419,12 +3936,12 @@
         "related": [],
         "gift": {},
         "perks": "quality",
-        "visibility": "unlisted",
+        "visibility": "public",
         "onHomeCatalog": false,
         "showDiscountBadge": true,
         "showBulbsBadge": null,
         "inStock": true,
-        "updatedAt": "2026-10-25T18:27:03.589Z"
+        "updatedAt": "2026-12-03T08:01:03.104Z"
       },
       {
         "id": "Estanteria-E-001",
@@ -4935,217 +6452,6 @@
           "en": "Black Hollywood makeup dressing table with a panoramic mirror and bulbs, designed for beauty spaces with a bold professional look. The wide surface provides room for makeup and styling tools, while the drawer and lower shelf help keep the workstation organised. Its understated all-black finish works particularly well in dressing rooms, makeup academies, studios, barber shops and contemporary beauty salons.\n\n🎁 Free LED bulbs"
         },
         "related": [],
-        "gift": {},
-        "perks": "bulbs",
-        "visibility": "public",
-        "onHomeCatalog": false,
-        "showDiscountBadge": true,
-        "showBulbsBadge": null,
-        "inStock": true,
-        "updatedAt": "2026-10-30T10:31:53.717Z"
-      },
-      {
-        "id": "Tocador-T-01",
-        "name": "Tocador | Blanco compacto con espejo, bombillas y cajón (estilo Hollywood)",
-        "nameEn": "Dressing Table | With mirror, bulbs and drawer, compact white design (Hollywood style)",
-        "price": 299,
-        "oldPrice": 470,
-        "image": "/uploads/23892ed3a413a251335d8380ad32cbac.jpg",
-        "imageMobile": "",
-        "images": [
-          "/uploads/23892ed3a413a251335d8380ad32cbac.jpg",
-          "/uploads/93b2e567c1736ccca6e7a66172570c54.jpg",
-          "/uploads/3e907b77043aebb97f7c90a126c24659.jpg",
-          "/uploads/068da070be408524ea999abfae4a2c7a.jpg",
-          "/uploads/6243f3b213211f593f5cbe40c4aba1a7.jpg"
-        ],
-        "video": "",
-        "videoFirst": false,
-        "media": [
-          {
-            "src": "/uploads/23892ed3a413a251335d8380ad32cbac.jpg",
-            "type": "image"
-          },
-          {
-            "src": "/uploads/93b2e567c1736ccca6e7a66172570c54.jpg",
-            "type": "image"
-          },
-          {
-            "src": "/uploads/3e907b77043aebb97f7c90a126c24659.jpg",
-            "type": "image"
-          },
-          {
-            "src": "/uploads/068da070be408524ea999abfae4a2c7a.jpg",
-            "type": "image"
-          },
-          {
-            "src": "/uploads/6243f3b213211f593f5cbe40c4aba1a7.jpg",
-            "type": "image"
-          }
-        ],
-        "material": {
-          "es": "Roble",
-          "en": "Oak"
-        },
-        "size": "60 × 40 × 160 cm",
-        "mirrorSize": "60 × 80 cm",
-        "shelvesSize": "",
-        "reference": "T-01",
-        "subtitle": "60 × 40 × 160 cm",
-        "description": {
-          "es": "Tocador de maquillaje compacto en color blanco con espejo Hollywood y bombillas. Su formato estrecho aprovecha bien habitaciones pequeñas sin renunciar a una superficie cómoda, y el cajón frontal guarda los cosméticos esenciales. El acabado blanco refleja la luz y combina con dormitorios juveniles, vestidores y rincones de belleza minimalistas. Una solución funcional para maquillaje diario y organización personal.\n\n🎁 Bombillas LED de regalo",
-          "en": "Compact white makeup dressing table with a Hollywood mirror and bulbs. Its narrow design fits smaller bedrooms while still providing a comfortable beauty surface, and the front drawer stores everyday cosmetics and accessories. The white finish reflects light and blends easily with modern or minimal interiors. A practical choice for bedrooms, dressing areas, walk-in wardrobes and compact makeup studios.\n\n🎁 Free LED bulbs"
-        },
-        "related": [
-          "toc-vera",
-          "toc-mara",
-          "toc-alba",
-          "toc-vera-copy-mq6vhosq"
-        ],
-        "gift": {},
-        "perks": "bulbs",
-        "visibility": "public",
-        "onHomeCatalog": false,
-        "showDiscountBadge": true,
-        "showBulbsBadge": null,
-        "inStock": true,
-        "updatedAt": "2026-10-30T10:31:53.717Z"
-      },
-      {
-        "id": "Tocador-T-02",
-        "name": "Tocador | Blanco con espejo, bombillas y dos cajones (estilo Hollywood)",
-        "nameEn": "Dressing Table | With mirror, bulbs and two drawers, white (Hollywood style)",
-        "price": 339,
-        "oldPrice": 490,
-        "image": "/uploads/d54586e9cbfcb8a6ddac354a8c2a0571.jpg",
-        "imageMobile": "",
-        "images": [
-          "/uploads/d54586e9cbfcb8a6ddac354a8c2a0571.jpg",
-          "/uploads/7411adc6125ea2493e06dec1d83bb97b.jpg",
-          "/uploads/d9e7687a87f4d186f4c17c67a62e5a3e.jpg",
-          "/uploads/798d4678da5632b8286c12fe633343f0.jpg",
-          "/uploads/f0c892fa931a8b3bc16cfb6d7ce2bf0a.jpg",
-          "/uploads/94bbb7f8659907b2bb6a37c8a5821223.jpg"
-        ],
-        "video": "",
-        "videoFirst": false,
-        "media": [
-          {
-            "src": "/uploads/d54586e9cbfcb8a6ddac354a8c2a0571.jpg",
-            "type": "image"
-          },
-          {
-            "src": "/uploads/7411adc6125ea2493e06dec1d83bb97b.jpg",
-            "type": "image"
-          },
-          {
-            "src": "/uploads/d9e7687a87f4d186f4c17c67a62e5a3e.jpg",
-            "type": "image"
-          },
-          {
-            "src": "/uploads/798d4678da5632b8286c12fe633343f0.jpg",
-            "type": "image"
-          },
-          {
-            "src": "/uploads/f0c892fa931a8b3bc16cfb6d7ce2bf0a.jpg",
-            "type": "image"
-          },
-          {
-            "src": "/uploads/94bbb7f8659907b2bb6a37c8a5821223.jpg",
-            "type": "image"
-          }
-        ],
-        "material": {
-          "es": "Lacado mate",
-          "en": "Matte lacquer"
-        },
-        "size": "80 × 40 × 160 cm",
-        "mirrorSize": "60 × 80 cm",
-        "shelvesSize": "",
-        "reference": "T-02",
-        "subtitle": "80 × 40 × 160 cm",
-        "description": {
-          "es": "Tocador Hollywood blanco con espejo y bombillas, diseñado para crear un espacio de maquillaje luminoso y ordenado. Los dos cajones independientes permiten clasificar cosméticos, brochas, perfumes y accesorios, y la superficie lisa resulta sencilla de limpiar. Su diseño compacto y atemporal combina con dormitorios modernos, habitaciones juveniles y vestidores. También es una opción práctica para pequeños estudios de maquillaje.\n\n🎁 Bombillas LED de regalo",
-          "en": "White Hollywood makeup vanity with a mirror and bulbs, designed to create a bright and organised beauty station. Two separate drawers help sort cosmetics, brushes, perfumes and accessories, while the smooth surface is easy to maintain. Its compact, timeless design suits modern bedrooms, teenage rooms and walk-in wardrobes. It also works as a practical vanity for a small makeup studio.\n\n🎁 Free LED bulbs"
-        },
-        "related": [
-          "toc-vera-copy-mq6vhosq",
-          "toc-mara",
-          "toc-lina",
-          "toc-alba"
-        ],
-        "gift": {},
-        "perks": "bulbs",
-        "visibility": "public",
-        "onHomeCatalog": false,
-        "showDiscountBadge": true,
-        "showBulbsBadge": null,
-        "inStock": true,
-        "updatedAt": "2026-10-30T10:31:53.717Z"
-      },
-      {
-        "id": "Tocador-T-03",
-        "name": "Tocador | Blanco con espejo amplio, bombillas y dos cajones (estilo Hollywood)",
-        "nameEn": "Dressing Table | With large mirror, bulbs and two drawers, white (Hollywood style)",
-        "price": 379,
-        "oldPrice": 520,
-        "image": "/uploads/40cf889d7a55a4afc01c59454a51d742.jpg",
-        "imageMobile": "",
-        "images": [
-          "/uploads/40cf889d7a55a4afc01c59454a51d742.jpg",
-          "/uploads/b9e0a7084cf3dc25f2dfdaf5678e1bfd.jpg",
-          "/uploads/91a26320cce6a7cf908dd0518eea3867.jpg",
-          "/uploads/ba640349562afd645f83658bd46a2092.jpg",
-          "/uploads/cf9b1c362a015cd3c74d8da2f127a57b.jpg",
-          "/uploads/106eff145791bc7e12d23c4ec69e03cf.jpg"
-        ],
-        "video": "",
-        "videoFirst": false,
-        "media": [
-          {
-            "src": "/uploads/40cf889d7a55a4afc01c59454a51d742.jpg",
-            "type": "image"
-          },
-          {
-            "src": "/uploads/b9e0a7084cf3dc25f2dfdaf5678e1bfd.jpg",
-            "type": "image"
-          },
-          {
-            "src": "/uploads/91a26320cce6a7cf908dd0518eea3867.jpg",
-            "type": "image"
-          },
-          {
-            "src": "/uploads/ba640349562afd645f83658bd46a2092.jpg",
-            "type": "image"
-          },
-          {
-            "src": "/uploads/cf9b1c362a015cd3c74d8da2f127a57b.jpg",
-            "type": "image"
-          },
-          {
-            "src": "/uploads/106eff145791bc7e12d23c4ec69e03cf.jpg",
-            "type": "image"
-          }
-        ],
-        "material": {
-          "es": "Lacado mate",
-          "en": "Matte lacquer"
-        },
-        "size": "80 × 40 × 160 cm",
-        "mirrorSize": "80 × 80 cm",
-        "shelvesSize": "",
-        "reference": "T-03",
-        "subtitle": "80 × 40 × 160 cm",
-        "description": {
-          "es": "Tocador de maquillaje blanco con espejo Hollywood amplio y bombillas alrededor del reflejo. Sus dos cajones frontales ofrecen almacenaje accesible para productos de belleza, mientras que la estructura de paneles laterales crea una base limpia y estable. El color blanco aporta luminosidad y se adapta a distintos estilos de dormitorio. Ideal como tocador personal, mesa de maquillaje para vestidor o estación compacta de belleza.\n\n🎁 Bombillas LED de regalo",
-          "en": "White makeup dressing table with a large Hollywood mirror and bulbs around the reflection area. Two front drawers provide accessible storage for beauty products, while the solid side panels create a clean and stable base. The bright white finish adapts easily to different bedroom styles. Ideal as a personal vanity table, walk-in wardrobe makeup station or compact workstation for beauty professionals.\n\n🎁 Free LED bulbs"
-        },
-        "related": [
-          "toc-alba",
-          "toc-vera",
-          "toc-mara",
-          "toc-lina"
-        ],
         "gift": {},
         "perks": "bulbs",
         "visibility": "public",
