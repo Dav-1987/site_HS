@@ -885,30 +885,18 @@ html.navidad .xmas-hero {
   color: #fbeee2;
 }
 
-.xmas-hero-ornaments,
-.xmas-hero-spray {
-  position: absolute;
-  right: 0;
-  pointer-events: none;
-  transform: scaleX(-1);
-}
-
+/* The baubles hanging top right: cut out of their own dark green, so they sit
+   on the panel's gradient with no block around them (the old opaque picture
+   showed as a hard-edged rectangle). */
 .xmas-hero-ornaments {
+  position: absolute;
   top: -4px;
+  right: 0;
   width: 128px;
   height: 185px;
-  background: url('/images/navidad/ornaments.webp') 0 0 / 100% 100% no-repeat;
-  -webkit-mask-image: linear-gradient(90deg, #000 55%, transparent 88%);
-  mask-image: linear-gradient(90deg, #000 55%, transparent 88%);
-}
-
-.xmas-hero-spray {
-  bottom: 0;
-  width: 250px;
-  height: 223px;
-  background: url('/images/navidad/spray.webp') 0 0 / 100% 100% no-repeat;
-  -webkit-mask-image: radial-gradient(120% 120% at 0 100%, #000 45%, transparent 76%);
-  mask-image: radial-gradient(120% 120% at 0 100%, #000 45%, transparent 76%);
+  background: url('/images/navidad/ornaments-cut.webp') 0 0 / 100% 100% no-repeat;
+  pointer-events: none;
+  transform: scaleX(-1);
 }
 
 .xmas-hero-title {
@@ -935,16 +923,11 @@ html.navidad .xmas-hero {
 
 /* The second line («¡SOLO POR HOY!») in gold, the title centred over the
    countdown to midnight (see Countdown). On phones and tablets the column is
-   kept left of the baubles hanging top right (the wide right padding), and the
-   tall bottom padding leaves the branches in the bottom-right corner free —
-   neither the title nor the frame may cover the decorations. */
+   kept left of the baubles hanging top right (the wide right padding): neither
+   the title nor the frame may cover the decorations. */
 .xmas-hero-panel {
-  padding: 54px 92px 170px 20px;
+  padding: 54px 92px 56px 20px;
   text-align: center;
-}
-
-.xmas-hero-panel:not(:has(.countdown)) {
-  padding-bottom: 56px;
 }
 
 .xmas-hero-title {
@@ -956,10 +939,14 @@ html.navidad .xmas-hero {
   color: #e2c486;
 }
 
-/* As wide as the column allows (19.6 em with the side diamonds), 14 px at most. */
+/* Centred on the screen, not on the column: it hangs below the baubles, so it
+   may use the right padding — the shift is half the padding difference,
+   (92 − 20) / 2. As wide as the column allows (19.6 em with the side
+   diamonds), 14 px at most. */
 .xmas-hero-countdown {
   margin: 34px auto 0;
   font-size: min(14px, calc((100vw - 112px) / 19.6));
+  translate: 36px 0;
 }
 
 /* The owner's photo (settings.navidadHero): on a phone it fills the band above
@@ -997,8 +984,7 @@ html.navidad .xmas-hero {
   }
 
   .xmas-hero-photo,
-  .xmas-hero-ornaments,
-  .xmas-hero-spray {
+  .xmas-hero-ornaments {
     display: none;
   }
 
@@ -1041,6 +1027,7 @@ html.navidad .xmas-hero {
   .xmas-hero-countdown {
     margin: 1.8cqw 0 0;
     font-size: 1cqw;
+    translate: none;
   }
 
   .xmas-hero-countdown .countdown-tab {
