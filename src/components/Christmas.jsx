@@ -91,7 +91,6 @@ export function ChristmasHero({ shown = false }) {
           </div>
           <div className="xmas-hero-panel">
             <span aria-hidden="true" className="xmas-hero-ornaments" />
-            <span aria-hidden="true" className="xmas-hero-spray" />
             <h1 className="xmas-hero-title">
               <span>{t('navidad.title.1')}</span> <span>{t('navidad.title.2')}</span>
             </h1>
