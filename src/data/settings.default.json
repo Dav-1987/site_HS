@@ -90,6 +90,7 @@
     "homeCatalogDesktop": true,
     "collections": false,
     "heroPromo": true,
+    "heroCountdown": true,
     "reviews": false,
     "reviewsHome": true
   },

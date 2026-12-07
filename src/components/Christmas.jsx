@@ -1,6 +1,7 @@
 import { useLanguage } from '../i18n/LanguageContext.jsx';
 import { useSettings } from '../settings/SettingsContext.jsx';
 import { resolveImage } from '../data/catalog.js';
+import Countdown from './Countdown.jsx';
 
 // Рождественское оформление, вариант 7. Разметка лежит в HTML всегда, а видна
 // только под классом `navidad` на <html> (его ставит скрипт в index.html до
@@ -94,10 +95,9 @@ export function ChristmasHero({ shown = false }) {
             <h1 className="xmas-hero-title">
               <span>{t('navidad.title.1')}</span> <span>{t('navidad.title.2')}</span>
             </h1>
-            <p className="xmas-hero-text">
-              {t('navidad.subtitle.1')} <br />
-              {t('navidad.subtitle.2')}
-            </p>
+            {settings.blocks?.heroCountdown !== false && (
+              <Countdown className="xmas-hero-countdown" />
+            )}
           </div>
         </div>
       </section>

@@ -25,16 +25,22 @@ describe('ChristmasHero', () => {
   });
   afterEach(() => vi.unstubAllGlobals());
 
-  it('says the reservation offer and links nowhere', () => {
+  it('says the offer over a countdown to midnight and links nowhere', () => {
     const { container } = renderWith({}, <ChristmasHero />);
     expect(screen.getByRole('heading', { level: 1 }).textContent).toBe(
       'LOS MEJORES REGALOS PARA NAVIDAD Y REYES',
     );
-    expect(container.textContent).toContain('Haga su reserva hoy');
-    expect(container.textContent).toContain('y consiga el montaje gratis');
+    expect(screen.getByRole('timer', { name: '¡Reserve su pedido hoy!' })).toBeTruthy();
+    // The subtitle under the title is gone; the countdown took its place.
+    expect(container.querySelector('.xmas-hero-text')).toBeNull();
     // The "Ver colección" button and the perks strip are gone.
     expect(container.querySelector('a')).toBeNull();
     expect(container.querySelector('ul')).toBeNull();
+  });
+
+  it('drops the countdown when it is switched off in /admin', () => {
+    renderWith({ blocks: { heroCountdown: false } }, <ChristmasHero />);
+    expect(screen.queryByRole('timer')).toBeNull();
   });
 
   it('keeps the original picture while no photo is set', () => {

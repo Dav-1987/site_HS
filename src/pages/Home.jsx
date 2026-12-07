@@ -15,6 +15,7 @@ import Media from '../components/Media.jsx';
 import VideoMedia from '../components/VideoMedia.jsx';
 import Reveal from '../components/Reveal.jsx';
 import Button from '../components/Button.jsx';
+import Countdown from '../components/Countdown.jsx';
 import SectionHeader from '../components/SectionHeader.jsx';
 import CategoryCard from '../components/CategoryCard.jsx';
 import FeaturedCard from '../components/FeaturedCard.jsx';
@@ -89,6 +90,11 @@ function Hero({ offstage = false }) {
               <p className="text-lg font-bold uppercase tracking-[0.15em] text-primary">
                 {t('hero.promo')}
               </p>
+            </div>
+          )}
+          {settings.blocks?.heroCountdown !== false && (
+            <div className="mt-[clamp(1.25rem,4vh,2.5rem)] flex justify-center">
+              <Countdown className="hero-countdown" />
             </div>
           )}
           <div className="mt-[clamp(1rem,4vh,2.5rem)] flex justify-center">
