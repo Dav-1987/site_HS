@@ -270,19 +270,22 @@ export default function OrderModal({ product, gift, isOpen, onClose }) {
     .trim();
   const { price } = productDiscount(product);
 
+  // /admin can switch the typed-in message off: the chat then opens empty.
+  const prefill = settings?.whatsappMessage?.prefill !== false;
   const waHref = waNumber
     ? whatsappChatUrl(
         waNumber,
-        reservationMessage({
-          t,
-          item: [productDisplayName(product, lang), productSize].filter(Boolean).join(' '),
-          gift: gift?.shortName,
-          bulbs: hasFreeBulbs(product),
-          url: `${SITE}${pathname}`,
-          withLink: settings?.whatsappMessage?.link !== false,
-          withGifts: settings?.whatsappMessage?.gifts !== false,
-          withBulbs: settings?.whatsappMessage?.bulbs !== false,
-        }),
+        prefill &&
+          reservationMessage({
+            t,
+            item: [productDisplayName(product, lang), productSize].filter(Boolean).join(' '),
+            gift: gift?.shortName,
+            bulbs: hasFreeBulbs(product),
+            url: `${SITE}${pathname}`,
+            withLink: settings?.whatsappMessage?.link !== false,
+            withGifts: settings?.whatsappMessage?.gifts !== false,
+            withBulbs: settings?.whatsappMessage?.bulbs !== false,
+          }),
       )
     : null;
 
@@ -518,12 +521,15 @@ export default function OrderModal({ product, gift, isOpen, onClose }) {
                     <IconWhatsApp className="h-6 w-6 shrink-0" />
                     {t('order.whatsapp.button')}
                   </a>
-                  <p className="mt-2.5 text-center text-xs leading-relaxed text-primary/60">
-                    {t('order.whatsapp.hint')}{' '}
-                    {/* Its own line everywhere: on a phone the pair wrapped mid-sentence,
+                  {/* "The message is ready, just send it" — only true with one. */}
+                  {prefill && (
+                    <p className="mt-2.5 text-center text-xs leading-relaxed text-primary/60">
+                      {t('order.whatsapp.hint')}{' '}
+                      {/* Its own line everywhere: on a phone the pair wrapped mid-sentence,
                         and on a computer it left "enviarlo." alone on the second line. */}
-                    <span className="block">{t('order.whatsapp.hint2')}</span>
-                  </p>
+                      <span className="block">{t('order.whatsapp.hint2')}</span>
+                    </p>
+                  )}
 
                   <div
                     className={`${desktop ? 'mt-5' : 'my-4'} flex items-center gap-3 text-xs text-primary/50`}

@@ -35,7 +35,7 @@ describe('WhatsAppMessageEditor', () => {
     fireEvent.click(screen.getByRole('button', { name: /Сообщение в WhatsApp/ }));
     return onSwitchChange;
   };
-  const all = { link: true, gifts: true, bulbs: true };
+  const all = { prefill: true, link: true, gifts: true, bulbs: true };
 
   it('switches the link off, keeping the other settings as they are', () => {
     const onSwitchChange = open(all);
@@ -55,6 +55,20 @@ describe('WhatsAppMessageEditor', () => {
     open({ ...all, bulbs: false });
     expect(screen.getAllByLabelText('2. Подарки')).toHaveLength(2);
     expect(screen.queryByLabelText('3. Название лампочек')).toBeNull();
+  });
+
+  it('switches the typed-in message off, and hides everything it is made of', () => {
+    const onSwitchChange = open(all);
+    fireEvent.click(screen.getByLabelText('Заготовленное сообщение'));
+    expect(applyUpdate(onSwitchChange.mock.calls[0][0], all)).toEqual({ ...all, prefill: false });
+  });
+
+  it('shows only the switch while there is no typed-in message', () => {
+    open({ ...all, prefill: false });
+    expect(screen.getByText(/Кнопка откроет пустой чат/)).toBeTruthy();
+    expect(screen.queryByLabelText('1. Приветствие')).toBeNull();
+    expect(screen.queryByLabelText('Подарки')).toBeNull();
+    expect(screen.queryByLabelText(/ссылку на товар/)).toBeNull();
   });
 
   it('greys the bulbs out while the gifts are off', () => {

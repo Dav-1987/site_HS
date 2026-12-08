@@ -80,6 +80,7 @@ function sanitizeWhatsappMessage(input) {
   // Each part is on unless explicitly switched off: a row saved before its
   // switch existed keeps sending it.
   return {
+    prefill: input?.prefill !== false,
     link: input?.link !== false,
     gifts: input?.gifts !== false,
     bulbs: input?.bulbs !== false,

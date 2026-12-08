@@ -32,6 +32,7 @@ const guideRoute = guides[0] ? `/guias/${guides[0].slug}` : null;
 // The page falls back to the bundled settings here (there is no /api), so the
 // WhatsApp message follows the same /admin switch the build pulled.
 const settings = JSON.parse(await readFile(join(ROOT, 'src/data/settings.default.json'), 'utf8'));
+const whatsappPrefillOn = settings.whatsappMessage?.prefill !== false;
 const whatsappLinkOn = settings.whatsappMessage?.link !== false;
 const routes = ['/', productRoute, guideRoute].filter(Boolean);
 const mime = {
@@ -223,14 +224,21 @@ try {
       });
       if (whatsapp.href) {
         // The wording is the owner's to change in /admin; what the check holds
-        // to is the link: on the product's page when the switch is on, and no
-        // link at all when it is off.
-        const text = new URL(whatsapp.href).searchParams.get('text') ?? '';
-        if (!text.trim()) throw new Error(`${route}: the WhatsApp message is empty`);
-        if (whatsappLinkOn && !text.includes(productRoute))
-          throw new Error(`${route}: the WhatsApp message has no link to the product`);
-        if (!whatsappLinkOn && /https?:\/\//.test(text))
-          throw new Error(`${route}: the WhatsApp message has a link though /admin turned it off`);
+        // to is the switches: no typed-in message at all when it is off, and
+        // otherwise a link to the product's page exactly when that one is on.
+        const text = new URL(whatsapp.href).searchParams.get('text');
+        if (!whatsappPrefillOn) {
+          if (text !== null)
+            throw new Error(`${route}: WhatsApp opens with a message though /admin turned it off`);
+        } else {
+          if (!text?.trim()) throw new Error(`${route}: the WhatsApp message is empty`);
+          if (whatsappLinkOn && !text.includes(productRoute))
+            throw new Error(`${route}: the WhatsApp message has no link to the product`);
+          if (!whatsappLinkOn && /https?:\/\//.test(text))
+            throw new Error(
+              `${route}: the WhatsApp message has a link though /admin turned it off`,
+            );
+        }
         if (!whatsapp.reveal) throw new Error(`${route}: the form is not reachable from WhatsApp`);
       }
       await page.waitForSelector('[role="dialog"][aria-modal="true"] form');
