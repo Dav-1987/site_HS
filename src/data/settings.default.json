@@ -9,8 +9,8 @@
     "imageMobile": "/uploads/1f3ad67b9226145a73b0d160ae824a03.png"
   },
   "navidadHero": {
-    "image": "",
-    "imageMobile": ""
+    "image": "/uploads/320256858dfa2e8627133939cb0d9d97.jpg",
+    "imageMobile": "/uploads/bdfec4c145734795eefc6b696af77847.jpg"
   },
   "featured": [
     "Tocador-T-20",
@@ -22,29 +22,27 @@
   ],
   "featuredCards": [],
   "homeCatalogOrder": [
-    "Tocador-L-22",
-    "Tocador-L-06",
-    "Tocador-L-07",
-    "Espejo-Alto-F-07",
-    "Tocador-T-04",
+    "Tocador-A-01",
+    "Tocador-A-02",
+    "Tocador-A-01-copy-mx7azqlw2se",
+    "Tocador-AB-01",
     "Espejo-Alto-F-06",
-    "Tocador-T-04-2",
-    "Espejo-Alto-F-05",
+    "Tocador-AB-02",
     "Espejo-Alto-F-08",
+    "Tocador-AB-03",
+    "Tocador-B-01",
+    "Tocador-B-02",
+    "Tocador-B-03",
     "Espejo-Alto-F-02",
-    "Tocador-L-08",
-    "Tocador-L-23",
-    "Tocador-L-02",
-    "Tocador-L-11",
-    "Tocador-L-10",
-    "Tocador-L-01",
-    "Tocador-L-05",
-    "Tocador-L-04",
-    "Tocador-L-09",
-    "Tocador-L-03",
-    "Tocador-L-99",
-    "Tocador-L-98",
-    "Tocador-L-97"
+    "Tocador-C-01",
+    "Tocador-C-02",
+    "Tocador-C-03",
+    "Tocador-D-01",
+    "Tocador-D-02",
+    "Tocador-D-03",
+    "Tocador-E-01",
+    "Tocador-E-02",
+    "Tocador-E-03"
   ],
   "homeNavigation": {
     "catalogScroll": true,
