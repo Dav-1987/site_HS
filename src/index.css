@@ -1009,7 +1009,7 @@ html.navidad .xmas-hero {
   .xmas-hero-panel {
     align-items: center;
     justify-content: flex-start;
-    padding: 5cqw 16.61cqw 0 7cqw;
+    padding: 6.6cqw 16.61cqw 0 7cqw;
   }
 
   /* With the countdown switched off the title alone sits in the middle. */
@@ -1025,7 +1025,7 @@ html.navidad .xmas-hero {
   }
 
   .xmas-hero-countdown {
-    margin: 1.8cqw 0 0;
+    margin: 5.6cqw 0 0;
     font-size: 1cqw;
     translate: none;
   }
