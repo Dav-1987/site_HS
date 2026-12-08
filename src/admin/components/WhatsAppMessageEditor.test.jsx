@@ -23,18 +23,45 @@ describe('WhatsAppMessageEditor', () => {
     });
   });
 
-  it('switches the link off, keeping the other settings as they are', () => {
-    const onLinkChange = vi.fn();
+  const open = (whatsappMessage, onSwitchChange = vi.fn()) => {
     render(
       <WhatsAppMessageEditor
         texts={{ es: {}, en: {} }}
         onChange={() => {}}
-        whatsappMessage={{ link: true }}
-        onLinkChange={onLinkChange}
+        whatsappMessage={whatsappMessage}
+        onSwitchChange={onSwitchChange}
       />,
     );
     fireEvent.click(screen.getByRole('button', { name: /Сообщение в WhatsApp/ }));
+    return onSwitchChange;
+  };
+  const all = { link: true, gifts: true, bulbs: true };
+
+  it('switches the link off, keeping the other settings as they are', () => {
+    const onSwitchChange = open(all);
     fireEvent.click(screen.getByLabelText(/Добавлять в сообщение ссылку/));
-    expect(applyUpdate(onLinkChange.mock.calls[0][0], { link: true })).toEqual({ link: false });
+    expect(applyUpdate(onSwitchChange.mock.calls[0][0], all)).toEqual({ ...all, link: false });
+  });
+
+  it('switches the gifts and the bulbs off on their own', () => {
+    const onSwitchChange = open(all);
+    fireEvent.click(screen.getByLabelText('Подарки'));
+    fireEvent.click(screen.getByLabelText('Лампочки в перечне подарков'));
+    expect(applyUpdate(onSwitchChange.mock.calls[0][0], all)).toEqual({ ...all, gifts: false });
+    expect(applyUpdate(onSwitchChange.mock.calls[1][0], all)).toEqual({ ...all, bulbs: false });
+  });
+
+  it('hides the fields of a part that is switched off', () => {
+    open({ ...all, bulbs: false });
+    expect(screen.getAllByLabelText('2. Подарки')).toHaveLength(2);
+    expect(screen.queryByLabelText('3. Название лампочек')).toBeNull();
+  });
+
+  it('greys the bulbs out while the gifts are off', () => {
+    open({ ...all, gifts: false });
+    expect(screen.queryByLabelText('2. Подарки')).toBeNull();
+    const bulbs = screen.getByLabelText('Лампочки в перечне подарков');
+    expect(bulbs.disabled).toBe(true);
+    expect(bulbs.checked).toBe(false);
   });
 });

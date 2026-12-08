@@ -51,7 +51,9 @@
     "contactsScroll": true
   },
   "whatsappMessage": {
-    "link": true
+    "link": true,
+    "gifts": true,
+    "bulbs": true
   },
   "reviews": [],
   "texts": {

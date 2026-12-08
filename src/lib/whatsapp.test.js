@@ -78,6 +78,36 @@ describe('reservationMessage link', () => {
     );
   });
 
+  it('drops the gifts bracket when the gifts are switched off', () => {
+    expect(
+      reservationMessage({
+        t: tr('es'),
+        ...base,
+        gift: 'Estantería',
+        bulbs: true,
+        withGifts: false,
+      }),
+    ).toBe(`¡Hola! Quiero hacer una reserva: ${item}
+${URL_}`);
+  });
+
+  it('leaves the bulbs out of the gifts when they are switched off', () => {
+    expect(
+      reservationMessage({
+        t: tr('es'),
+        ...base,
+        gift: 'Estantería',
+        bulbs: true,
+        withBulbs: false,
+      }),
+    ).toBe(`¡Hola! Quiero hacer una reserva: ${item} (con Estantería de regalo)
+${URL_}`);
+    expect(reservationMessage({ t: tr('es'), ...base, bulbs: true, withBulbs: false })).toBe(
+      `¡Hola! Quiero hacer una reserva: ${item}
+${URL_}`,
+    );
+  });
+
   it('puts the link where the edited line says', () => {
     const t = (k) => (k === 'order.whatsapp.link' ? 'Mira: {url}' : tr('es')(k));
     expect(reservationMessage({ t, ...base })).toBe(

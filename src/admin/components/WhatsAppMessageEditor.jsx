@@ -31,12 +31,42 @@ const Hint = ({ children }) => (
   <p className="mt-1 text-xs leading-relaxed text-primary/75">{children}</p>
 );
 
-export default function WhatsAppMessageEditor({ texts, onChange, whatsappMessage, onLinkChange }) {
+/** One part of the message, switched on or off for both languages at once. */
+function Switch({ label, checked, disabled, onChange }) {
+  return (
+    <label
+      className={`flex items-center gap-2 text-sm text-primary ${disabled ? 'opacity-50' : ''}`}
+    >
+      <input
+        type="checkbox"
+        checked={checked}
+        disabled={disabled}
+        onChange={(e) => onChange(e.target.checked)}
+        className="h-4 w-4 shrink-0 accent-primary"
+      />
+      {label}
+    </label>
+  );
+}
+
+export default function WhatsAppMessageEditor({
+  texts,
+  onChange,
+  whatsappMessage,
+  onSwitchChange,
+}) {
+  // Every part is on unless /admin switched it off (same rule as mergeSettings).
   const linkOn = whatsappMessage?.link !== false;
+  const giftsOn = whatsappMessage?.gifts !== false;
+  const bulbsOn = whatsappMessage?.bulbs !== false;
+  const toggle = (key) => (on) => onSwitchChange((v) => ({ ...v, [key]: on }));
   const value = (lang, key) => texts?.[lang]?.[key] ?? '';
   const set = (lang, key, v) => onChange((t) => ({ ...t, [lang]: { ...t?.[lang], [key]: v } }));
   const edited =
-    !linkOn || LANGS.some(([lang]) => [MESSAGE, GIFTS, BULBS, LINK].some((k) => value(lang, k)));
+    !linkOn ||
+    !giftsOn ||
+    !bulbsOn ||
+    LANGS.some(([lang]) => [MESSAGE, GIFTS, BULBS, LINK].some((k) => value(lang, k)));
 
   return (
     <Collapsible title="Сообщение в WhatsApp" summary={edited ? 'изменено' : 'из кода'}>
@@ -46,18 +76,23 @@ export default function WhatsAppMessageEditor({ texts, onChange, whatsappMessage
         скобках ({'{item}'}, {'{list}'}, {'{url}'}) сайт заменяет сам, их не стирайте. Пустое поле —
         текст по умолчанию (он виден в поле серым).
       </p>
-      <label className="flex items-center gap-2 text-sm text-primary">
-        <input
-          type="checkbox"
+      <div className="space-y-2">
+        <p className="text-sm font-medium text-primary">Что добавлять в сообщение</p>
+        <Switch label="Подарки" checked={giftsOn} onChange={toggle('gifts')} />
+        <div className="pl-6">
+          <Switch
+            label="Лампочки в перечне подарков"
+            checked={giftsOn && bulbsOn}
+            disabled={!giftsOn}
+            onChange={toggle('bulbs')}
+          />
+        </div>
+        <Switch
+          label="Добавлять в сообщение ссылку на товар"
           checked={linkOn}
-          onChange={(e) => {
-            const link = e.target.checked;
-            onLinkChange((v) => ({ ...v, link }));
-          }}
-          className="h-4 w-4 shrink-0 accent-primary"
+          onChange={toggle('link')}
         />
-        Добавлять в сообщение ссылку на товар
-      </label>
+      </div>
       {!linkOn && (
         <p className="text-xs leading-relaxed text-primary/75">
           Без ссылки сообщение не указывает, какой именно товар выбран: тип и размер совпадают у
@@ -79,32 +114,36 @@ export default function WhatsAppMessageEditor({ texts, onChange, whatsappMessage
               «Tocador 100 × 40 × 80 cm». Пример: {EXAMPLES[lang].message}
             </Hint>
           </div>
-          <div className="grid gap-4 sm:grid-cols-2">
-            <div>
-              <Field
-                label="2. Подарки"
-                value={value(lang, GIFTS)}
-                placeholder={translations[lang][GIFTS]}
-                onChange={(v) => set(lang, GIFTS, v)}
-              />
-              <Hint>
-                Дописывается в скобках после приветствия, только если у товара есть подарок.{' '}
-                <b>{'{list}'}</b> заменяется на перечень, например «Estantería y bombillas LED».
-              </Hint>
+          {giftsOn && (
+            <div className="grid gap-4 sm:grid-cols-2">
+              <div>
+                <Field
+                  label="2. Подарки"
+                  value={value(lang, GIFTS)}
+                  placeholder={translations[lang][GIFTS]}
+                  onChange={(v) => set(lang, GIFTS, v)}
+                />
+                <Hint>
+                  Дописывается в скобках после приветствия, только если у товара есть подарок.{' '}
+                  <b>{'{list}'}</b> заменяется на перечень, например «Estantería y bombillas LED».
+                </Hint>
+              </div>
+              {bulbsOn && (
+                <div>
+                  <Field
+                    label="3. Название лампочек"
+                    value={value(lang, BULBS)}
+                    placeholder={translations[lang][BULBS]}
+                    onChange={(v) => set(lang, BULBS, v)}
+                  />
+                  <Hint>
+                    Как называются бесплатные лампочки в перечне подарков. Пример:{' '}
+                    {EXAMPLES[lang].bulbs}
+                  </Hint>
+                </div>
+              )}
             </div>
-            <div>
-              <Field
-                label="3. Название лампочек"
-                value={value(lang, BULBS)}
-                placeholder={translations[lang][BULBS]}
-                onChange={(v) => set(lang, BULBS, v)}
-              />
-              <Hint>
-                Как называются бесплатные лампочки в перечне подарков. Пример:{' '}
-                {EXAMPLES[lang].bulbs}
-              </Hint>
-            </div>
-          </div>
+          )}
           {linkOn && (
             <div>
               <Field
