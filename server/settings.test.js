@@ -42,13 +42,18 @@ describe('server settings — home navigation', () => {
 });
 
 describe('whatsappMessage', () => {
-  it('keeps the link unless it is switched off', () => {
-    expect(mergeSettings({}).whatsappMessage).toEqual({ link: true });
+  it('keeps every part unless it is switched off', () => {
+    const all = { link: true, gifts: true, bulbs: true };
+    expect(mergeSettings({}).whatsappMessage).toEqual(all);
     expect(mergeSettings({ whatsappMessage: { link: false } }).whatsappMessage).toEqual({
+      ...all,
       link: false,
     });
-    expect(mergeSettings({ whatsappMessage: { link: 'no' } }).whatsappMessage).toEqual({
-      link: true,
-    });
+    expect(
+      mergeSettings({ whatsappMessage: { gifts: false, bulbs: false } }).whatsappMessage,
+    ).toEqual({ link: true, gifts: false, bulbs: false });
+    expect(
+      mergeSettings({ whatsappMessage: { link: 'no', gifts: 0, bulbs: null } }).whatsappMessage,
+    ).toEqual(all);
   });
 });

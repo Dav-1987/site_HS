@@ -77,9 +77,13 @@ function sanitizeContact(c) {
 }
 
 function sanitizeWhatsappMessage(input) {
-  // On unless explicitly switched off: a row saved before the switch existed
-  // keeps sending the link.
-  return { link: input?.link !== false };
+  // Each part is on unless explicitly switched off: a row saved before its
+  // switch existed keeps sending it.
+  return {
+    link: input?.link !== false,
+    gifts: input?.gifts !== false,
+    bulbs: input?.bulbs !== false,
+  };
 }
 
 function sanitizeHomeNavigation(input) {

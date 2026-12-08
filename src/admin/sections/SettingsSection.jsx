@@ -20,7 +20,7 @@ export default function SettingsSection() {
         texts={settings.texts}
         onChange={settingsField('texts')}
         whatsappMessage={settings.whatsappMessage}
-        onLinkChange={settingsField('whatsappMessage')}
+        onSwitchChange={settingsField('whatsappMessage')}
       />
       <SeoSettingsEditor settings={settings} onChange={updateSettings} />
       <PasswordSettings />

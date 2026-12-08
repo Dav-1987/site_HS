@@ -644,6 +644,30 @@ async function main() {
   await shot('16-guide-models');
   report.push(await measure('16-guide-models'));
 
+  // The WhatsApp message: what goes into it, then with the gifts switched off.
+  await openSection('Настройки');
+  await settle(600);
+  await clickByText('Сообщение в WhatsApp');
+  await page.evaluate(() =>
+    [...document.querySelectorAll('p')]
+      .find((p) => p.textContent === 'Что добавлять в сообщение')
+      ?.scrollIntoView({ block: 'center' }),
+  );
+  await settle(400);
+  await shot('17-whatsapp-message');
+  report.push(await measure('17-whatsapp-message'));
+  await page.evaluate(() =>
+    [...document.querySelectorAll('label')].find((l) => l.innerText.trim() === 'Подарки')?.click(),
+  );
+  await page.evaluate(() =>
+    [...document.querySelectorAll('p')]
+      .find((p) => p.textContent === 'Что добавлять в сообщение')
+      ?.scrollIntoView({ block: 'center' }),
+  );
+  await settle(400);
+  await shot('17a-whatsapp-no-gifts');
+  report.push(await measure('17a-whatsapp-no-gifts'));
+
   const reportFile = join(OUT_DIR, `admin-metrics-${stamp}.json`);
   await writeFile(reportFile, JSON.stringify(report, null, 2), 'utf8');
   await browser.close();
