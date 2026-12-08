@@ -29,6 +29,10 @@ const productRoute = `/${firstCategory.slug}/${firstProduct.id}`;
 // every other page — checked whenever one is published.
 const guides = JSON.parse(await readFile(join(ROOT, 'src/data/guides.default.json'), 'utf8'));
 const guideRoute = guides[0] ? `/guias/${guides[0].slug}` : null;
+// The page falls back to the bundled settings here (there is no /api), so the
+// WhatsApp message follows the same /admin switch the build pulled.
+const settings = JSON.parse(await readFile(join(ROOT, 'src/data/settings.default.json'), 'utf8'));
+const whatsappLinkOn = settings.whatsappMessage?.link !== false;
 const routes = ['/', productRoute, guideRoute].filter(Boolean);
 const mime = {
   '.css': 'text/css; charset=utf-8',
@@ -218,9 +222,15 @@ try {
         return { href: link?.href ?? null, reveal: Boolean(reveal) };
       });
       if (whatsapp.href) {
+        // The wording is the owner's to change in /admin; what the check holds
+        // to is the link: on the product's page when the switch is on, and no
+        // link at all when it is off.
         const text = new URL(whatsapp.href).searchParams.get('text') ?? '';
-        if (!text.includes('Quiero hacer una reserva') || !text.includes(productRoute))
-          throw new Error(`${route}: the WhatsApp message does not name the product`);
+        if (!text.trim()) throw new Error(`${route}: the WhatsApp message is empty`);
+        if (whatsappLinkOn && !text.includes(productRoute))
+          throw new Error(`${route}: the WhatsApp message has no link to the product`);
+        if (!whatsappLinkOn && /https?:\/\//.test(text))
+          throw new Error(`${route}: the WhatsApp message has a link though /admin turned it off`);
         if (!whatsapp.reveal) throw new Error(`${route}: the form is not reachable from WhatsApp`);
       }
       await page.waitForSelector('[role="dialog"][aria-modal="true"] form');
