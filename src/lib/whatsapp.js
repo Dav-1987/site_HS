@@ -25,8 +25,9 @@ export function whatsappNumber(link) {
   return /^\d{8,15}$/.test(digits) ? digits : null;
 }
 
-/** A chat with `number`, `text` typed into it. */
+/** A chat with `number`, `text` typed into it — or an empty chat without one. */
 export function whatsappChatUrl(number, text) {
+  if (!text) return `https://wa.me/${number}`;
   return `https://wa.me/${number}?text=${encodeURIComponent(text)}`;
 }
 

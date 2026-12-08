@@ -33,6 +33,13 @@ describe('whatsappChatUrl', () => {
   });
 });
 
+describe('whatsappChatUrl without a message', () => {
+  it('opens an empty chat', () => {
+    expect(whatsappChatUrl('34614848301', '')).toBe('https://wa.me/34614848301');
+    expect(whatsappChatUrl('34614848301', false)).toBe('https://wa.me/34614848301');
+  });
+});
+
 describe('reservationMessage', () => {
   const item = 'Tocador 130 × 40 × 160 cm';
 

@@ -180,6 +180,17 @@ describe('OrderModal — WhatsApp', () => {
     );
   });
 
+  it('opens an empty chat when /admin switched the message off', () => {
+    renderModal({ settings: { whatsappMessage: { prefill: false } } });
+    expect(waLink().href).toBe('https://wa.me/34614848301');
+    expect(screen.queryByText(/WhatsApp se abrirá con el mensaje preparado/)).toBeNull();
+  });
+
+  it('says the message is ready only when there is one', () => {
+    renderModal();
+    expect(screen.getByText(/WhatsApp se abrirá con el mensaje preparado/)).toBeTruthy();
+  });
+
   it('counts a tap as Contact, never as a Lead', () => {
     renderModal();
     fireEvent.click(waLink());

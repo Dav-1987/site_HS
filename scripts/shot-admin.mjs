@@ -667,6 +667,19 @@ async function main() {
   await settle(400);
   await shot('17a-whatsapp-no-gifts');
   report.push(await measure('17a-whatsapp-no-gifts'));
+  await page.evaluate(() =>
+    [...document.querySelectorAll('label')]
+      .find((l) => l.innerText.trim() === 'Заготовленное сообщение')
+      ?.click(),
+  );
+  await page.evaluate(() =>
+    [...document.querySelectorAll('label')]
+      .find((l) => l.innerText.trim() === 'Заготовленное сообщение')
+      ?.scrollIntoView({ block: 'center' }),
+  );
+  await settle(400);
+  await shot('17b-whatsapp-no-prefill');
+  report.push(await measure('17b-whatsapp-no-prefill'));
 
   const reportFile = join(OUT_DIR, `admin-metrics-${stamp}.json`);
   await writeFile(reportFile, JSON.stringify(report, null, 2), 'utf8');

@@ -56,6 +56,7 @@ export default function WhatsAppMessageEditor({
   onSwitchChange,
 }) {
   // Every part is on unless /admin switched it off (same rule as mergeSettings).
+  const prefillOn = whatsappMessage?.prefill !== false;
   const linkOn = whatsappMessage?.link !== false;
   const giftsOn = whatsappMessage?.gifts !== false;
   const bulbsOn = whatsappMessage?.bulbs !== false;
@@ -63,6 +64,7 @@ export default function WhatsAppMessageEditor({
   const value = (lang, key) => texts?.[lang]?.[key] ?? '';
   const set = (lang, key, v) => onChange((t) => ({ ...t, [lang]: { ...t?.[lang], [key]: v } }));
   const edited =
+    !prefillOn ||
     !linkOn ||
     !giftsOn ||
     !bulbsOn ||
@@ -76,90 +78,103 @@ export default function WhatsAppMessageEditor({
         скобках ({'{item}'}, {'{list}'}, {'{url}'}) сайт заменяет сам, их не стирайте. Пустое поле —
         текст по умолчанию (он виден в поле серым).
       </p>
-      <div className="space-y-2">
-        <p className="text-sm font-medium text-primary">Что добавлять в сообщение</p>
-        <Switch label="Подарки" checked={giftsOn} onChange={toggle('gifts')} />
-        <div className="pl-6">
-          <Switch
-            label="Лампочки в перечне подарков"
-            checked={giftsOn && bulbsOn}
-            disabled={!giftsOn}
-            onChange={toggle('bulbs')}
-          />
-        </div>
-        <Switch
-          label="Добавлять в сообщение ссылку на товар"
-          checked={linkOn}
-          onChange={toggle('link')}
-        />
-      </div>
-      {!linkOn && (
+      <Switch label="Заготовленное сообщение" checked={prefillOn} onChange={toggle('prefill')} />
+      {!prefillOn && (
         <p className="text-xs leading-relaxed text-primary/75">
-          Без ссылки сообщение не указывает, какой именно товар выбран: тип и размер совпадают у
-          многих товаров, и фото в чате не покажется.
+          Кнопка откроет пустой чат с магазином: клиент пишет сам. Из чата не будет видно, с какого
+          товара он пришёл.
         </p>
       )}
-      {LANGS.map(([lang, name]) => (
-        <div key={lang} className="space-y-4">
-          <h4 className="text-sm font-medium text-primary">{name}</h4>
-          <div>
-            <TextArea
-              label="1. Приветствие"
-              value={value(lang, MESSAGE)}
-              placeholder={translations[lang][MESSAGE]}
-              onChange={(v) => set(lang, MESSAGE, v)}
+      {prefillOn && (
+        <>
+          <div className="space-y-2">
+            <p className="text-sm font-medium text-primary">Что добавлять в сообщение</p>
+            <Switch label="Подарки" checked={giftsOn} onChange={toggle('gifts')} />
+            <div className="pl-6">
+              <Switch
+                label="Лампочки в перечне подарков"
+                checked={giftsOn && bulbsOn}
+                disabled={!giftsOn}
+                onChange={toggle('bulbs')}
+              />
+            </div>
+            <Switch
+              label="Добавлять в сообщение ссылку на товар"
+              checked={linkOn}
+              onChange={toggle('link')}
             />
-            <Hint>
-              Первая строка сообщения. <b>{'{item}'}</b> заменяется на тип и размер товара, например
-              «Tocador 100 × 40 × 80 cm». Пример: {EXAMPLES[lang].message}
-            </Hint>
           </div>
-          {giftsOn && (
-            <div className="grid gap-4 sm:grid-cols-2">
+          {!linkOn && (
+            <p className="text-xs leading-relaxed text-primary/75">
+              Без ссылки сообщение не указывает, какой именно товар выбран: тип и размер совпадают у
+              многих товаров, и фото в чате не покажется.
+            </p>
+          )}
+          {LANGS.map(([lang, name]) => (
+            <div key={lang} className="space-y-4">
+              <h4 className="text-sm font-medium text-primary">{name}</h4>
               <div>
-                <Field
-                  label="2. Подарки"
-                  value={value(lang, GIFTS)}
-                  placeholder={translations[lang][GIFTS]}
-                  onChange={(v) => set(lang, GIFTS, v)}
+                <TextArea
+                  label="1. Приветствие"
+                  value={value(lang, MESSAGE)}
+                  placeholder={translations[lang][MESSAGE]}
+                  onChange={(v) => set(lang, MESSAGE, v)}
                 />
                 <Hint>
-                  Дописывается в скобках после приветствия, только если у товара есть подарок.{' '}
-                  <b>{'{list}'}</b> заменяется на перечень, например «Estantería y bombillas LED».
+                  Первая строка сообщения. <b>{'{item}'}</b> заменяется на тип и размер товара,
+                  например «Tocador 100 × 40 × 80 cm». Пример: {EXAMPLES[lang].message}
                 </Hint>
               </div>
-              {bulbsOn && (
+              {giftsOn && (
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <div>
+                    <Field
+                      label="2. Подарки"
+                      value={value(lang, GIFTS)}
+                      placeholder={translations[lang][GIFTS]}
+                      onChange={(v) => set(lang, GIFTS, v)}
+                    />
+                    <Hint>
+                      Дописывается в скобках после приветствия, только если у товара есть подарок.{' '}
+                      <b>{'{list}'}</b> заменяется на перечень, например «Estantería y bombillas
+                      LED».
+                    </Hint>
+                  </div>
+                  {bulbsOn && (
+                    <div>
+                      <Field
+                        label="3. Название лампочек"
+                        value={value(lang, BULBS)}
+                        placeholder={translations[lang][BULBS]}
+                        onChange={(v) => set(lang, BULBS, v)}
+                      />
+                      <Hint>
+                        Как называются бесплатные лампочки в перечне подарков. Пример:{' '}
+                        {EXAMPLES[lang].bulbs}
+                      </Hint>
+                    </div>
+                  )}
+                </div>
+              )}
+              {linkOn && (
                 <div>
                   <Field
-                    label="3. Название лампочек"
-                    value={value(lang, BULBS)}
-                    placeholder={translations[lang][BULBS]}
-                    onChange={(v) => set(lang, BULBS, v)}
+                    label="4. Строка со ссылкой"
+                    value={value(lang, LINK)}
+                    placeholder={translations[lang][LINK]}
+                    onChange={(v) => set(lang, LINK, v)}
                   />
                   <Hint>
-                    Как называются бесплатные лампочки в перечне подарков. Пример:{' '}
-                    {EXAMPLES[lang].bulbs}
+                    Отдельная строка под текстом. <b>{'{url}'}</b> заменяется на адрес страницы
+                    товара. Оставьте только {'{url}'} или добавьте слова. Пример:{' '}
+                    {EXAMPLES[lang].link}
                   </Hint>
                 </div>
               )}
             </div>
-          )}
-          {linkOn && (
-            <div>
-              <Field
-                label="4. Строка со ссылкой"
-                value={value(lang, LINK)}
-                placeholder={translations[lang][LINK]}
-                onChange={(v) => set(lang, LINK, v)}
-              />
-              <Hint>
-                Отдельная строка под текстом. <b>{'{url}'}</b> заменяется на адрес страницы товара.
-                Оставьте только {'{url}'} или добавьте слова. Пример: {EXAMPLES[lang].link}
-              </Hint>
-            </div>
-          )}
-        </div>
-      ))}
+          ))}
+        </>
+      )}
     </Collapsible>
   );
 }

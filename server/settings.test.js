@@ -43,7 +43,7 @@ describe('server settings — home navigation', () => {
 
 describe('whatsappMessage', () => {
   it('keeps every part unless it is switched off', () => {
-    const all = { link: true, gifts: true, bulbs: true };
+    const all = { prefill: true, link: true, gifts: true, bulbs: true };
     expect(mergeSettings({}).whatsappMessage).toEqual(all);
     expect(mergeSettings({ whatsappMessage: { link: false } }).whatsappMessage).toEqual({
       ...all,
@@ -51,9 +51,14 @@ describe('whatsappMessage', () => {
     });
     expect(
       mergeSettings({ whatsappMessage: { gifts: false, bulbs: false } }).whatsappMessage,
-    ).toEqual({ link: true, gifts: false, bulbs: false });
+    ).toEqual({ ...all, gifts: false, bulbs: false });
+    expect(mergeSettings({ whatsappMessage: { prefill: false } }).whatsappMessage).toEqual({
+      ...all,
+      prefill: false,
+    });
     expect(
-      mergeSettings({ whatsappMessage: { link: 'no', gifts: 0, bulbs: null } }).whatsappMessage,
+      mergeSettings({ whatsappMessage: { prefill: '', link: 'no', gifts: 0, bulbs: null } })
+        .whatsappMessage,
     ).toEqual(all);
   });
 });

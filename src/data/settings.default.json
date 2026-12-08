@@ -51,6 +51,7 @@
     "contactsScroll": true
   },
   "whatsappMessage": {
+    "prefill": true,
     "link": true,
     "gifts": true,
     "bulbs": true
