@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { Link } from 'react-router-dom';
 import { isInStock, productDiscount, productImages, resolveImage } from '../../data/catalog.js';
 import { IconGift } from '../../components/Gift.jsx';
@@ -37,32 +38,94 @@ function Thumbnail({ product, size = 'h-[55px] w-11' }) {
   );
 }
 
+// The hover preview's size: 4:5 like the thumbnail, big enough to judge the
+// photo without opening it.
+const PREVIEW_W = 224;
+const PREVIEW_H = 280;
+const EDGE = 8;
+
 /**
- * The desktop row's thumbnail: it grows under the pointer (to the right, over
- * the name, so the checkbox and the drag handle stay put) and a click opens the
- * product's photos in PhotoViewer. Without a photo it is the plain placeholder.
+ * The thumbnail's big copy while the pointer is on it. It is drawn in <body>,
+ * fixed to the window, not inside the row: the list sits in an overflow-x-auto
+ * box (for narrow windows), which would cut off whatever leaves it, e.g. the
+ * last row's preview. It opens beside the thumbnail, centred on it, and is
+ * pushed back inside the window near its edges; it grows out of the thumbnail
+ * (transform + opacity only) and never takes the pointer.
+ */
+function ZoomPreview({ anchor, src }) {
+  const [shown, setShown] = useState(false);
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => setShown(true));
+    return () => cancelAnimationFrame(frame);
+  }, []);
+  const left = Math.max(EDGE, Math.min(anchor.left, window.innerWidth - PREVIEW_W - EDGE));
+  const top = Math.max(
+    EDGE,
+    Math.min(anchor.top + anchor.height / 2 - PREVIEW_H / 2, window.innerHeight - PREVIEW_H - EDGE),
+  );
+  return createPortal(
+    <span
+      aria-hidden="true"
+      data-zoom-preview
+      style={{
+        left,
+        top,
+        width: PREVIEW_W,
+        height: PREVIEW_H,
+        transformOrigin: `${anchor.left - left}px ${anchor.top + anchor.height / 2 - top}px`,
+        transform: shown ? 'none' : `scale(${anchor.width / PREVIEW_W})`,
+        opacity: shown ? 1 : 0,
+      }}
+      // z-20: over the rows, under the sticky header (z-30).
+      className="pointer-events-none fixed z-20 overflow-hidden border border-primary/10 bg-surface shadow-floating transition-[transform,opacity] duration-200 ease-out motion-reduce:transition-none"
+    >
+      <img src={src} alt="" className="h-full w-full object-cover" />
+    </span>,
+    document.body,
+  );
+}
+
+/**
+ * The desktop row's thumbnail: under the pointer it shows ZoomPreview, and a
+ * click opens the product's photos in PhotoViewer. Without a photo it is the
+ * plain placeholder.
  */
 function ZoomThumbnail({ product, label }) {
   const [open, setOpen] = useState(false);
+  const [anchor, setAnchor] = useState(null);
   const photos = productImages(product);
+
+  // The preview is pinned to the window, so it must go once the list moves
+  // under it (the page or the list's own sideways scroll).
+  useEffect(() => {
+    if (!anchor) return undefined;
+    const hide = () => setAnchor(null);
+    window.addEventListener('scroll', hide, true);
+    window.addEventListener('resize', hide);
+    return () => {
+      window.removeEventListener('scroll', hide, true);
+      window.removeEventListener('resize', hide);
+    };
+  }, [anchor]);
+
   if (!photos.length) return <Thumbnail product={product} />;
   return (
     <>
       <button
         type="button"
-        onClick={() => setOpen(true)}
+        onClick={() => {
+          setAnchor(null);
+          setOpen(true);
+        }}
+        onMouseEnter={(e) => setAnchor(e.currentTarget.getBoundingClientRect())}
+        onMouseLeave={() => setAnchor(null)}
+        // No title: a tooltip would sit on top of the preview.
         aria-label={`Открыть фото ${label}`}
-        title="Открыть фото"
-        // Only the picture grows; the button keeps its small hit box, so the
-        // pointer moving on to the name or the next row lets it shrink back
-        // instead of being held by the big copy. hover:z-20 puts it over the
-        // neighbouring rows and under the sticky header (z-30).
-        className="group relative block h-[55px] w-11 cursor-zoom-in hover:z-20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+        className="block cursor-zoom-in focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
       >
-        <span className="pointer-events-none block origin-left transition-transform duration-200 ease-out group-hover:scale-[2.6] group-hover:shadow-floating motion-reduce:transition-none">
-          <Thumbnail product={product} />
-        </span>
+        <Thumbnail product={product} />
       </button>
+      {anchor && !open && <ZoomPreview anchor={anchor} src={resolveImage(photos[0], 400)} />}
       {open && (
         <PhotoViewer
           photos={photos}
