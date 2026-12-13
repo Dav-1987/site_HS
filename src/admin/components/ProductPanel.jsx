@@ -6,6 +6,7 @@ import { BTN_GHOST, BTN_PANEL_ICON } from '../ui.js';
 import { giftHint } from '../hints.js';
 import { applyUpdate } from '../update.js';
 import SidePanel from './SidePanel.jsx';
+import { PhotoZoomButton } from './PhotoZoom.jsx';
 import { Chevron, CloseIcon, ExpandIcon } from './PanelIcons.jsx';
 import Switch from './Switch.jsx';
 import VisibilitySelect, { VisibilityNote } from './VisibilitySelect.jsx';
@@ -79,17 +80,26 @@ export default function ProductPanel({
   const [tab, setTab] = useState('main');
   const titleId = useId();
   const set = (patch) => onChange((p) => ({ ...p, ...applyUpdate(patch, p) }));
-  const cover = productImages(product)[0];
+  const photos = productImages(product);
+  const cover = photos[0];
   const tabProps = { product, set, allProducts };
 
   const header = (
     <div className="px-4 py-3 sm:px-6 sm:py-4">
       <div className="flex items-start gap-4">
-        <span className="hidden h-[70px] w-14 shrink-0 overflow-hidden bg-surface sm:block">
-          {cover && (
+        {cover ? (
+          // Grows under the pointer, opens the product's photos on a click.
+          <PhotoZoomButton
+            photos={photos}
+            label={product.reference || product.name || 'товара'}
+            title={[product.reference, product.name].filter(Boolean).join(' — ')}
+            className="hidden h-[70px] w-14 shrink-0 overflow-hidden bg-surface sm:block"
+          >
             <img src={resolveImage(cover, 200)} alt="" className="h-full w-full object-cover" />
-          )}
-        </span>
+          </PhotoZoomButton>
+        ) : (
+          <span className="hidden h-[70px] w-14 shrink-0 bg-surface sm:block" />
+        )}
         <div className="min-w-0 flex-1">
           <h2 id={titleId} className="font-serif text-xl font-normal leading-tight sm:text-2xl">
             {product.name || 'Новый товар'}
@@ -150,7 +160,14 @@ export default function ProductPanel({
   );
 
   return (
-    <SidePanel sheet={sheet} labelledBy={titleId} onClose={onClose} header={header} footer={footer}>
+    <SidePanel
+      sheet={sheet}
+      labelledBy={titleId}
+      onClose={onClose}
+      header={header}
+      footer={footer}
+      closeOnOutside={!fullPage}
+    >
       <div className="flex flex-wrap items-center gap-x-6 gap-y-3 px-4 pt-4 text-sm sm:px-6">
         <Switch checked={isInStock(product)} onChange={(inStock) => set({ inStock })}>
           В наличии

@@ -1,13 +1,12 @@
-import { useEffect, useState } from 'react';
-import { createPortal } from 'react-dom';
-import { Link } from 'react-router-dom';
+import { useState } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import { isInStock, productDiscount, productImages, resolveImage } from '../../data/catalog.js';
 import { IconGift } from '../../components/Gift.jsx';
 import OverflowMenu, { MenuItem, MenuSeparator } from './OverflowMenu.jsx';
 import { VisibilityBadge, VisibilityMenuItems } from './VisibilitySelect.jsx';
 import { StockBadge, StockMenuItem } from './StockToggle.jsx';
 import Switch from './Switch.jsx';
-import PhotoViewer from './PhotoViewer.jsx';
+import { HoverZoom, PhotoZoomButton } from './PhotoZoom.jsx';
 import { openSiteLink } from '../siteLink.js';
 import { useTouchReorder } from '../useTouchReorder.js';
 
@@ -38,102 +37,22 @@ function Thumbnail({ product, size = 'h-[55px] w-11' }) {
   );
 }
 
-// The hover preview's size: 4:5 like the thumbnail, big enough to judge the
-// photo without opening it.
-const PREVIEW_W = 224;
-const PREVIEW_H = 280;
-const EDGE = 8;
-
 /**
- * The thumbnail's big copy while the pointer is on it. It is drawn in <body>,
- * fixed to the window, not inside the row: the list sits in an overflow-x-auto
- * box (for narrow windows), which would cut off whatever leaves it, e.g. the
- * last row's preview. It opens beside the thumbnail, centred on it, and is
- * pushed back inside the window near its edges; it grows out of the thumbnail
- * (transform + opacity only) and never takes the pointer.
- */
-function ZoomPreview({ anchor, src }) {
-  const [shown, setShown] = useState(false);
-  useEffect(() => {
-    const frame = requestAnimationFrame(() => setShown(true));
-    return () => cancelAnimationFrame(frame);
-  }, []);
-  const left = Math.max(EDGE, Math.min(anchor.left, window.innerWidth - PREVIEW_W - EDGE));
-  const top = Math.max(
-    EDGE,
-    Math.min(anchor.top + anchor.height / 2 - PREVIEW_H / 2, window.innerHeight - PREVIEW_H - EDGE),
-  );
-  return createPortal(
-    <span
-      aria-hidden="true"
-      data-zoom-preview
-      style={{
-        left,
-        top,
-        width: PREVIEW_W,
-        height: PREVIEW_H,
-        transformOrigin: `${anchor.left - left}px ${anchor.top + anchor.height / 2 - top}px`,
-        transform: shown ? 'none' : `scale(${anchor.width / PREVIEW_W})`,
-        opacity: shown ? 1 : 0,
-      }}
-      // z-20: over the rows, under the sticky header (z-30).
-      className="pointer-events-none fixed z-20 overflow-hidden border border-primary/10 bg-surface shadow-floating transition-[transform,opacity] duration-200 ease-out motion-reduce:transition-none"
-    >
-      <img src={src} alt="" className="h-full w-full object-cover" />
-    </span>,
-    document.body,
-  );
-}
-
-/**
- * The desktop row's thumbnail: under the pointer it shows ZoomPreview, and a
- * click opens the product's photos in PhotoViewer. Without a photo it is the
- * plain placeholder.
+ * The full row's thumbnail: grows under the pointer and opens the product's
+ * photos on a click (PhotoZoomButton). Without a photo, the plain placeholder.
  */
 function ZoomThumbnail({ product, label }) {
-  const [open, setOpen] = useState(false);
-  const [anchor, setAnchor] = useState(null);
   const photos = productImages(product);
-
-  // The preview is pinned to the window, so it must go once the list moves
-  // under it (the page or the list's own sideways scroll).
-  useEffect(() => {
-    if (!anchor) return undefined;
-    const hide = () => setAnchor(null);
-    window.addEventListener('scroll', hide, true);
-    window.addEventListener('resize', hide);
-    return () => {
-      window.removeEventListener('scroll', hide, true);
-      window.removeEventListener('resize', hide);
-    };
-  }, [anchor]);
-
   if (!photos.length) return <Thumbnail product={product} />;
   return (
-    <>
-      <button
-        type="button"
-        onClick={() => {
-          setAnchor(null);
-          setOpen(true);
-        }}
-        onMouseEnter={(e) => setAnchor(e.currentTarget.getBoundingClientRect())}
-        onMouseLeave={() => setAnchor(null)}
-        // No title: a tooltip would sit on top of the preview.
-        aria-label={`Открыть фото ${label}`}
-        className="block cursor-zoom-in focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-      >
-        <Thumbnail product={product} />
-      </button>
-      {anchor && !open && <ZoomPreview anchor={anchor} src={resolveImage(photos[0], 400)} />}
-      {open && (
-        <PhotoViewer
-          photos={photos}
-          title={[product.reference, product.name].filter(Boolean).join(' — ')}
-          onClose={() => setOpen(false)}
-        />
-      )}
-    </>
+    <PhotoZoomButton
+      photos={photos}
+      label={label}
+      title={[product.reference, product.name].filter(Boolean).join(' — ')}
+      className="block"
+    >
+      <Thumbnail product={product} />
+    </PhotoZoomButton>
   );
 }
 
@@ -234,6 +153,7 @@ function ProductRow({
   touch,
 }) {
   const { product, category } = row;
+  const location = useLocation();
   const label = product.reference || product.name || 'без названия';
   const name = product.name || <span className="text-primary/75">Новый товар</span>;
   const set = (patch) => onUpdate((p) => ({ ...p, ...patch }));
@@ -272,13 +192,21 @@ function ProductRow({
       <li className="border-b border-primary/10">
         <Link
           to={href}
-          state={{ fromList: true }}
+          // Another product beside the open one takes its place in history, as
+          // the panel's ↑ ↓ do: closing (✕ or a click beside the panel) is one
+          // step back, so it must lead to the list, not to the product before.
+          replace
+          state={location.state}
           aria-current={active ? 'true' : undefined}
           className={`flex min-h-16 items-center gap-3 px-3 py-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent ${
             active ? 'bg-accent/20' : 'hover:bg-surface'
           }`}
         >
-          <Thumbnail product={product} size="h-[45px] w-9" />
+          {/* Grows under the pointer; the click stays the row's: it opens
+              the product. */}
+          <HoverZoom photo={productImages(product)[0]} className="shrink-0">
+            <Thumbnail product={product} size="h-[45px] w-9" />
+          </HoverZoom>
           <span className="min-w-0 flex-1">
             <span className={`block truncate ${active ? 'font-semibold' : 'font-medium'}`}>
               {name}
