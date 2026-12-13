@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { act, render, screen, fireEvent, within } from '@testing-library/react';
+import { act, cleanup, render, screen, fireEvent, within } from '@testing-library/react';
 import { MemoryRouter, useLocation } from 'react-router-dom';
 import { productGift } from '../../data/catalog.js';
 import { productSiteLink } from '../siteLink.js';
@@ -400,5 +400,77 @@ describe('ProductList — phone', () => {
     openMenu();
     fireEvent.click(screen.getByRole('menuitem', { name: /Нет в наличии/ }));
     expect(updatedWith(onUpdate).inStock).toBe(false);
+  });
+});
+
+describe('ProductList — photo viewer', () => {
+  const twoPhotos = () =>
+    catalog({
+      products: [
+        tocador({
+          media: [
+            { type: 'video', src: '/uploads/clip.mp4' },
+            { type: 'image', src: '/uploads/cover.jpg' },
+            { type: 'image', src: '/uploads/side.jpg' },
+          ],
+        }),
+      ],
+    });
+  const shownPhoto = () => within(screen.getByRole('dialog')).getByRole('img').getAttribute('src');
+
+  it('opens the product photos from the thumbnail, cover first, without opening the product', () => {
+    renderList({ categories: twoPhotos() });
+    expect(screen.queryByRole('dialog')).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Открыть фото M-05' }));
+    expect(screen.getByRole('dialog', { name: 'Фото: M-05 — Tocador Aria' })).toBeTruthy();
+    expect(shownPhoto()).toBe('/uploads/cover_1600.webp');
+    expect(screen.getByText('1 / 2')).toBeTruthy();
+    expect(location.search).toBe('');
+  });
+
+  it('goes through the photos with the arrows and the keyboard, round the end', () => {
+    renderList({ categories: twoPhotos() });
+    fireEvent.click(screen.getByRole('button', { name: 'Открыть фото M-05' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Следующее фото' }));
+    expect(shownPhoto()).toBe('/uploads/side_1600.webp');
+    fireEvent.keyDown(document, { key: 'ArrowRight' });
+    expect(shownPhoto()).toBe('/uploads/cover_1600.webp');
+    fireEvent.keyDown(document, { key: 'ArrowLeft' });
+    expect(shownPhoto()).toBe('/uploads/side_1600.webp');
+  });
+
+  it('closes on Esc, on ✕ and on a click beside the photo, but not on the photo', () => {
+    renderList({ categories: twoPhotos() });
+    const open = () => fireEvent.click(screen.getByRole('button', { name: 'Открыть фото M-05' }));
+
+    open();
+    fireEvent.keyDown(document, { key: 'Escape' });
+    expect(screen.queryByRole('dialog')).toBeNull();
+
+    open();
+    fireEvent.click(screen.getByRole('button', { name: 'Закрыть' }));
+    expect(screen.queryByRole('dialog')).toBeNull();
+
+    open();
+    fireEvent.click(within(screen.getByRole('dialog')).getByRole('img'));
+    expect(screen.getByRole('dialog')).toBeTruthy();
+    fireEvent.click(screen.getByRole('dialog'));
+    expect(screen.queryByRole('dialog')).toBeNull();
+  });
+
+  it('shows no arrows for a single photo, and nothing to open without one', () => {
+    renderList();
+    fireEvent.click(screen.getByRole('button', { name: 'Открыть фото M-05' }));
+    expect(screen.queryByRole('button', { name: 'Следующее фото' })).toBeNull();
+    fireEvent.keyDown(document, { key: 'Escape' });
+
+    cleanup();
+    renderList({ categories: catalog({ products: [tocador({ media: [] })] }) });
+    expect(screen.queryByRole('button', { name: /Открыть фото/ })).toBeNull();
+  });
+
+  it('keeps the phone row a link to the product: no viewer there', () => {
+    renderList({ layout: 'phone' });
+    expect(screen.queryByRole('button', { name: /Открыть фото/ })).toBeNull();
   });
 });

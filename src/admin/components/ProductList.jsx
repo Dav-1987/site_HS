@@ -6,6 +6,7 @@ import OverflowMenu, { MenuItem, MenuSeparator } from './OverflowMenu.jsx';
 import { VisibilityBadge, VisibilityMenuItems } from './VisibilitySelect.jsx';
 import { StockBadge, StockMenuItem } from './StockToggle.jsx';
 import Switch from './Switch.jsx';
+import PhotoViewer from './PhotoViewer.jsx';
 import { openSiteLink } from '../siteLink.js';
 import { useTouchReorder } from '../useTouchReorder.js';
 
@@ -33,6 +34,43 @@ function Thumbnail({ product, size = 'h-[55px] w-11' }) {
         </span>
       )}
     </span>
+  );
+}
+
+/**
+ * The desktop row's thumbnail: it grows under the pointer (to the right, over
+ * the name, so the checkbox and the drag handle stay put) and a click opens the
+ * product's photos in PhotoViewer. Without a photo it is the plain placeholder.
+ */
+function ZoomThumbnail({ product, label }) {
+  const [open, setOpen] = useState(false);
+  const photos = productImages(product);
+  if (!photos.length) return <Thumbnail product={product} />;
+  return (
+    <>
+      <button
+        type="button"
+        onClick={() => setOpen(true)}
+        aria-label={`Открыть фото ${label}`}
+        title="Открыть фото"
+        // Only the picture grows; the button keeps its small hit box, so the
+        // pointer moving on to the name or the next row lets it shrink back
+        // instead of being held by the big copy. hover:z-20 puts it over the
+        // neighbouring rows and under the sticky header (z-30).
+        className="group relative block h-[55px] w-11 cursor-zoom-in hover:z-20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+      >
+        <span className="pointer-events-none block origin-left transition-transform duration-200 ease-out group-hover:scale-[2.6] group-hover:shadow-floating motion-reduce:transition-none">
+          <Thumbnail product={product} />
+        </span>
+      </button>
+      {open && (
+        <PhotoViewer
+          photos={photos}
+          title={[product.reference, product.name].filter(Boolean).join(' — ')}
+          onClose={() => setOpen(false)}
+        />
+      )}
+    </>
   );
 }
 
@@ -272,7 +310,7 @@ function ProductRow({
       ) : (
         <span />
       )}
-      <Thumbnail product={product} />
+      <ZoomThumbnail product={product} label={label} />
       <span className="min-w-0 px-2">
         <span className="flex min-w-0 items-center gap-1">
           <Link
