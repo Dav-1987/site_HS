@@ -98,8 +98,9 @@ export default function SidePanel({
       aria-labelledby={labelledBy}
       tabIndex={-1}
       onKeyDown={(e) => {
-        // Escape belongs to an open "⋯" menu first, if there is one.
-        if (e.key === 'Escape' && !ref.current?.querySelector('[role="menu"]')) onClose();
+        // Escape belongs to an open "⋯" menu or photo window first, if any.
+        if (e.key === 'Escape' && !ref.current?.querySelector('[role="menu"], [aria-modal="true"]'))
+          onClose();
       }}
       className="fixed inset-0 z-40 flex flex-col bg-background outline-none"
     >

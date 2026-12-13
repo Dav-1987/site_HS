@@ -274,3 +274,34 @@ describe('ProductPanel — footer', () => {
     expect(onRemove).toHaveBeenCalled();
   });
 });
+
+describe('ProductPanel — header photo', () => {
+  const preview = () => document.body.querySelector('[data-zoom-preview]');
+
+  it('grows under the pointer and opens the photos on a click', () => {
+    renderPanel();
+    const thumb = screen.getByRole('button', { name: 'Открыть фото M-05' });
+    fireEvent.mouseEnter(thumb);
+    expect(preview().querySelector('img').getAttribute('src')).toBe('/uploads/cover_400.webp');
+    fireEvent.mouseLeave(thumb);
+    expect(preview()).toBeNull();
+
+    fireEvent.click(thumb);
+    expect(screen.getByRole('dialog', { name: 'Фото: M-05 — Tocador Aria' })).toBeTruthy();
+    expect(screen.getByText('1 / 2')).toBeTruthy();
+  });
+
+  it('lets Esc close the photo window, not the panel under it', () => {
+    const { onClose } = renderPanel();
+    fireEvent.click(screen.getByRole('button', { name: 'Открыть фото M-05' }));
+    const viewer = screen.getByRole('dialog', { name: /^Фото:/ });
+    fireEvent.keyDown(viewer, { key: 'Escape' });
+    expect(screen.queryByRole('dialog', { name: /^Фото:/ })).toBeNull();
+    expect(onClose).not.toHaveBeenCalled();
+  });
+
+  it('has nothing to open without a photo', () => {
+    renderPanel(product({ media: [] }));
+    expect(screen.queryByRole('button', { name: /Открыть фото/ })).toBeNull();
+  });
+});

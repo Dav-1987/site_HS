@@ -536,7 +536,13 @@ describe('ProductList — beside an open product', () => {
         <Probe />
       </MemoryRouter>,
     );
-    fireEvent.click(screen.getByRole('link', { name: /Tocador Bea/ }));
+    // The row's photo grows under the pointer; the click is still the row's.
+    const row = screen.getByRole('link', { name: /Tocador Bea/ });
+    fireEvent.mouseEnter(row.querySelector('img').closest('span[class*="shrink-0"]').parentElement);
+    expect(document.body.querySelector('[data-zoom-preview] img').getAttribute('src')).toBe(
+      '/uploads/cover_400.webp',
+    );
+    fireEvent.click(row);
     expect(location.search).toBe('?product=Tocador-M-06');
     expect(navType).toBe('REPLACE');
     expect(location.state).toEqual({ fromList: true });
