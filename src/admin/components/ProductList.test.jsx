@@ -469,6 +469,33 @@ describe('ProductList — photo viewer', () => {
     expect(screen.queryByRole('button', { name: /Открыть фото/ })).toBeNull();
   });
 
+  const preview = () => document.body.querySelector('[data-zoom-preview]');
+
+  it('shows the big preview while the pointer is on the thumbnail, outside the list', () => {
+    renderList({ categories: twoPhotos() });
+    const thumb = screen.getByRole('button', { name: 'Открыть фото M-05' });
+    expect(thumb.getAttribute('title')).toBeNull();
+    fireEvent.mouseEnter(thumb);
+    expect(preview()).toBeTruthy();
+    expect(preview().parentElement).toBe(document.body);
+    expect(preview().querySelector('img').getAttribute('src')).toBe('/uploads/cover_400.webp');
+    fireEvent.mouseLeave(thumb);
+    expect(preview()).toBeNull();
+  });
+
+  it('drops the preview on scroll and when the photos open', () => {
+    renderList({ categories: twoPhotos() });
+    const thumb = screen.getByRole('button', { name: 'Открыть фото M-05' });
+    fireEvent.mouseEnter(thumb);
+    fireEvent.scroll(window);
+    expect(preview()).toBeNull();
+
+    fireEvent.mouseEnter(thumb);
+    fireEvent.click(thumb);
+    expect(preview()).toBeNull();
+    expect(screen.getByRole('dialog')).toBeTruthy();
+  });
+
   it('keeps the phone row a link to the product: no viewer there', () => {
     renderList({ layout: 'phone' });
     expect(screen.queryByRole('button', { name: /Открыть фото/ })).toBeNull();
