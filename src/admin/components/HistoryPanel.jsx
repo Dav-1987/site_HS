@@ -37,6 +37,11 @@ export default function HistoryPanel({ onClose, onRestored }) {
   return (
     <div className="fixed inset-0 z-40 flex justify-end bg-primary/30" onClick={onClose}>
       <div
+        // A modal: a click on its backdrop closes it, not the catalog's side
+        // panel underneath (see SidePanel).
+        role="dialog"
+        aria-modal="true"
+        aria-label="История изменений"
         className="h-full w-full max-w-md overflow-y-auto bg-background p-6 shadow-floating"
         onClick={(e) => e.stopPropagation()}
       >

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { isInStock, productDiscount, productImages, resolveImage } from '../../data/catalog.js';
 import { IconGift } from '../../components/Gift.jsx';
 import OverflowMenu, { MenuItem, MenuSeparator } from './OverflowMenu.jsx';
@@ -234,6 +234,7 @@ function ProductRow({
   touch,
 }) {
   const { product, category } = row;
+  const location = useLocation();
   const label = product.reference || product.name || 'без названия';
   const name = product.name || <span className="text-primary/75">Новый товар</span>;
   const set = (patch) => onUpdate((p) => ({ ...p, ...patch }));
@@ -272,7 +273,11 @@ function ProductRow({
       <li className="border-b border-primary/10">
         <Link
           to={href}
-          state={{ fromList: true }}
+          // Another product beside the open one takes its place in history, as
+          // the panel's ↑ ↓ do: closing (✕ or a click beside the panel) is one
+          // step back, so it must lead to the list, not to the product before.
+          replace
+          state={location.state}
           aria-current={active ? 'true' : undefined}
           className={`flex min-h-16 items-center gap-3 px-3 py-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent ${
             active ? 'bg-accent/20' : 'hover:bg-surface'

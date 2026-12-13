@@ -150,7 +150,14 @@ export default function ProductPanel({
   );
 
   return (
-    <SidePanel sheet={sheet} labelledBy={titleId} onClose={onClose} header={header} footer={footer}>
+    <SidePanel
+      sheet={sheet}
+      labelledBy={titleId}
+      onClose={onClose}
+      header={header}
+      footer={footer}
+      closeOnOutside={!fullPage}
+    >
       <div className="flex flex-wrap items-center gap-x-6 gap-y-3 px-4 pt-4 text-sm sm:px-6">
         <Switch checked={isInStock(product)} onChange={(inStock) => set({ inStock })}>
           В наличии

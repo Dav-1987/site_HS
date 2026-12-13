@@ -10,9 +10,54 @@ import { useEffect, useRef } from 'react';
  * no room beside the list.
  *
  * `header` stays put, `children` scroll, `footer` stays at the bottom.
+ *
+ * The column also closes on a click on empty space outside it (`closeOnOutside`,
+ * off for the full-page view, which has no outside). Not on a click on anything
+ * that does something of its own — another row of the list opens that product,
+ * «Сохранить» saves — and not while a menu or a modal is open: that click
+ * belongs to them. Both the press and the release must be outside, so selecting
+ * text from inside the panel and letting go beside it keeps it open.
  */
-export default function SidePanel({ sheet, labelledBy, onClose, header, footer, children }) {
+const ACTIVE =
+  'a, button, input, select, textarea, label, summary, [role="button"], [role="switch"], [role="tab"], [contenteditable="true"]';
+
+export default function SidePanel({
+  sheet,
+  labelledBy,
+  onClose,
+  header,
+  footer,
+  children,
+  closeOnOutside = true,
+}) {
   const ref = useRef(null);
+  const asideRef = useRef(null);
+  const closeRef = useRef(onClose);
+  closeRef.current = onClose;
+
+  useEffect(() => {
+    if (sheet || !closeOnOutside) return undefined;
+    const isEmptyOutside = (target) =>
+      target instanceof Element &&
+      target.isConnected &&
+      !asideRef.current?.contains(target) &&
+      !target.closest(ACTIVE) &&
+      !document.querySelector('[role="menu"], [aria-modal="true"]');
+    let downOutside = false;
+    const onDown = (e) => {
+      downOutside = e.button === 0 && isEmptyOutside(e.target);
+    };
+    const onClick = (e) => {
+      if (downOutside && e.button === 0 && isEmptyOutside(e.target)) closeRef.current();
+      downOutside = false;
+    };
+    document.addEventListener('mousedown', onDown);
+    document.addEventListener('click', onClick);
+    return () => {
+      document.removeEventListener('mousedown', onDown);
+      document.removeEventListener('click', onClick);
+    };
+  }, [sheet, closeOnOutside]);
 
   useEffect(() => {
     if (!sheet) return undefined;
@@ -36,6 +81,7 @@ export default function SidePanel({ sheet, labelledBy, onClose, header, footer, 
   if (!sheet) {
     return (
       <aside
+        ref={asideRef}
         aria-labelledby={labelledBy}
         className="sticky top-24 flex max-h-[calc(100vh-7rem)] flex-col border border-primary/15 bg-background shadow-floating"
       >

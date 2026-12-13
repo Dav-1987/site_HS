@@ -1,6 +1,6 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { act, cleanup, render, screen, fireEvent, within } from '@testing-library/react';
-import { MemoryRouter, useLocation } from 'react-router-dom';
+import { MemoryRouter, useLocation, useNavigationType } from 'react-router-dom';
 import { productGift } from '../../data/catalog.js';
 import { productSiteLink } from '../siteLink.js';
 import { applyUpdate } from '../update.js';
@@ -499,5 +499,46 @@ describe('ProductList — photo viewer', () => {
   it('keeps the phone row a link to the product: no viewer there', () => {
     renderList({ layout: 'phone' });
     expect(screen.queryByRole('button', { name: /Открыть фото/ })).toBeNull();
+  });
+});
+
+describe('ProductList — beside an open product', () => {
+  it('opens another row in place of the open one, so closing leads back to the list', () => {
+    const categories = catalog({
+      products: [
+        tocador(),
+        tocador({ id: 'Tocador-M-06', reference: 'M-06', name: 'Tocador Bea' }),
+      ],
+    });
+    const [category] = categories;
+    let navType;
+    function Probe() {
+      location = useLocation();
+      navType = useNavigationType();
+      return null;
+    }
+    render(
+      <MemoryRouter
+        initialEntries={[
+          '/admin',
+          { pathname: '/admin', search: '?product=Tocador-M-05', state: { fromList: true } },
+        ]}
+      >
+        <ProductList
+          rows={category.products.map((product) => ({ product, category }))}
+          layout="split"
+          activeId="Tocador-M-05"
+          hrefFor={(id) => `?product=${id}`}
+          giftFor={() => null}
+          siteLinkFor={(product, cat) => productSiteLink(categories, product, cat)}
+          selected={new Set()}
+        />
+        <Probe />
+      </MemoryRouter>,
+    );
+    fireEvent.click(screen.getByRole('link', { name: /Tocador Bea/ }));
+    expect(location.search).toBe('?product=Tocador-M-06');
+    expect(navType).toBe('REPLACE');
+    expect(location.state).toEqual({ fromList: true });
   });
 });
