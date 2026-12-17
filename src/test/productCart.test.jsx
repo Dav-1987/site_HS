@@ -12,8 +12,12 @@ import Product from '../pages/Product.jsx';
 // layout has its own tests in OrderModal.test.jsx.
 vi.mock('../lib/useIsDesktop.js', () => ({ useIsDesktop: () => false }));
 
-const category = defaultCatalog[0];
-const product = category.products[0];
+// The first product a visitor can actually open: the owner switches whole
+// categories and single products off in /admin, and a page for one of those
+// renders nothing.
+const isPublic = (item) => (item.visibility ?? 'public') === 'public';
+const category = defaultCatalog.find((item) => isPublic(item) && item.products.some(isPublic));
+const product = category.products.find(isPublic);
 
 function renderProduct(catalog = defaultCatalog, path = `/${category.slug}/${product.id}`) {
   return render(

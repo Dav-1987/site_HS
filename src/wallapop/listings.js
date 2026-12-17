@@ -73,9 +73,14 @@ export function strikethroughText(value) {
     .join('');
 }
 
+// A product with no real discount (the gift shelf E-002 has no old price) gets
+// its price alone: "antes: 0€" above "ahora: 110€" would read as a price rise.
 export function listingPriceBlock(product) {
   const oldPrice = Number(product.oldPrice);
   const currentPrice = Number(product.price);
+  if (Number.isFinite(oldPrice) && Number.isFinite(currentPrice) && !(oldPrice > currentPrice)) {
+    return ['Precio👇', `✅ ${currentPrice}€ 🔥🔥🔥`].join('\n');
+  }
   const oldPriceText = Number.isFinite(oldPrice) ? oldPrice : compact(product.oldPrice);
   return [
     'Precio👇',
