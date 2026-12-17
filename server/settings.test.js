@@ -62,3 +62,21 @@ describe('whatsappMessage', () => {
     ).toEqual(all);
   });
 });
+
+describe('server settings — hero countdown', () => {
+  it('counts to midnight every day for settings saved before the field existed', () => {
+    expect(mergeSettings({}).countdown).toEqual({ mode: 'daily', time: '00:00', until: '' });
+  });
+
+  it('persists the mode, the daily time and the fixed date', () => {
+    const countdown = { mode: 'until', time: '20:30', until: '2026-12-24T23:59' };
+    expect(mergeSettings({ countdown }).countdown).toEqual(countdown);
+  });
+
+  it('drops values that are not a time or a date', () => {
+    const out = mergeSettings({
+      countdown: { mode: 'weekly', time: '24:00', until: 'mañana' },
+    }).countdown;
+    expect(out).toEqual({ mode: 'daily', time: '00:00', until: '' });
+  });
+});

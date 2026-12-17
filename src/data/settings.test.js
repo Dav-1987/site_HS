@@ -253,3 +253,15 @@ describe('whatsappMessage', () => {
     ).toEqual(all);
   });
 });
+
+describe('mergeSettings — hero countdown (mirror of the server)', () => {
+  it('keeps what /admin set and drops what is not a time', () => {
+    const countdown = { mode: 'until', time: '20:30', until: '2026-12-24T23:59' };
+    expect(mergeSettings({ countdown }).countdown).toEqual(countdown);
+    expect(mergeSettings({ countdown: { mode: 'x', time: '9:00', until: 1 } }).countdown).toEqual({
+      mode: 'daily',
+      time: '00:00',
+      until: '',
+    });
+  });
+});

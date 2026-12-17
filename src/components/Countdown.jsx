@@ -1,33 +1,40 @@
 import { useEffect, useId, useState } from 'react';
 import { useLanguage } from '../i18n/LanguageContext.jsx';
-import { secondsToMadridMidnight, splitCountdown } from '../data/countdown.js';
+import { useSettings } from '../settings/SettingsContext.jsx';
+import { countdownSeconds, splitCountdown } from '../data/countdown.js';
+import { sanitizeCountdown } from '../data/settings.js';
 
 /**
- * Seconds left until midnight in Madrid, ticking on each whole second. `null`
- * until the page is live: the static HTML is built hours before anyone reads
- * it, so the first render (on the server and in the browser alike) shows no
- * numbers at all — numbers there would never match, and React would throw the
- * page away to repaint it.
+ * Seconds left on the countdown set in /admin, ticking on each whole second.
+ * `null` until the page is live: the static HTML is built hours before anyone
+ * reads it, so the first render (on the server and in the browser alike) shows
+ * no numbers at all — numbers there would never match, and React would throw
+ * the page away to repaint it. At 0 (a fixed date has passed) it stops.
  */
-function useSecondsToMidnight() {
+function useCountdownSeconds({ mode, time, until }) {
   const [seconds, setSeconds] = useState(null);
   useEffect(() => {
+    const config = { mode, time, until };
     let timer;
     const tick = () => {
-      setSeconds(secondsToMadridMidnight());
+      const left = countdownSeconds(config);
+      setSeconds(left);
+      if (left <= 0) return;
       // Wake just after the next whole second, so the digits change together
       // with the clock instead of drifting a little every minute.
       timer = setTimeout(tick, 1000 - (Date.now() % 1000) + 20);
     };
     tick();
     return () => clearTimeout(timer);
-  }, []);
+  }, [mode, time, until]);
   return seconds;
 }
 
 /**
- * «¡Reserve su pedido hoy!» over hours : minutes : seconds to midnight in
- * Madrid, the same for every visitor, starting over at 00:00. A gold frame
+ * «¡Reserve su pedido hoy!» over hours : minutes : seconds to the time set in
+ * /admin on Madrid's clock (midnight unless changed), the same for every
+ * visitor: every day, starting over when it is reached, or once, until a fixed
+ * date — past it, the timer renders nothing. A gold frame
  * with cut corners, a gold tab on its top edge and a slow glint on the corner.
  * Sized in em: the place it sits in sets its font-size.
  *
@@ -36,12 +43,15 @@ function useSecondsToMidnight() {
  */
 export default function Countdown({ className = '' }) {
   const { t } = useLanguage();
-  const seconds = useSecondsToMidnight();
+  const { settings } = useSettings();
+  const seconds = useCountdownSeconds(sanitizeCountdown(settings.countdown));
   const [h, m, s] = seconds == null ? ['--', '--', '--'] : splitCountdown(seconds);
   // Both home heroes are always in the page, so each frame needs its own id.
   const uid = useId().replace(/[^\w-]/g, '');
   const gold = `countdown-gold-${uid}`;
   const label = t('hero.countdown');
+
+  if (seconds === 0) return null;
 
   return (
     <div className={`countdown ${className}`} role="timer" aria-label={label}>

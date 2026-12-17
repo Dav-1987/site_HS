@@ -93,7 +93,7 @@ function Hero({ offstage = false }) {
             </div>
           )}
           {settings.blocks?.heroCountdown !== false && (
-            <div className="mt-[clamp(1.25rem,4vh,2.5rem)] flex justify-center">
+            <div className="mt-[clamp(1.25rem,4vh,2.5rem)] flex justify-center empty:hidden">
               <Countdown className="hero-countdown" />
             </div>
           )}
