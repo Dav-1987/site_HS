@@ -232,6 +232,30 @@ export function sanitizeMusic(m) {
   };
 }
 
+/**
+ * The hero countdown (see src/data/countdown.js). Its on/off switch is the
+ * `heroCountdown` block; this is where it counts to, on Madrid's clock:
+ * `daily` — every day until `time` ("HH:MM", 00:00 = midnight); `until` — once,
+ * until `until` ("YYYY-MM-DDTHH:MM"), after which the timer leaves the page.
+ * Mirror of sanitizeCountdown in server/settings.js.
+ */
+export function sanitizeCountdown(c) {
+  const def = defaultSettings.countdown || {};
+  const time = /^([01]\d|2[0-3]):[0-5]\d$/;
+  const dateTime = /^\d{4}-\d{2}-\d{2}T([01]\d|2[0-3]):[0-5]\d$/;
+  const pick = (v, re, fb) => (typeof v === 'string' && re.test(v.trim()) ? v.trim() : fb);
+  return {
+    mode:
+      c?.mode === 'until' || c?.mode === 'daily'
+        ? c.mode
+        : def.mode === 'until'
+          ? 'until'
+          : 'daily',
+    time: pick(c?.time, time, pick(def.time, time, '00:00')),
+    until: c?.until === '' ? '' : pick(c?.until, dateTime, pick(def.until, dateTime, '')),
+  };
+}
+
 function cleanUrl(value) {
   return typeof value === 'string' ? value.trim() : '';
 }
@@ -273,5 +297,6 @@ export function mergeSettings(input) {
     seo: sanitizeSeo(input?.seo),
     blocks: sanitizeBlocks(input?.blocks),
     music: sanitizeMusic(input?.music),
+    countdown: sanitizeCountdown(input?.countdown),
   };
 }

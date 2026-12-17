@@ -102,5 +102,10 @@
     "src": "/uploads/392d5dc27448805073f30336dfe1a03a.mp3",
     "volume": 40,
     "loop": true
+  },
+  "countdown": {
+    "mode": "daily",
+    "time": "00:00",
+    "until": ""
   }
 }

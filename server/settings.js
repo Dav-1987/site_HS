@@ -168,6 +168,26 @@ function sanitizeMusic(m) {
   };
 }
 
+// The hero countdown's target. Mirrors sanitizeCountdown in
+// src/data/settings.js — the two must agree, or a field the admin sends is
+// silently dropped on save.
+function sanitizeCountdown(c) {
+  const def = defaultSettings.countdown || {};
+  const time = /^([01]\d|2[0-3]):[0-5]\d$/;
+  const dateTime = /^\d{4}-\d{2}-\d{2}T([01]\d|2[0-3]):[0-5]\d$/;
+  const pick = (v, re, fb) => (typeof v === 'string' && re.test(v.trim()) ? v.trim() : fb);
+  return {
+    mode:
+      c?.mode === 'until' || c?.mode === 'daily'
+        ? c.mode
+        : def.mode === 'until'
+          ? 'until'
+          : 'daily',
+    time: pick(c?.time, time, pick(def.time, time, '00:00')),
+    until: c?.until === '' ? '' : pick(c?.until, dateTime, pick(def.until, dateTime, '')),
+  };
+}
+
 function cleanUrl(value) {
   return typeof value === 'string' ? value.trim() : '';
 }
@@ -209,6 +229,7 @@ export function mergeSettings(input) {
     seo: sanitizeSeo(input?.seo),
     blocks: sanitizeBlocks(input?.blocks),
     music: sanitizeMusic(input?.music),
+    countdown: sanitizeCountdown(input?.countdown),
   };
 }
 

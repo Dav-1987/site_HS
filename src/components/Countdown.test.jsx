@@ -66,4 +66,20 @@ describe('Countdown', () => {
     render(ui('/', { texts: { es: { 'hero.countdown': '¡Solo hoy!' } } }));
     expect(screen.getByRole('timer', { name: '¡Solo hoy!' }).textContent).toContain('¡Solo hoy!');
   });
+
+  it('counts to the hour set in /admin instead of midnight', () => {
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'Date'] });
+    vi.setSystemTime(new Date('2026-12-17T18:30:00+01:00'));
+    render(ui('/', { countdown: { mode: 'daily', time: '20:00' } }));
+    expect(digits()).toBe('01:30:00');
+  });
+
+  it('counts to a fixed date and leaves the page once it has passed', () => {
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'Date'] });
+    vi.setSystemTime(new Date('2026-12-24T23:58:59+01:00'));
+    render(ui('/', { countdown: { mode: 'until', until: '2026-12-24T23:59' } }));
+    expect(digits()).toBe('00:00:01');
+    act(() => vi.advanceTimersByTime(1020));
+    expect(screen.queryByRole('timer')).toBe(null);
+  });
 });

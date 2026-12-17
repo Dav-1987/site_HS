@@ -1,6 +1,7 @@
 import { useAdmin } from '../useAdmin.js';
 import HeroSettingsEditor from '../components/HeroSettingsEditor.jsx';
 import MusicSettingsEditor from '../components/MusicSettingsEditor.jsx';
+import CountdownSettingsEditor from '../components/CountdownSettingsEditor.jsx';
 import FeaturedCardsEditor from '../components/FeaturedCardsEditor.jsx';
 import ReviewsEditor from '../components/ReviewsEditor.jsx';
 import BlocksEditor from '../components/BlocksEditor.jsx';
@@ -39,6 +40,7 @@ export default function HomeSection() {
   return (
     <div className="space-y-4">
       <HeroSettingsEditor settings={settings} onChange={updateSettings} />
+      <CountdownSettingsEditor settings={settings} onChange={updateSettings} />
       <MusicSettingsEditor settings={settings} onChange={updateSettings} />
       <Collapsible title="Навигация на главной" summary="Кнопки «Каталог» и «Контакты»">
         <p className="text-xs leading-relaxed text-primary/75">

@@ -546,6 +546,19 @@ async function main() {
   report.push(await measure('11-nav-settings'));
   await clickByText('Навигация на главной');
 
+  await clickByText('Таймер в первом экране');
+  await page.evaluate(() =>
+    [...document.querySelectorAll('section')]
+      .find((section) =>
+        section.querySelector('h2')?.textContent.includes('Таймер в первом экране'),
+      )
+      ?.scrollIntoView({ block: 'start' }),
+  );
+  await settle(400);
+  await shot('11a-countdown');
+  report.push(await measure('11a-countdown'));
+  await clickByText('Таймер в первом экране');
+
   await clickByText('Музыка на сайте');
   await page.evaluate(() =>
     [...document.querySelectorAll('section')]
