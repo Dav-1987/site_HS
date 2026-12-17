@@ -82,12 +82,18 @@ describe('GuideEditor', () => {
 
   it('links a model by its address, in its Spanish form, never one taken off the site', async () => {
     render(<Harness initial={draft()} />);
-    const select = screen.getByRole('combobox', { name: 'Ссылка на товар' });
-    expect(within(select).queryByRole('option', { name: /T-OFF/ })).toBeNull();
+    const field = screen.getByRole('combobox', { name: 'Ссылка на товар' });
+    fireEvent.focus(field);
+    const list = screen.getByRole('listbox', { name: 'Ссылка на товар' });
+    expect(within(list).getByRole('option', { name: /Compacto/ })).toBeTruthy();
+    expect(within(list).queryByRole('option', { name: /Retirado/ })).toBeNull();
+    fireEvent.change(field, { target: { value: 'compacto' } });
     await act(async () => {
-      fireEvent.change(select, { target: { value: 'T-80' } });
+      fireEvent.click(within(list).getByRole('option', { name: /Tocador Compacto/ }));
     });
     expect(body().value).toBe('[Tocador Compacto](/tocadores/T-80)');
+    // Ready for the next link: the field is empty again, not showing this one.
+    expect(field.value).toBe('');
   });
 
   it('warns about words on delivery and assembly', () => {

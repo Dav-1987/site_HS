@@ -107,10 +107,18 @@ export function moveGuide(guides, key, dir) {
 
 /**
  * The models «Ссылка на товар» offers: every one with a page (unlisted ones
- * too — their pages open), with its section for the address.
+ * too — their pages open), with its section for the address. `reference` and
+ * `categoryName` are for the picker, which lists and searches them the way
+ * every other product picker in the admin does.
  */
 export function linkableProducts(categories) {
   return liveCatalog(categories).flatMap((c) =>
-    c.products.map((p) => ({ id: p.id, slug: c.slug, name: productFullName(p, 'es') || p.id })),
+    c.products.map((p) => ({
+      id: p.id,
+      slug: c.slug,
+      name: productFullName(p, 'es') || p.id,
+      reference: p.reference || '',
+      categoryName: c.name?.es || c.slug,
+    })),
   );
 }

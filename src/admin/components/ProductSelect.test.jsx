@@ -115,6 +115,35 @@ describe('ProductSelect', () => {
     expect(onChange).not.toHaveBeenCalled();
   });
 
+  // The «Похожие» tab is short: its field sits at the bottom of the panel, and
+  // a list opening downwards there was cut off by the panel after one row.
+  it('opens upwards near the bottom of the box it scrolls in', () => {
+    const rect = vi
+      .spyOn(HTMLElement.prototype, 'getBoundingClientRect')
+      .mockImplementation(function box() {
+        return this.dataset.box === 'panel'
+          ? { top: 0, bottom: 760, left: 0, right: 600, width: 600, height: 760 }
+          : { top: 700, bottom: 740, left: 0, right: 600, width: 600, height: 40 };
+      });
+    try {
+      render(
+        <div data-box="panel" style={{ overflowY: 'auto' }}>
+          <ProductSelect label="Что дарим" value="" onChange={() => {}} products={products} />
+        </div>,
+      );
+      fireEvent.focus(screen.getByRole('combobox', { name: 'Что дарим' }));
+      expect(screen.getByRole('listbox').className).toContain('bottom-full');
+    } finally {
+      rect.mockRestore();
+    }
+  });
+
+  it('opens downwards when there is room below', () => {
+    const field = renderSelect();
+    fireEvent.focus(field);
+    expect(screen.getByRole('listbox').className).toContain('top-full');
+  });
+
   // A gift whose product was deleted still names it by id: an empty field
   // would look like nothing had ever been chosen.
   it('names a chosen product that no longer exists', () => {

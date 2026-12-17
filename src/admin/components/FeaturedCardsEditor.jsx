@@ -2,12 +2,13 @@ import { useState } from 'react';
 import { resolveImage } from '../../data/catalog.js';
 import { featuredLayouts } from '../../data/settings.js';
 import { uploadImage, uploadVideo } from '../api.js';
-import { INPUT, LABEL, BTN_GHOST } from '../ui.js';
+import { LABEL, BTN_GHOST } from '../ui.js';
 import { productOptionLabel } from '../productLabel.js';
 import { IMAGE_SPECS, imageSpecText } from '../imageSpecs.js';
 import { updateAt } from '../update.js';
 import { countLabel } from '../plural.js';
 import Collapsible from './Collapsible.jsx';
+import ProductSelect from './ProductSelect.jsx';
 
 // A single image/video upload slot with thumbnail preview, used for a card's
 // cover (image) and its video.
@@ -188,19 +189,12 @@ export default function FeaturedCardsEditor({ value, onChange, allProducts, bloc
             </div>
 
             <div>
-              <span className={LABEL}>Товар (ссылка, название и цена)</span>
-              <select
-                className={INPUT}
+              <ProductSelect
+                label="Товар (ссылка, название и цена)"
                 value={card.productId}
-                onChange={(e) => update(i, { productId: e.target.value })}
-              >
-                <option value="">— выберите товар —</option>
-                {available.map((p) => (
-                  <option key={p.id} value={p.id}>
-                    {optionLabel(p)}
-                  </option>
-                ))}
-              </select>
+                onChange={(productId) => update(i, { productId })}
+                products={available}
+              />
               {!card.productId && (
                 <p className="mt-1 text-xs text-accent-text">
                   Без товара карточка не покажется на сайте.

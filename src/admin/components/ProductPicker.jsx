@@ -1,5 +1,6 @@
-import { INPUT, BTN_GHOST } from '../ui.js';
+import { BTN_GHOST } from '../ui.js';
 import { productOptionLabel } from '../productLabel.js';
+import ProductSelect from './ProductSelect.jsx';
 
 // Ordered multi-select over the whole catalog: pick products (by id) for the
 // "Featured" home section or a product's "related" list. Shows the chosen items
@@ -61,22 +62,16 @@ export default function ProductPicker({ value, onChange, allProducts, excludeId,
         ))}
         {ids.length === 0 && <p className="text-sm text-primary/75">{emptyHint}</p>}
       </div>
-      <select
-        className={`${INPUT} mt-2`}
+      <ProductSelect
+        label="Добавить товар"
+        hideLabel
+        className="mt-2"
         value=""
-        onChange={(e) => {
-          add(e.target.value);
-          e.target.value = '';
-        }}
+        onChange={add}
+        products={available}
+        placeholder={available.length ? '+ Добавить товар…' : 'Нет доступных товаров'}
         disabled={available.length === 0}
-      >
-        <option value="">{available.length ? '+ Добавить товар…' : 'Нет доступных товаров'}</option>
-        {available.map((p) => (
-          <option key={p.id} value={p.id}>
-            {optionLabel(p)}
-          </option>
-        ))}
-      </select>
+      />
     </div>
   );
 }
