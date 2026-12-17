@@ -29,7 +29,13 @@ describe('CountdownSettingsEditor', () => {
   it('says in the folded header what the timer counts to', () => {
     render(
       <CountdownSettingsEditor
-        settings={{ ...defaultSettings, countdown: { mode: 'daily', time: '20:00' } }}
+        // Switched on here, not taken from the defaults: those are the live
+        // settings as of the last pull, and the owner turns the timer off.
+        settings={{
+          ...defaultSettings,
+          blocks: { ...defaultSettings.blocks, heroCountdown: true },
+          countdown: { mode: 'daily', time: '20:00' },
+        }}
         onChange={() => {}}
       />,
     );

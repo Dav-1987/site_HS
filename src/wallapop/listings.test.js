@@ -18,6 +18,13 @@ import {
   vanityWallapopSize,
 } from './listings.js';
 
+// The approved descriptions below take their wording and sizes from the
+// catalog, but a price of their own: whether a product is on sale is the
+// owner's call in /admin, and a discount taken off one of the three products
+// they borrow used to fail the build on wording that had not changed.
+const withFixedPrice = (product) => ({ ...product, price: 239, oldPrice: 289 });
+const FIXED_PRICE_BLOCK = `Precio👇\n☑️ antes: ${strikethroughText('289€')}\n✅ ahora: 239€ 🔥🔥🔥`;
+
 const EXPECTED_PROMOTION_FOOTER = [
   'Ideal para:',
   '✨ Salones de belleza',
@@ -136,14 +143,14 @@ describe('Wallapop listing preparation', () => {
   // here turned every price edit into a red build (it did, on 2026-09-04).
   it('creates the approved mirror description with width before height', () => {
     const category = defaultCatalog.find((item) => item.slug === 'espejos');
-    const product = category.products.find((item) => item.reference === 'F-05');
+    const product = withFixedPrice(category.products.find((item) => item.reference === 'F-05'));
     const description = buildWallapopDescription(product, category);
 
     expect(mirrorWallapopSize(product)).toBe('80 × 180 cm');
     expect(description).toBe(
       [
         'Este espejo de diseño elegante aporta luminosidad y una mayor sensación de amplitud a cualquier estancia. Su estilo versátil combina perfectamente con muebles modernos, minimalistas o clásicos.',
-        `Precio👇\n☑️ antes: ${strikethroughText(`${product.oldPrice}€`)}\n✅ ahora: ${product.price}€ 🔥🔥🔥`,
+        FIXED_PRICE_BLOCK,
         '• Tipo: espejo de pie / de cuerpo entero\n• Medidas: 80 × 180 cm',
         '🎁 Bombillas LED de regalo',
         EXPECTED_COMPACT_PROMOTION_FOOTER,
@@ -205,14 +212,14 @@ describe('Wallapop listing preparation', () => {
 
   it('creates the approved shelf description with width, depth and height', () => {
     const category = defaultCatalog.find((item) => item.slug === 'estanterias');
-    const product = category.products.find((item) => item.reference === 'E-04');
+    const product = withFixedPrice(category.products.find((item) => item.reference === 'E-04'));
     const description = buildWallapopDescription(product, category);
 
     expect(shelfWallapopSize(product)).toBe('50 × 40 × 190 cm');
     expect(description).toBe(
       [
         'Estantería práctica y decorativa, perfecta para organizar libros, plantas, fotografías, accesorios y objetos de decoración.',
-        `Precio👇\n☑️ antes: ${strikethroughText(`${product.oldPrice}€`)}\n✅ ahora: ${product.price}€ 🔥🔥🔥`,
+        FIXED_PRICE_BLOCK,
         '• Tipo: estantería de pie\n• Medidas: 50 × 40 × 190 cm',
         '⭐ Calidad premium',
         EXPECTED_COMPACT_PROMOTION_FOOTER,
@@ -232,7 +239,7 @@ describe('Wallapop listing preparation', () => {
 
   it('creates the approved vanity description with separate product and mirror sizes', () => {
     const category = defaultCatalog.find((item) => item.slug === 'tocadores');
-    const product = category.products.find((item) => item.reference === 'L-01');
+    const product = withFixedPrice(category.products.find((item) => item.reference === 'L-01'));
     const description = buildWallapopDescription(product, category);
 
     expect(vanityWallapopSize(product)).toBe('100 × 40 × 160 cm');
@@ -240,7 +247,7 @@ describe('Wallapop listing preparation', () => {
     expect(description).toBe(
       [
         'Este elegante tocador con espejo aporta luminosidad y una mayor sensación de amplitud a cualquier estancia. Su diseño versátil combina perfectamente con interiores modernos, minimalistas o clásicos.',
-        `Precio👇\n☑️ antes: ${strikethroughText(`${product.oldPrice}€`)}\n✅ ahora: ${product.price}€ 🔥🔥🔥`,
+        FIXED_PRICE_BLOCK,
         '• Tipo: tocador de maquillaje con espejo\n• Medidas: 100 × 40 × 160 cm\n• Espejo: 100 × 80 cm',
         '🎁 Bombillas LED de regalo',
         EXPECTED_COMPACT_PROMOTION_FOOTER,
@@ -353,22 +360,32 @@ describe('Wallapop listing preparation', () => {
     }
   });
 
-  // Shelves are the one measurement still read out of the description — L-11
-  // was the only product that ever carried it, and its rewritten description
-  // no longer does. Stated with its own data so the rule survives the rewrite;
-  // if the shelves are to come back, they need a field, the way the mirror got.
-  it('adds shelf measurements for the one vanity that has them, and no other', () => {
+  // Which vanities have shelves is catalog data — L-11 was the only one until
+  // the owner filled the field in for a dozen more (2026-12-17) — so the rule
+  // is stated twice: on a vanity of its own, and over the whole catalog.
+  it('adds the shelves line to a vanity whose shelves have a size, and to no other', () => {
     const category = defaultCatalog.find((item) => item.slug === 'tocadores');
-    const withShelves = category.products.filter((product) => vanityShelvesWallapopSize(product));
+    const vanity = category.products.find(
+      (product) => listingSlug(product, category) === 'tocadores',
+    );
+    const withShelves = { ...vanity, mirrorSize: '100 x 80', shelvesSize: '20 x 80 cm' };
+    const without = {
+      ...vanity,
+      shelvesSize: '',
+      description: { es: 'Tocador con espejo.' },
+    };
 
-    expect(withShelves.map((product) => product.reference)).toEqual(['L-11']);
-    expect(vanityShelvesWallapopSize(withShelves[0])).toBe('20 × 80 cm');
-    expect(buildWallapopDescription(withShelves[0], category)).toContain(
+    expect(buildWallapopDescription(withShelves, category)).toContain(
       '• Espejo: 100 × 80 cm\n• Estanterías: 20 × 80 cm',
     );
+    expect(buildWallapopDescription(without, category)).not.toContain('• Estanterías:');
 
-    for (const product of category.products.filter((item) => item.reference !== 'L-11')) {
-      expect(buildWallapopDescription(product, category)).not.toContain('• Estanterías:');
+    for (const product of category.products) {
+      if (listingSlug(product, category) !== 'tocadores') continue;
+      const shelves = vanityShelvesWallapopSize(product);
+      const description = buildWallapopDescription(product, category);
+      if (shelves) expect(description).toContain(`• Estanterías: ${shelves}`);
+      else expect(description).not.toContain('• Estanterías:');
     }
   });
 
@@ -403,7 +420,6 @@ describe('Wallapop listing preparation', () => {
             ? EXPECTED_COMPACT_PROMOTION_FOOTER
             : EXPECTED_PROMOTION_FOOTER;
 
-        expect(Number(product.oldPrice)).toBeGreaterThan(Number(product.price));
         expect(description).toContain(listingPriceBlock(product));
         expect(description.indexOf(listingPriceBlock(product))).toBeLessThan(
           description.indexOf(detailsMarker),
@@ -411,6 +427,18 @@ describe('Wallapop listing preparation', () => {
         expect(description.endsWith(expectedFooter)).toBe(true);
       }
     }
+  });
+
+  // A product without a discount (the gift shelf E-002 has no old price; a
+  // mistyped old price can be below the new one) is not a promotion: the block
+  // used to cross out "0€" for it.
+  it('says "antes / ahora" only for a product the site shows on sale', () => {
+    expect(listingPriceBlock({ price: 239, oldPrice: 289 })).toBe(
+      `Precio👇\n☑️ antes: ${strikethroughText('289€')}\n✅ ahora: 239€ 🔥🔥🔥`,
+    );
+    expect(listingPriceBlock({ price: 110, oldPrice: 0 })).toBe('Precio👇\n✅ 110€');
+    expect(listingPriceBlock({ price: 110 })).toBe('Precio👇\n✅ 110€');
+    expect(listingPriceBlock({ price: 499, oldPrice: 68 })).toBe('Precio👇\n✅ 499€');
   });
 
   it('preserves local workflow fields while refreshing catalog fields', () => {

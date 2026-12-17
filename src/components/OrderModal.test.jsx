@@ -163,12 +163,17 @@ describe('OrderModal — WhatsApp', () => {
     vi.clearAllMocks();
   });
 
+  // The message switches as a test of the message needs them — not as the
+  // defaults have them: those are the live settings as of the last pull, and
+  // the owner turned the prepared message off in /admin (2026-12-17).
+  const MESSAGE_ON = { whatsappMessage: { prefill: true, link: true, gifts: true, bulbs: true } };
   const waLink = () => screen.getByRole('link', { name: /Reservar por WhatsApp/i });
   const message = () => decodeURIComponent(new URL(waLink().href).searchParams.get('text'));
 
   it('opens on a chat with the shop, the reservation already written', () => {
     const { container } = renderModal({
       gift: { name: 'Estantería 20 × 40 cm', shortName: 'Estantería' },
+      settings: MESSAGE_ON,
     });
     expect(container.querySelector('form')).toBeNull();
     // The catalog link in /admin carries the number; the chat needs it bare.
@@ -187,7 +192,7 @@ describe('OrderModal — WhatsApp', () => {
   });
 
   it('says the message is ready only when there is one', () => {
-    renderModal();
+    renderModal({ settings: MESSAGE_ON });
     expect(screen.getByText(/WhatsApp se abrirá con el mensaje preparado/)).toBeTruthy();
   });
 

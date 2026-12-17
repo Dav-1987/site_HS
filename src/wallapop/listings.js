@@ -1,4 +1,4 @@
-import { isInStock, productImages, productKind } from '../data/catalog.js';
+import { isInStock, productDiscount, productImages, productKind } from '../data/catalog.js';
 import { isIncludedCategory, wallapopCategoryFor } from './categories.js';
 
 export const LISTING_STATUSES = ['not_published', 'published', 'sold'];
@@ -73,14 +73,20 @@ export function strikethroughText(value) {
     .join('');
 }
 
+// «antes / ahora» only for a product the site itself shows on sale — the same
+// productDiscount() test. Without one the block used to cross out "0€" (no old
+// price, as the gift shelf E-002 has) or a smaller number than the new one (a
+// mistyped old price) and call it a promotion.
 export function listingPriceBlock(product) {
-  const oldPrice = Number(product.oldPrice);
   const currentPrice = Number(product.price);
+  const nowText = `${Number.isFinite(currentPrice) ? currentPrice : compact(product.price)}€`;
+  if (!productDiscount(product).onSale) return ['Precio👇', `✅ ${nowText}`].join('\n');
+  const oldPrice = Number(product.oldPrice);
   const oldPriceText = Number.isFinite(oldPrice) ? oldPrice : compact(product.oldPrice);
   return [
     'Precio👇',
     `☑️ antes: ${strikethroughText(`${oldPriceText}€`)}`,
-    `✅ ahora: ${Number.isFinite(currentPrice) ? currentPrice : compact(product.price)}€ 🔥🔥🔥`,
+    `✅ ahora: ${nowText} 🔥🔥🔥`,
   ].join('\n');
 }
 
