@@ -256,6 +256,23 @@ export function sanitizeCountdown(c) {
   };
 }
 
+/**
+ * The gift offer in the Christmas hero («¡Su tocador viene con regalo!» and the
+ * owner's stamp on the photo). `enabled` is the switch in /admin; `until` is
+ * "YYYY-MM-DDTHH:MM" on Madrid's clock: its date is printed in the gold frame,
+ * and past it the offer leaves the page by itself. An empty `until` means no
+ * date, no frame and no end. Mirror of sanitizeGiftPromo in server/settings.js.
+ */
+export function sanitizeGiftPromo(g) {
+  const def = defaultSettings.giftPromo || {};
+  const dateTime = /^\d{4}-\d{2}-\d{2}T([01]\d|2[0-3]):[0-5]\d$/;
+  const pick = (v, fb) => (typeof v === 'string' && dateTime.test(v.trim()) ? v.trim() : fb);
+  return {
+    enabled: typeof g?.enabled === 'boolean' ? g.enabled : def.enabled === true,
+    until: g?.until === '' ? '' : pick(g?.until, pick(def.until, '')),
+  };
+}
+
 function cleanUrl(value) {
   return typeof value === 'string' ? value.trim() : '';
 }
@@ -298,5 +315,6 @@ export function mergeSettings(input) {
     blocks: sanitizeBlocks(input?.blocks),
     music: sanitizeMusic(input?.music),
     countdown: sanitizeCountdown(input?.countdown),
+    giftPromo: sanitizeGiftPromo(input?.giftPromo),
   };
 }

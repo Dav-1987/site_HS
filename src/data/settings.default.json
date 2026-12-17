@@ -107,5 +107,9 @@
     "mode": "daily",
     "time": "00:00",
     "until": ""
+  },
+  "giftPromo": {
+    "enabled": true,
+    "until": "2026-12-20T23:59"
   }
 }

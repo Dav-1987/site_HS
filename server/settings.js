@@ -188,6 +188,19 @@ function sanitizeCountdown(c) {
   };
 }
 
+// The gift offer in the Christmas hero. Mirrors sanitizeGiftPromo in
+// src/data/settings.js — the two must agree, or a field the admin sends is
+// silently dropped on save.
+function sanitizeGiftPromo(g) {
+  const def = defaultSettings.giftPromo || {};
+  const dateTime = /^\d{4}-\d{2}-\d{2}T([01]\d|2[0-3]):[0-5]\d$/;
+  const pick = (v, fb) => (typeof v === 'string' && dateTime.test(v.trim()) ? v.trim() : fb);
+  return {
+    enabled: typeof g?.enabled === 'boolean' ? g.enabled : def.enabled === true,
+    until: g?.until === '' ? '' : pick(g?.until, pick(def.until, '')),
+  };
+}
+
 function cleanUrl(value) {
   return typeof value === 'string' ? value.trim() : '';
 }
@@ -230,6 +243,7 @@ export function mergeSettings(input) {
     blocks: sanitizeBlocks(input?.blocks),
     music: sanitizeMusic(input?.music),
     countdown: sanitizeCountdown(input?.countdown),
+    giftPromo: sanitizeGiftPromo(input?.giftPromo),
   };
 }
 

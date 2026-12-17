@@ -3,28 +3,10 @@ import Collapsible from './Collapsible.jsx';
 import Switch from './Switch.jsx';
 import { INPUT, LABEL } from '../ui.js';
 import { sanitizeCountdown } from '../../data/settings.js';
-import { countdownSeconds, parseDateTime } from '../../data/countdown.js';
+import { countdownSeconds } from '../../data/countdown.js';
+import { formatLeft, formatUntil } from '../formatUntil.js';
 
 const HINT = 'text-xs leading-relaxed text-primary/75';
-
-/** "2026-12-24T23:59" → "24.12.2026 23:59". */
-function formatUntil(until) {
-  const parts = parseDateTime(until);
-  if (!parts) return '';
-  const [y, mo, d, h, mi] = parts.map((n) => String(n).padStart(2, '0'));
-  return `${d}.${mo}.${y} ${h}:${mi}`;
-}
-
-/** 93784 → "1 д 2 ч 3 мин"; under a minute → "меньше минуты". */
-function formatLeft(seconds) {
-  const days = Math.floor(seconds / 86400);
-  const hours = Math.floor(seconds / 3600) % 24;
-  const minutes = Math.floor(seconds / 60) % 60;
-  const out = [days && `${days} д`, hours && `${hours} ч`, minutes && `${minutes} мин`].filter(
-    Boolean,
-  );
-  return out.length ? out.join(' ') : 'меньше минуты';
-}
 
 /**
  * «Таймер в первом экране»: on/off (the `heroCountdown` block) and where it

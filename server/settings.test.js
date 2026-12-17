@@ -80,3 +80,25 @@ describe('server settings — hero countdown', () => {
     expect(out).toEqual({ mode: 'daily', time: '00:00', until: '' });
   });
 });
+
+describe('server settings — gift offer in the hero', () => {
+  it('runs until 20 December for settings saved before the field existed', () => {
+    expect(mergeSettings({}).giftPromo).toEqual({ enabled: true, until: '2026-12-20T23:59' });
+  });
+
+  it('persists the switch and the end date, an empty date included', () => {
+    const giftPromo = { enabled: false, until: '2026-12-24T23:59' };
+    expect(mergeSettings({ giftPromo }).giftPromo).toEqual(giftPromo);
+    expect(mergeSettings({ giftPromo: { enabled: true, until: '' } }).giftPromo).toEqual({
+      enabled: true,
+      until: '',
+    });
+  });
+
+  it('drops values that are not a switch or a date', () => {
+    expect(mergeSettings({ giftPromo: { enabled: 1, until: 'mañana' } }).giftPromo).toEqual({
+      enabled: true,
+      until: '2026-12-20T23:59',
+    });
+  });
+});
