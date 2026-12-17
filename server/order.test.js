@@ -135,6 +135,26 @@ describe('resolveOrderProduct', () => {
     expect(resolveOrderProduct(two, 'p1').giftName).toBe('2 × Estantería 60 × 180 cm');
   });
 
+  // Акция из первого экрана: её зеркало едет вместе с собственным подарком
+  // товара, и в заявке должны быть оба — иначе владелец не положит зеркало.
+  it('names the hero offer piece too, while it runs', () => {
+    const cats = [
+      { ...catalog[0], gift: { source: 'catalog', productId: 'p2', qty: 2 } },
+      {
+        slug: 'estanterias',
+        products: [
+          { id: 'p2', name: 'Estantería | de pared', subtitle: '60 × 180 cm', price: 89 },
+          { id: 'm1', name: 'Espejo | LED', subtitle: '60 × 80 cm', price: 199 },
+        ],
+      },
+    ];
+    const promo = { enabled: true, until: '', productId: 'm1', category: catalog[0].slug };
+    expect(resolveOrderProduct(cats, 'p1', promo).giftName).toBe(
+      'Espejo 60 × 80 cm y 2 × Estantería 60 × 180 cm',
+    );
+    expect(resolveOrderProduct(cats, 'p1', null).giftName).toBe('2 × Estantería 60 × 180 cm');
+  });
+
   it('names nothing when the product a rule points at is sold out', () => {
     const soldOut = [
       { ...catalog[0], gift: { source: 'catalog', productId: 'p2' } },

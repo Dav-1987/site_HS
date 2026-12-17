@@ -5,6 +5,7 @@ import { useLanguage } from '../i18n/LanguageContext.jsx';
 import { LANGUAGES } from '../i18n/translations.js';
 import { useCatalog } from '../catalog/CatalogContext.jsx';
 import { categoryHasGift } from '../data/catalog.js';
+import { useActiveGiftPromo } from './useActiveGiftPromo.js';
 import { IconGift } from './Gift.jsx';
 import { useSettings } from '../settings/SettingsContext.jsx';
 import { stripLangPrefix, withLang } from '../i18n/routing.js';
@@ -51,16 +52,17 @@ function LangToggle({ className = '' }) {
 export default function Header({ promo = false }) {
   const { lang, t } = useLanguage();
   const { categories, allCategories, homeCatalogProducts } = useCatalog();
+  const giftPromo = useActiveGiftPromo();
   // Worked out once per catalog rather than per menu row: both menus ask the
   // same question about the same five collections, and the answer walks the
   // products of any collection without a rule of its own.
   const giftedSlugs = useMemo(() => {
     const out = new Set();
     for (const c of categories) {
-      if (categoryHasGift(allCategories, c)) out.add(c.slug);
+      if (categoryHasGift(allCategories, c, giftPromo)) out.add(c.slug);
     }
     return out;
-  }, [categories, allCategories]);
+  }, [categories, allCategories, giftPromo]);
   // Выключенный в /admin раздел отзывов пропадает и из меню — иначе ссылка
   // вела бы на 404, который сама же страница и отдаёт.
   const { settings } = useSettings();

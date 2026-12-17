@@ -67,6 +67,9 @@ export const translations = {
     'navidad.gift.untilEnd': '!',
     'navidad.gift.hurry': '¡No se quede sin su regalo!',
     'navidad.gift.stampAlt': 'Espejo de regalo',
+    // The chip on a catalog tile while the offer runs, in place of
+    // product.giftBadge (see GiftBadge).
+    'navidad.gift.badge': '+ Espejo de regalo',
     'navidad.gifts.title.1': 'REGALOS QUE ILUMINAN',
     'navidad.gifts.title.2': 'ESTA NAVIDAD',
     'navidad.gifts.text':
@@ -381,6 +384,7 @@ export const translations = {
     'navidad.gift.untilEnd': '!',
     'navidad.gift.hurry': "Don't miss out on your free gift!",
     'navidad.gift.stampAlt': 'Mirror as a gift',
+    'navidad.gift.badge': '+ Free mirror',
     'navidad.gifts.title.1': 'GIFTS THAT LIGHT UP',
     'navidad.gifts.title.2': 'THIS CHRISTMAS',
     'navidad.gifts.text':

@@ -5,6 +5,7 @@ import { IconGift } from './Gift.jsx';
 import { useLanguage } from '../i18n/LanguageContext.jsx';
 import { useOptionalCatalog } from '../catalog/CatalogContext.jsx';
 import { categoryHasGift } from '../data/catalog.js';
+import { useActiveGiftPromo } from './useActiveGiftPromo.js';
 
 /** Editorial category tile used on the home + catalog pages. */
 export default function CategoryCard({ category }) {
@@ -21,7 +22,8 @@ export default function CategoryCard({ category }) {
   // foot of every category page, and a marker is not worth taking any of them
   // down over.
   const allCategories = useOptionalCatalog()?.allCategories ?? [];
-  const hasGift = categoryHasGift(allCategories, category);
+  const promo = useActiveGiftPromo();
+  const hasGift = categoryHasGift(allCategories, category, promo);
 
   const handleMouseEnter = () => videoRef.current?.play();
   const handleMouseLeave = () => {

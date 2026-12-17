@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { giftPromoDate, giftPromoLeft, giftPromoOver } from './giftPromo.js';
+import { activeGiftPromo, giftPromoDate, giftPromoLeft, giftPromoOver } from './giftPromo.js';
+import { categoryHasGift, giftedWith, productGift } from './catalog.js';
 import { sanitizeGiftPromo } from './settings.js';
 
 describe('giftPromoDate', () => {
@@ -38,21 +39,114 @@ describe('giftPromoOver / giftPromoLeft', () => {
 
 describe('sanitizeGiftPromo', () => {
   it('runs until 20 December unless /admin says otherwise', () => {
-    expect(sanitizeGiftPromo(undefined)).toEqual({ enabled: true, until: '2026-12-20T23:59' });
-  });
-
-  it('keeps what /admin set, an empty date included', () => {
-    expect(sanitizeGiftPromo({ enabled: false, until: '2026-12-24T23:59' })).toEqual({
-      enabled: false,
-      until: '2026-12-24T23:59',
-    });
-    expect(sanitizeGiftPromo({ enabled: true, until: '' })).toEqual({ enabled: true, until: '' });
-  });
-
-  it('falls back on the default for anything else', () => {
-    expect(sanitizeGiftPromo({ enabled: 'yes', until: 'mañana' })).toEqual({
+    expect(sanitizeGiftPromo(undefined)).toMatchObject({
       enabled: true,
       until: '2026-12-20T23:59',
     });
+  });
+
+  it('keeps what /admin set, an empty date included', () => {
+    expect(sanitizeGiftPromo({ enabled: false, until: '2026-12-24T23:59' })).toMatchObject({
+      enabled: false,
+      until: '2026-12-24T23:59',
+    });
+    expect(sanitizeGiftPromo({ enabled: true, until: '' })).toMatchObject({
+      enabled: true,
+      until: '',
+    });
+  });
+
+  it('falls back on the default for anything else', () => {
+    expect(sanitizeGiftPromo({ enabled: 'yes', until: 'mañana' })).toMatchObject({
+      enabled: true,
+      until: '2026-12-20T23:59',
+    });
+  });
+});
+
+describe('the gift offer added to a section', () => {
+  const mirror = {
+    id: 'Espejo-M-01',
+    name: 'Espejo | Hollywood',
+    subtitle: '60 × 80 cm',
+    price: 199,
+    image: '/m.webp',
+    visibility: 'public',
+  };
+  const shelf = {
+    id: 'E-002',
+    name: 'Estantería',
+    price: 110,
+    image: '/e.webp',
+    visibility: 'unlisted',
+  };
+  const withShelf = {
+    id: 'A-02',
+    name: 'Tocador A-02',
+    gift: { mode: 'own', source: 'catalog', productId: 'E-002', qty: 2 },
+  };
+  const giftOff = { id: 'B-01', name: 'Tocador B-01', gift: { mode: 'off' } };
+  const withMirror = {
+    id: 'A-01',
+    name: 'Tocador A-01',
+    gift: { mode: 'own', source: 'catalog', productId: 'Espejo-M-01' },
+  };
+  const tocadores = {
+    slug: 'tocadores',
+    name: { es: 'Tocadores' },
+    gift: {},
+    products: [withShelf, giftOff, withMirror, shelf],
+  };
+  const espejos = { slug: 'espejos', name: { es: 'Espejos' }, gift: {}, products: [mirror] };
+  const cats = [tocadores, espejos];
+  const promo = { enabled: true, until: '', productId: 'Espejo-M-01', category: 'tocadores' };
+
+  it('adds the piece in front of the product’s own gift, names and values together', () => {
+    const gift = productGift(cats, withShelf, tocadores, 'es', promo);
+    expect(gift.name).toBe('Espejo 60 × 80 cm y 2 × Estantería');
+    expect(gift.shortName).toBe('Espejo + 2 × Estantería');
+    expect(gift.price).toBe(199 + 220);
+    expect(gift.images).toEqual(['/m.webp', '/e.webp']);
+    expect(gift.badgeImage).toBe('/m.webp');
+    expect(gift.promo).toBe(true);
+  });
+
+  it('gives it to a product whose own gift is switched off', () => {
+    expect(productGift(cats, giftOff, tocadores, 'es', promo)?.shortName).toBe('Espejo');
+  });
+
+  it('does not give the same piece twice', () => {
+    expect(productGift(cats, withMirror, tocadores, 'es', promo)).toMatchObject({
+      shortName: 'Espejo',
+      promo: true,
+    });
+  });
+
+  it('leaves unlisted pieces, other sections, and every product once it is over', () => {
+    expect(productGift(cats, shelf, tocadores, 'es', promo)).toBeNull();
+    expect(productGift(cats, mirror, espejos, 'es', promo)).toBeNull();
+    expect(productGift(cats, giftOff, tocadores, 'es', null)).toBeNull();
+    expect(productGift(cats, withShelf, tocadores, 'es', null)?.shortName).toBe('2 × Estantería');
+  });
+
+  it('writes "and" in English', () => {
+    expect(productGift(cats, withShelf, tocadores, 'en', promo)?.name).toMatch(/ and 2 × /);
+  });
+
+  it('marks the section and says on the piece’s page what it comes with', () => {
+    expect(categoryHasGift(cats, { ...tocadores, products: [giftOff] }, promo)).toBe(true);
+    expect(categoryHasGift(cats, { ...tocadores, products: [giftOff] }, null)).toBe(false);
+    expect(giftedWith(cats, mirror, 'es', promo)).toEqual({
+      name: 'Tocadores',
+      href: '/tocadores',
+    });
+  });
+
+  it('activeGiftPromo: on and not past its end, else null', () => {
+    const now = Date.parse('2026-12-19T11:00:00Z');
+    expect(activeGiftPromo({ ...promo, until: '2026-12-20T23:59' }, now)).toBeTruthy();
+    expect(activeGiftPromo({ ...promo, until: '2026-12-18T23:59' }, now)).toBeNull();
+    expect(activeGiftPromo({ ...promo, enabled: false }, now)).toBeNull();
+    expect(activeGiftPromo(null, now)).toBeNull();
   });
 });

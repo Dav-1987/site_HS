@@ -1,6 +1,7 @@
 import { useId } from 'react';
 import Collapsible from './Collapsible.jsx';
 import Switch from './Switch.jsx';
+import ProductSelect from './ProductSelect.jsx';
 import { INPUT, LABEL } from '../ui.js';
 import { sanitizeGiftPromo } from '../../data/settings.js';
 import { giftPromoDate, giftPromoLeft } from '../../data/giftPromo.js';
@@ -13,12 +14,22 @@ const HINT = 'text-xs leading-relaxed text-primary/75';
  * on Madrid's clock (settings.giftPromo). The day of that moment is what the
  * gold frame on the site prints, and past it the offer leaves the page by
  * itself and the Christmas title comes back.
+ *
+ * While it runs, the chosen piece also comes free with every listed product of
+ * the chosen section, on top of the gift each product has of its own (see
+ * productGift) — the hero's promise kept on the product pages and in the order.
  */
-export default function GiftPromoSettingsEditor({ settings, onChange }) {
+export default function GiftPromoSettingsEditor({
+  settings,
+  onChange,
+  categories = [],
+  allProducts = [],
+}) {
   const promo = sanitizeGiftPromo(settings.giftPromo);
   const set = (patch) =>
     onChange((s) => ({ ...s, giftPromo: { ...sanitizeGiftPromo(s.giftPromo), ...patch } }));
   const untilId = useId();
+  const categoryId = useId();
 
   const untilText = formatUntil(promo.until);
   // Read once per render: the admin is never prerendered, and the line below
@@ -61,6 +72,37 @@ export default function GiftPromoSettingsEditor({ settings, onChange }) {
           className={`${INPUT} !w-60`}
         />
       </div>
+
+      <ProductSelect
+        label="Что дарим к каждому товару раздела"
+        value={promo.productId}
+        onChange={(id) => set({ productId: id || '' })}
+        products={allProducts}
+        placeholder="— без подарка, только надпись —"
+      />
+      <div>
+        <label htmlFor={categoryId} className={LABEL}>
+          Раздел
+        </label>
+        <select
+          id={categoryId}
+          value={promo.category}
+          onChange={(e) => set({ category: e.target.value })}
+          className={`${INPUT} !w-60`}
+        >
+          <option value="">— не выбран —</option>
+          {categories.map((c) => (
+            <option key={c.slug} value={c.slug}>
+              {c.name?.es || c.slug}
+            </option>
+          ))}
+        </select>
+      </div>
+      <p className={HINT}>
+        Пока акция идёт, этот подарок добавляется ко всем товарам раздела — поверх их собственного
+        подарка (полки остаются). Карточки товаров править не нужно: после окончания акции подарок
+        уйдёт сам.
+      </p>
 
       <p
         role="status"

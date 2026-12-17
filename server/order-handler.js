@@ -1,4 +1,6 @@
 import { readOrSeedCatalog } from './store.js';
+import { readSettings } from './settings.js';
+import { activeGiftPromo } from '../src/data/giftPromo.js';
 import { validateOrder, formatOrderText, resolveOrderProduct } from './order.js';
 import { telegramConfigured, emailConfigured, sendTelegram, sendOrderEmail } from './notify.js';
 import { saveOrder, markOrderTelegramSent, markOrderEmailSent } from './orders.js';
@@ -7,8 +9,22 @@ import { isShoppingBot } from './device.js';
 import { normalizePhone, normalizePostalCode, normalizeShippingCountry } from './order-data.js';
 import { SITE_NAME } from '../src/data/site.js';
 
+/**
+ * The hero's gift offer while it runs, for the order to name its piece too.
+ * A settings read that fails costs the notification that line, not the order.
+ */
+async function readActiveGiftPromo() {
+  try {
+    return activeGiftPromo((await readSettings()).giftPromo);
+  } catch (err) {
+    console.error('[order] gift offer unavailable:', err.message);
+    return null;
+  }
+}
+
 const DEFAULT_DEPENDENCIES = {
   readOrSeedCatalog,
+  readActiveGiftPromo,
   validateOrder,
   resolveOrderProduct,
   formatOrderText,
@@ -103,6 +119,7 @@ export function createOrderHandler(overrides = {}) {
       const authoritativeProduct = dependencies.resolveOrderProduct(
         await dependencies.readOrSeedCatalog(),
         req.body.productId,
+        await (dependencies.readActiveGiftPromo?.() ?? null),
       );
       if (!authoritativeProduct) return res.status(404).json({ error: 'Product not found' });
 

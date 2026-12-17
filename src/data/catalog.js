@@ -784,10 +784,64 @@ function giftSpec(product, category) {
  * many without being asked, the order notification staff pack from included.
  * The count is left out at one, which is what an offer with nothing written in
  * it means; `price` is multiplied by it, since that is what is given away.
+ *
+ * `promo` is the gift offer running in the hero (settings.giftPromo, already
+ * checked against its end date — see activeGiftPromo): while it runs, every
+ * listed product of its category comes with its piece too, on top of the gift
+ * it has of its own. Two gifts come back as one offer (see combineGifts), so
+ * every surface that shows one shows both without knowing there are two.
  */
-export function productGift(categories, product, category, lang) {
+export function productGift(categories, product, category, lang, promo = null) {
   const spec = giftSpec(product, category);
-  if (!spec) return null;
+  const own = spec ? resolveGift(categories, product, spec, lang) : null;
+  if (!inGiftPromo(product, category, promo)) return own;
+  // `promo` marks an offer the hero's piece is part of: a catalog tile names
+  // that piece rather than the product's usual gift (see GiftBadge).
+  if (spec?.productId === promo.productId && spec?.source !== 'custom') {
+    return own && { ...own, promo: true };
+  }
+  const piece = { source: 'catalog', productId: promo.productId };
+  const extra = resolveGift(categories, product, piece, lang);
+  if (!extra) return own;
+  return { ...(own ? combineGifts(extra, own, lang) : extra), promo: true };
+}
+
+/**
+ * Whether the hero offer covers this product: a listed product of the offer's
+ * category (the pieces given away themselves are unlisted), not the piece.
+ */
+function inGiftPromo(product, category, promo) {
+  if (!promo?.productId || !product || category?.slug !== promo.category) return false;
+  return isListed(product) && product.id !== promo.productId;
+}
+
+/**
+ * Two gifts as one offer: the hero's piece first (it is what the hero promises
+ * and what the mark on the photo shows), then the product's own. "Espejo … y
+ * 2 × Estantería …" — the names joined in a sentence, the photos one after the
+ * other in the dialog, the values added up.
+ */
+function combineGifts(first, second, lang) {
+  const and = lang === 'en' ? ' and ' : ' y ';
+  const price =
+    first.price != null && second.price != null
+      ? Math.round((first.price + second.price) * 100) / 100
+      : (first.price ?? second.price);
+  return {
+    name: `${first.name}${and}${second.name}`,
+    shortName: `${first.shortName} + ${second.shortName}`,
+    image: first.image || second.image,
+    images: [...new Set([...first.images, ...second.images])],
+    badgeImage: first.badgeImage || second.badgeImage,
+    size: '',
+    href: first.href,
+    qty: first.qty,
+    price,
+  };
+}
+
+/** One offer resolved for display: see productGift. */
+function resolveGift(categories, product, spec, lang) {
   const source = GIFT_SOURCES.includes(spec.source) ? spec.source : DEFAULT_GIFT_SOURCE;
 
   const qty = giftQty(spec);
@@ -896,9 +950,9 @@ export function giftImages(spec) {
  * silences an offer silences the marker too: a gift sold out, deleted, or
  * switched off on the one product that had it.
  */
-export function categoryHasGift(categories, category) {
+export function categoryHasGift(categories, category, promo = null) {
   for (const product of category?.products ?? []) {
-    if (productGift(categories, product, category, 'es')) return true;
+    if (productGift(categories, product, category, 'es', promo)) return true;
   }
   return false;
 }
@@ -920,9 +974,19 @@ export function categoryHasGift(categories, category) {
  * Only offers a visitor could actually take are counted — a sold-out or
  * unlisted piece cannot be bought to get this one.
  */
-export function giftedWith(categories, product, lang) {
+export function giftedWith(categories, product, lang, promo = null) {
   const id = product?.id;
   if (!id) return null;
+  // The hero offer gives this piece away with a whole category.
+  if (promo?.productId === id) {
+    const promoCategory = (categories ?? []).find((c) => c.slug === promo.category);
+    if (promoCategory && !isHiddenCategory(promoCategory)) {
+      return {
+        name: promoCategory.name?.[lang] || promoCategory.name?.es || promoCategory.slug,
+        href: `/${promoCategory.slug}`,
+      };
+    }
+  }
   const byCategory = new Map();
   let total = 0;
   let single = null;

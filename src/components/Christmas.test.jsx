@@ -42,7 +42,7 @@ describe('ChristmasHero', () => {
     const on = { giftPromo: { enabled: true, until: '2026-12-20T23:59' } };
     // 19 December, midday in Madrid: the offer still runs.
     beforeEach(() => {
-      vi.useFakeTimers({ toFake: ['Date', 'setTimeout', 'clearTimeout'] });
+      vi.useFakeTimers({ toFake: ['Date', 'setInterval', 'clearInterval'] });
       vi.setSystemTime(new Date('2026-12-19T11:00:00Z'));
     });
     afterEach(() => vi.useRealTimers());

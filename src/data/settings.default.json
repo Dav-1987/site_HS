@@ -110,6 +110,8 @@
   },
   "giftPromo": {
     "enabled": true,
-    "until": "2026-12-20T23:59"
+    "until": "2026-12-20T23:59",
+    "productId": "Espejo-M-01",
+    "category": "tocadores"
   }
 }

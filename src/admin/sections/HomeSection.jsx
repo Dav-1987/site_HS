@@ -41,7 +41,12 @@ export default function HomeSection() {
   return (
     <div className="space-y-4">
       <HeroSettingsEditor settings={settings} onChange={updateSettings} />
-      <GiftPromoSettingsEditor settings={settings} onChange={updateSettings} />
+      <GiftPromoSettingsEditor
+        settings={settings}
+        onChange={updateSettings}
+        categories={categories}
+        allProducts={allProducts}
+      />
       <CountdownSettingsEditor settings={settings} onChange={updateSettings} />
       <MusicSettingsEditor settings={settings} onChange={updateSettings} />
       <Collapsible title="Навигация на главной" summary="Кнопки «Каталог» и «Контакты»">

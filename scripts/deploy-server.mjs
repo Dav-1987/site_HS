@@ -29,6 +29,8 @@ const ARCHIVE = 'server-release.tgz';
 // guides.seed.json carries the articles a release brings to /admin.
 const SHARED_FILES = [
   'src/data/catalog.js',
+  'src/data/countdown.js',
+  'src/data/giftPromo.js',
   'src/data/guides.js',
   'src/data/guides.seed.json',
   'src/data/settings.default.json',
