@@ -211,6 +211,47 @@ describe('GiftEditor — сколько штук', () => {
     );
   });
 
+  it('кнопка «Убрать» очищает картинку плашки', () => {
+    const onChange = vi.fn();
+    renderEditor({ value: { ...rule, badgeImage: '/uploads/shelves.png' }, onChange });
+    fireEvent.click(screen.getByRole('button', { name: /Убрать: Картинка для плашки/ }));
+    expect(onChange).toHaveBeenCalledWith(expect.objectContaining({ badgeImage: '' }));
+  });
+
+  it('не показывает «Убрать», когда убирать нечего', () => {
+    renderEditor({ value: rule });
+    expect(screen.queryByRole('button', { name: /Убрать/ })).toBeNull();
+  });
+
+  // Случай A-01: подарок сменили с полок на зеркало, а на фото остались полки.
+  it('сбрасывает картинку плашки, когда в подарок выбран другой товар', () => {
+    const onChange = vi.fn();
+    renderEditor({
+      value: { ...rule, qty: 2, badgeImage: '/uploads/shelves.png' },
+      onChange,
+    });
+    const field = screen.getByRole('combobox', { name: 'Что дарим' });
+    fireEvent.focus(field);
+    fireEvent.change(field, { target: { value: 'tocador' } });
+    fireEvent.click(screen.getByRole('option', { name: /T-01/ }));
+    const written = onChange.mock.calls.at(-1)[0];
+    expect(written).toEqual({ ...rule, qty: 2, productId: 'Tocador-T-01' });
+    expect(written).not.toHaveProperty('badgeImage');
+  });
+
+  it('оставляет картинку, если выбран тот же товар', () => {
+    const onChange = vi.fn();
+    const value = { ...rule, badgeImage: '/uploads/shelves.png' };
+    renderEditor({ value, onChange });
+    const field = screen.getByRole('combobox', { name: 'Что дарим' });
+    fireEvent.focus(field);
+    fireEvent.change(field, { target: { value: 'estanteria' } });
+    fireEvent.click(screen.getByRole('option', { name: /E-03/ }));
+    for (const [written] of onChange.mock.calls) {
+      expect(written.badgeImage).toBe('/uploads/shelves.png');
+    }
+  });
+
   it('очищенное поле возвращает подарок к одной штуке', () => {
     const onChange = vi.fn();
     renderEditor({ value: { ...rule, qty: 3 }, onChange });
