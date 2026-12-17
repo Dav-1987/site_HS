@@ -1,7 +1,7 @@
 import { Field, Select } from './Field.jsx';
 import GiftImagesEditor from './GiftImagesEditor.jsx';
 import ImageField from './ImageField.jsx';
-import { productOptionLabel } from '../productLabel.js';
+import ProductSelect from './ProductSelect.jsx';
 import { giftChoice } from '../gift.js';
 import { giftImages } from '../../data/catalog.js';
 import { IMAGE_SPECS } from '../imageSpecs.js';
@@ -106,12 +106,7 @@ export default function GiftEditor({ value, onChange, allProducts, excludeId, fo
     return onChange({ ...gift, ...(forProduct ? { mode: 'own' } : {}), source: next });
   };
 
-  const productOptions = [
-    { value: '', label: '— выберите товар —' },
-    ...(allProducts ?? [])
-      .filter((p) => p.id !== excludeId)
-      .map((p) => ({ value: p.id, label: productOptionLabel(p) })),
-  ];
+  const giftProducts = (allProducts ?? []).filter((p) => p.id !== excludeId);
 
   return (
     <div>
@@ -124,11 +119,11 @@ export default function GiftEditor({ value, onChange, allProducts, excludeId, fo
 
       {choice === 'catalog' && (
         <div className="mt-3">
-          <Select
+          <ProductSelect
             label="Что дарим"
             value={gift.productId || ''}
             onChange={(productId) => set({ productId })}
-            options={productOptions}
+            products={giftProducts}
           />
           <p className="mt-2 text-xs leading-relaxed text-primary/75">
             Название, размеры, фото и цену сайт возьмёт у самого товара — переписывать их здесь не

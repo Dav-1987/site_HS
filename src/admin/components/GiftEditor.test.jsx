@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from 'vitest';
-import { render, screen, fireEvent } from '@testing-library/react';
+import { render, screen, fireEvent, within } from '@testing-library/react';
 import GiftEditor from './GiftEditor.jsx';
 import { applyUpdate } from '../update.js';
 
@@ -39,7 +39,21 @@ describe('GiftEditor — a product', () => {
       value: { mode: 'own', source: 'catalog', productId: 'Estanteria-E-03' },
     });
     expect(productSelect().value).toBe('catalog');
-    expect(screen.getByLabelText('Что дарим').value).toBe('Estanteria-E-03');
+    expect(screen.getByRole('combobox', { name: 'Что дарим' }).value).toBe(
+      'E-03 · Estantería · Estanterías',
+    );
+  });
+
+  it('finds the gift by typing and writes its id', () => {
+    const onChange = vi.fn();
+    renderEditor({ forProduct: true, value: { mode: 'own', source: 'catalog' }, onChange });
+    const field = screen.getByRole('combobox', { name: 'Что дарим' });
+    fireEvent.focus(field);
+    fireEvent.change(field, { target: { value: 'estanteria' } });
+    fireEvent.click(screen.getByRole('option', { name: /E-03/ }));
+    expect(onChange).toHaveBeenCalledWith(
+      expect.objectContaining({ productId: 'Estanteria-E-03' }),
+    );
   });
 
   it('marks an override as the product’s own, so it wins over the rule', () => {
@@ -69,8 +83,11 @@ describe('GiftEditor — a product', () => {
       excludeId: 'Tocador-T-01',
       value: { mode: 'own', source: 'catalog' },
     });
-    const ids = [...screen.getByLabelText('Что дарим').options].map((o) => o.value);
-    expect(ids).toEqual(['', 'Estanteria-E-03']);
+    fireEvent.focus(screen.getByRole('combobox', { name: 'Что дарим' }));
+    const rows = within(screen.getByRole('listbox', { name: 'Что дарим' }))
+      .getAllByRole('option')
+      .map((o) => o.getAttribute('aria-label'));
+    expect(rows).toEqual(['Estantería · E-03 · Estanterías']);
   });
 });
 
