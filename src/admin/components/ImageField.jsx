@@ -37,6 +37,10 @@ export default function ImageField({
   frames = [['4 / 5', 'Карточка 4:5']],
   spec,
   hint = '',
+  // Кнопка «Убрать» — для полей, где пусто тоже ответ (плашка подарка: пусто —
+  // берётся фото самого подарка). Без неё очистить поле можно было только
+  // стерев адрес руками, и об этом никто не догадывался.
+  clearable = false,
 }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
@@ -98,6 +102,17 @@ export default function ImageField({
                 disabled={busy}
               />
             </label>
+            {clearable && value && (
+              <button
+                type="button"
+                className={BTN_GHOST}
+                onClick={() => onChange('')}
+                disabled={busy}
+                aria-label={label ? `Убрать: ${label}` : 'Убрать картинку'}
+              >
+                Убрать
+              </button>
+            )}
             {error && <span className="text-xs text-danger">{error}</span>}
           </div>
           {hint && <p className="mt-2 text-xs leading-relaxed text-primary/75">{hint}</p>}

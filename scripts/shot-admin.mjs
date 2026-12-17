@@ -469,6 +469,23 @@ async function main() {
     await settle(300);
   }
 
+  // The gift's badge picture: its own photo, with «Убрать» beside the upload.
+  await page.goto(`${BASE}/admin/catalog?product=Tocador-L-22`, {
+    waitUntil: 'networkidle2',
+    timeout: 30000,
+  });
+  await settle(900);
+  await clickTab('Акции и подарок');
+  await settle(500);
+  await page.evaluate(() =>
+    [...document.querySelectorAll('label')]
+      .find((l) => l.innerText.trim() === 'Картинка для плашки на фото')
+      ?.scrollIntoView({ block: 'center' }),
+  );
+  await settle(500);
+  await shot('05b-gift-badge');
+  report.push(await measure('05b-gift-badge'));
+
   await clickByLabel('Закрыть товар');
   await settle(500);
   await page.type('input[type="search"]', 'blanco');

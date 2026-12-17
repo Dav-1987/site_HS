@@ -65,6 +65,7 @@ function BadgeImageField({ value, onChange }) {
         onChange={onChange}
         frames={[['4 / 5', 'Плашка 4:5']]}
         spec={IMAGE_SPECS.giftBadge}
+        clearable
         hint="Пусто — плашка возьмёт первое фото подарка. В окне подарка, которое она открывает, в любом случае остаются настоящие фото товара."
       />
     </div>
@@ -106,6 +107,19 @@ export default function GiftEditor({ value, onChange, allProducts, excludeId, fo
     return onChange({ ...gift, ...(forProduct ? { mode: 'own' } : {}), source: next });
   };
 
+  // Другой товар в подарок — и своя картинка плашки уходит вместе с прежним.
+  // Она снята под тот товар: у тумбы A-01 подарок сменили с двух полок на
+  // зеркало, а на фото так и остались нарисованы полки. Сравнение с тем, что
+  // лежит в подарке на момент изменения, а не с props: повторный выбор того же
+  // товара картинку не трогает.
+  const setGiftProduct = (productId) =>
+    onChange((g) => {
+      const current = g ?? {};
+      if (current.productId === productId) return current;
+      const { badgeImage: _oldBadge, ...rest } = current;
+      return { ...rest, productId };
+    });
+
   const giftProducts = (allProducts ?? []).filter((p) => p.id !== excludeId);
 
   return (
@@ -122,13 +136,14 @@ export default function GiftEditor({ value, onChange, allProducts, excludeId, fo
           <ProductSelect
             label="Что дарим"
             value={gift.productId || ''}
-            onChange={(productId) => set({ productId })}
+            onChange={setGiftProduct}
             products={giftProducts}
           />
           <p className="mt-2 text-xs leading-relaxed text-primary/75">
             Название, размеры, фото и цену сайт возьмёт у самого товара — переписывать их здесь не
-            нужно. Если подарок не продаётся отдельно, поставьте ему видимость «не в каталоге»:
-            страница останется на месте, а из списков он пропадёт.
+            нужно. Своя картинка для плашки (ниже) при смене товара сбрасывается. Если подарок не
+            продаётся отдельно, поставьте ему видимость «не в каталоге»: страница останется на
+            месте, а из списков он пропадёт.
           </p>
           <CountField value={gift.qty} onChange={(qty) => set({ qty })} />
           <BadgeImageField value={gift.badgeImage} onChange={(badgeImage) => set({ badgeImage })} />
