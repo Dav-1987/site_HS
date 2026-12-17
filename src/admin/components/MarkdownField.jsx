@@ -2,7 +2,8 @@ import { useId, useMemo, useRef, useState } from 'react';
 import { renderGuideMarkdown } from '../../guides/markdown.js';
 import { GUIDE_PROSE } from '../../guides/prose.js';
 import { uploadImage } from '../api.js';
-import { BTN_GHOST, INPUT, INPUT_BASE, LABEL } from '../ui.js';
+import { BTN_GHOST, INPUT, LABEL } from '../ui.js';
+import ProductSelect from './ProductSelect.jsx';
 
 const TOOL = `${BTN_GHOST} !px-3 normal-case tracking-normal`;
 
@@ -118,19 +119,17 @@ export default function MarkdownField({ label, value, onChange, lang, products }
             disabled={uploading}
           />
         </label>
-        <select
-          aria-label="Ссылка на товар"
-          className={`${INPUT_BASE} !w-auto max-w-full`}
+        {/* The list is as wide as the field; the field takes the rest of the
+            toolbar row so the long names in it have room. */}
+        <ProductSelect
+          label="Ссылка на товар"
+          hideLabel
+          className="min-w-[16rem] flex-1"
           value=""
-          onChange={(e) => addProduct(e.target.value)}
-        >
-          <option value="">Ссылка на товар…</option>
-          {products.map((p) => (
-            <option key={p.id} value={p.id}>
-              {p.name} ({p.id})
-            </option>
-          ))}
-        </select>
+          onChange={addProduct}
+          products={products}
+          placeholder="Ссылка на товар…"
+        />
       </div>
       {uploadError && <p className="mt-2 text-xs text-danger">{uploadError}</p>}
 

@@ -124,8 +124,9 @@ describe('linkableProducts', () => {
     const categories = [
       {
         slug: 'tocadores',
+        name: { es: 'Tocadores' },
         products: [
-          { id: 'T-1', name: 'Tocador | Hollywood' },
+          { id: 'T-1', name: 'Tocador | Hollywood', reference: 'L-01' },
           { id: 'T-2', name: 'Tocador | Oculto', visibility: 'unlisted' },
           { id: 'T-3', name: 'Tocador | Retirado', visibility: 'off' },
         ],
@@ -133,8 +134,20 @@ describe('linkableProducts', () => {
       { slug: 'viejos', visibility: 'off', products: [{ id: 'V-1', name: 'Viejo' }] },
     ];
     expect(linkableProducts(categories)).toEqual([
-      { id: 'T-1', slug: 'tocadores', name: 'Tocador Hollywood' },
-      { id: 'T-2', slug: 'tocadores', name: 'Tocador Oculto' },
+      {
+        id: 'T-1',
+        slug: 'tocadores',
+        name: 'Tocador Hollywood',
+        reference: 'L-01',
+        categoryName: 'Tocadores',
+      },
+      {
+        id: 'T-2',
+        slug: 'tocadores',
+        name: 'Tocador Oculto',
+        reference: '',
+        categoryName: 'Tocadores',
+      },
     ]);
   });
 });
