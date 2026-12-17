@@ -1,6 +1,6 @@
 import { readFileSync, statSync } from 'node:fs';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { act, render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { SettingsProvider } from '../settings/SettingsContext.jsx';
 import { LanguageProvider } from '../i18n/LanguageContext.jsx';
@@ -26,7 +26,7 @@ describe('ChristmasHero', () => {
   afterEach(() => vi.unstubAllGlobals());
 
   it('says the offer over a countdown to midnight and links nowhere', () => {
-    const { container } = renderWith({}, <ChristmasHero />);
+    const { container } = renderWith({ giftPromo: { enabled: false } }, <ChristmasHero />);
     expect(screen.getByRole('heading', { level: 1 }).textContent).toBe(
       'LOS MEJORES REGALOS PARA NAVIDAD Y REYES',
     );
@@ -38,8 +38,90 @@ describe('ChristmasHero', () => {
     expect(container.querySelector('ul')).toBeNull();
   });
 
+  describe('gift offer', () => {
+    const on = { giftPromo: { enabled: true, until: '2026-12-20T23:59' } };
+    // 19 December, midday in Madrid: the offer still runs.
+    beforeEach(() => {
+      vi.useFakeTimers({ toFake: ['Date', 'setTimeout', 'clearTimeout'] });
+      vi.setSystemTime(new Date('2026-12-19T11:00:00Z'));
+    });
+    afterEach(() => vi.useRealTimers());
+
+    it('takes the title’s place: the gift, the last day in the gold frame, a nudge', () => {
+      const { container } = renderWith(on, <ChristmasHero />);
+      expect(screen.getByRole('heading', { level: 1 }).textContent).toBe(
+        '¡SU TOCADOR VIENE CON REGALO!',
+      );
+      expect(container.querySelector('.xmas-gift-offer').textContent).toBe(
+        'Llévese GRATIS un espejo con la compra de su tocador.',
+      );
+      expect(container.querySelector('.xmas-gift-offer b').textContent).toBe('GRATIS');
+      expect(container.querySelector('.xmas-gift-rule')).not.toBeNull();
+      const until = container.querySelector('.xmas-gift-until');
+      expect(until.querySelector('.gold-frame')).not.toBeNull();
+      expect(until.querySelector('strong').textContent).toBe('20 DE DICIEMBRE!');
+      expect(until.querySelector('.sr-only').textContent).toBe('¡Solo hasta el 20 DE DICIEMBRE!');
+      expect(container.querySelector('.xmas-gift-hurry').textContent).toBe(
+        '¡No se quede sin su regalo!',
+      );
+      expect(screen.getByRole('img', { name: 'Espejo de regalo' })).toBeTruthy();
+      // The countdown waits for the offer to end.
+      expect(screen.queryByRole('timer')).toBeNull();
+    });
+
+    it('prints the day the end date falls on', () => {
+      const { container } = renderWith(
+        { giftPromo: { enabled: true, until: '2026-12-24T23:59' } },
+        <ChristmasHero />,
+      );
+      expect(container.querySelector('.xmas-gift-until strong').textContent).toBe(
+        '24 DE DICIEMBRE!',
+      );
+    });
+
+    it('runs without a frame when no end date is set', () => {
+      const { container } = renderWith(
+        { giftPromo: { enabled: true, until: '' } },
+        <ChristmasHero />,
+      );
+      expect(container.querySelector('.xmas-gift-title')).not.toBeNull();
+      expect(container.querySelector('.xmas-gift-until')).toBeNull();
+    });
+
+    it('leaves the page at the end date and gives the title back', () => {
+      const { container } = renderWith(on, <ChristmasHero />);
+      expect(container.querySelector('.xmas-gift')).not.toBeNull();
+      // 20 December 23:59 in Madrid is 22:59 UTC.
+      act(() => vi.advanceTimersByTime(new Date('2026-12-20T22:59:00Z') - Date.now()));
+      expect(container.querySelector('.xmas-gift')).toBeNull();
+      expect(container.querySelector('.xmas-gift-stamp')).toBeNull();
+      expect(screen.getByRole('heading', { level: 1 }).textContent).toBe(
+        'LOS MEJORES REGALOS PARA NAVIDAD Y REYES',
+      );
+    });
+
+    it('is not on a page opened after the end date', () => {
+      vi.setSystemTime(new Date('2026-12-21T08:00:00Z'));
+      const { container } = renderWith(on, <ChristmasHero />);
+      expect(container.querySelector('.xmas-gift')).toBeNull();
+      expect(screen.getByRole('timer')).toBeTruthy();
+    });
+
+    it('stays off when switched off in /admin', () => {
+      const { container } = renderWith(
+        { giftPromo: { enabled: false, until: '2026-12-20T23:59' } },
+        <ChristmasHero />,
+      );
+      expect(container.querySelector('.xmas-gift')).toBeNull();
+      expect(container.querySelector('.xmas-gift-stamp')).toBeNull();
+    });
+  });
+
   it('drops the countdown when it is switched off in /admin', () => {
-    renderWith({ blocks: { heroCountdown: false } }, <ChristmasHero />);
+    renderWith(
+      { blocks: { heroCountdown: false }, giftPromo: { enabled: false } },
+      <ChristmasHero />,
+    );
     expect(screen.queryByRole('timer')).toBeNull();
   });
 

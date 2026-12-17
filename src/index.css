@@ -525,7 +525,7 @@ html.black-friday .bf-hero {
   color: #fbeee2;
 }
 
-.countdown-frame {
+.gold-frame {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -533,11 +533,11 @@ html.black-friday .bf-hero {
   overflow: visible;
 }
 
-.countdown-fill {
+.gold-frame-fill {
   fill: rgb(14 30 20 / 0.55);
 }
 
-.countdown-tab {
+.gold-tab {
   position: absolute;
   z-index: 1;
   top: 0;
@@ -559,7 +559,7 @@ html.black-friday .bf-hero {
   transform: translate(-50%, -50%);
 }
 
-.countdown-tab svg {
+.gold-tab svg {
   width: 1.15em;
   height: 1.15em;
 }
@@ -593,7 +593,7 @@ html.black-friday .bf-hero {
 
 /* Light catching the gold: a soft glow with a long thin horizontal flare and a
    shorter vertical one, pulsing slowly (opacity and transform only). */
-.countdown-glint {
+.gold-frame-glint {
   position: absolute;
   z-index: 2;
   top: 0.2em;
@@ -601,10 +601,10 @@ html.black-friday .bf-hero {
   width: 0;
   height: 0;
   pointer-events: none;
-  animation: countdown-glint 3.5s ease-in-out infinite;
+  animation: gold-frame-glint 3.5s ease-in-out infinite;
 }
 
-.countdown-glint::before {
+.gold-frame-glint::before {
   content: '';
   position: absolute;
   top: -2.4em;
@@ -624,7 +624,7 @@ html.black-friday .bf-hero {
   );
 }
 
-.countdown-glint::after {
+.gold-frame-glint::after {
   content: '';
   position: absolute;
   top: -0.06em;
@@ -641,7 +641,7 @@ html.black-friday .bf-hero {
   );
 }
 
-.countdown-glint i {
+.gold-frame-glint i {
   position: absolute;
   top: -1.9em;
   left: -0.04em;
@@ -657,7 +657,7 @@ html.black-friday .bf-hero {
   );
 }
 
-@keyframes countdown-glint {
+@keyframes gold-frame-glint {
   0%,
   100% {
     opacity: 0.55;
@@ -670,7 +670,7 @@ html.black-friday .bf-hero {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .countdown-glint {
+  .gold-frame-glint {
     animation: none;
   }
 }
@@ -681,7 +681,7 @@ html.black-friday .bf-hero {
   font-size: 15px;
 }
 
-.hero-countdown .countdown-fill {
+.hero-countdown .gold-frame-fill {
   fill: #1c2a22;
 }
 
@@ -1030,7 +1030,7 @@ html.navidad .xmas-hero {
     translate: none;
   }
 
-  .xmas-hero-countdown .countdown-tab {
+  .xmas-hero-countdown .gold-tab {
     font-size: max(11px, 0.82em);
   }
 
@@ -1059,6 +1059,178 @@ html.navidad .xmas-hero {
     background:
       url('/images/navidad/hero-panel.webp') 0 0 / 100% 100% no-repeat,
       url('./assets/navidad/hero-panel-lqip.webp') 0 0 / 100% 100% no-repeat;
+  }
+}
+
+/* ─── Gift offer in the hero (settings.giftPromo, see GiftOffer) ─────────────
+   In place of the title while it runs: what comes free, a gold rule with a
+   star, the last day in the countdown's gold frame, a last nudge in italics,
+   and the owner's round stamp over the photo. It keeps to the column measured
+   for the countdown: clear of the baubles on a phone, of the branches, the
+   curve and the painted sparkles on a computer. Under the baubles (the rule,
+   the frame, the last line) it is centred on the screen, as the countdown was
+   — the shift is half the panel's padding difference, (92 − 20) / 2. */
+.xmas-hero-stage {
+  position: relative;
+}
+
+/* A background, like the hero's other pictures: a hidden hero never loads it.
+   On a phone it stands in the top left of the photo, left of the mirror. */
+.xmas-gift-stamp {
+  position: absolute;
+  z-index: 2;
+  top: 8px;
+  left: 6px;
+  width: clamp(96px, 26.7vw, 150px);
+  aspect-ratio: 1;
+  background: url('/images/navidad/gift-stamp.webp') center / contain no-repeat;
+  filter: drop-shadow(0 4px 10px rgb(60 12 16 / 0.35));
+  pointer-events: none;
+}
+
+.xmas-gift-title {
+  position: relative;
+  margin: 0;
+  font:
+    380 clamp(26px, 8.6vw, 46px) / 1.04 'Newsreader Variable',
+    Georgia,
+    serif;
+  letter-spacing: 0;
+  text-wrap: balance;
+}
+
+.xmas-gift-offer {
+  margin: 16px 0 0;
+  font:
+    300 18px/1.42 'Figtree Variable',
+    sans-serif;
+  text-wrap: balance;
+}
+
+.xmas-gift-offer b {
+  color: #e2c486;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+.xmas-gift-rule {
+  display: flex;
+  width: 13em;
+  align-items: center;
+  gap: 0.7em;
+  margin: 20px auto 0;
+  color: #c9a15e;
+  font-size: 13px;
+  translate: 36px 0;
+}
+
+.xmas-gift-rule::before,
+.xmas-gift-rule::after {
+  height: 1px;
+  flex: 1;
+  background: rgb(201 161 94 / 0.55);
+  content: '';
+}
+
+.xmas-gift-rule svg {
+  width: 1.3em;
+  height: 1.3em;
+  filter: drop-shadow(0 0 0.35em rgb(246 227 182 / 0.6));
+}
+
+/* The frame: 21.5em × 5.6em, its SVG drawn at 215×56 so the corners never
+   stretch; "¡SOLO HASTA EL" on the gold tab, the day inside. */
+.xmas-gift-until {
+  position: relative;
+  width: 21.5em;
+  height: 5.6em;
+  margin: 30px 0 0 calc(50% + 36px - 10.75em);
+  color: #fbeee2;
+  font-size: min(14px, calc((100vw - 40px) / 22.3));
+}
+
+.xmas-gift-until .gold-tab {
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.xmas-gift-until strong {
+  position: absolute;
+  inset: 0.45em 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font:
+    420 1.85em/1 'Newsreader Variable',
+    Georgia,
+    serif;
+  letter-spacing: 0.02em;
+}
+
+/* Below the baubles: across the whole panel (its right padding given back),
+   so it centres on the screen and keeps to one line on a narrow phone. */
+.xmas-gift-hurry {
+  margin: 18px -72px 0 0;
+  font:
+    italic 380 clamp(18px, 5.4vw, 21px) / 1.2 'Newsreader Variable',
+    Georgia,
+    serif;
+  text-wrap: balance;
+}
+
+@media (min-width: 1024px) {
+  /* The whole offer centred in the free green field, 5.6 cqw from the top
+     (below the sparkles painted there) and 4.6 cqw from the bottom. */
+  .xmas-hero-panel:has(.xmas-gift) {
+    justify-content: center;
+    padding: 5.6cqw 16.61cqw 4.6cqw 7cqw;
+  }
+
+  .xmas-gift {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .xmas-gift-title {
+    max-width: 34cqw;
+    font-size: 2.85cqw;
+  }
+
+  .xmas-gift-offer {
+    max-width: 30cqw;
+    margin-top: 1.2cqw;
+    font-size: 1.42cqw;
+  }
+
+  .xmas-gift-rule {
+    margin: 1.5cqw 0 0;
+    font-size: 1cqw;
+    translate: none;
+  }
+
+  .xmas-gift-until {
+    margin: 2.3cqw 0 0;
+    font-size: 1.05cqw;
+  }
+
+  .xmas-gift-until .gold-tab {
+    font-size: max(11px, 0.82em);
+  }
+
+  .xmas-gift-hurry {
+    margin: 1.4cqw 0 0;
+    font-size: 1.6cqw;
+  }
+
+  /* On the wall left of the mirror in the owner's photo: 16% into the photo
+     box, which starts at 35% of the hero (35 + 16 × 0.65). The hero keeps its
+     proportions on every computer, so the gap to the mirror does too. */
+  .xmas-gift-stamp {
+    top: 4%;
+    left: 45.4%;
+    width: 12.3cqw;
+    filter: drop-shadow(0 0.6cqw 1.2cqw rgb(60 12 16 / 0.35));
   }
 }
 
