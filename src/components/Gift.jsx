@@ -39,6 +39,18 @@ export function IconGift({ className = '' }) {
 }
 
 /**
+ * A size never breaks across lines: "20 ×" at the end of one and "80 cm" at the
+ * start of the next reads as two numbers, not one measurement. Glues the "×"
+ * to the figures either side of it, and the unit to the figure before it.
+ */
+const NBSP = ' ';
+function keepSizesTogether(text = '') {
+  return String(text)
+    .replace(/(\d)\s*×\s*(?=\d)/g, `$1${NBSP}×${NBSP}`)
+    .replace(/(\d)\s+(cm|mm|m)\b/g, `$1${NBSP}$2`);
+}
+
+/**
  * "Incluye Estantería 60 × 180 cm de regalo (valor 89 €)".
  *
  * Built from a prefix and a suffix around the name rather than one translated
@@ -86,21 +98,31 @@ export function GiftLine({ gift, onOpen, compact = false, className = '' }) {
       <span>
         {t('product.giftBefore')}{' '}
         {onOpen ? (
-          // `inline`, not a button's own inline-block: the name sits inside a
+          // A span acting as a button, not a <button>: the name sits inside a
           // sentence and has to break across lines with it, underline and all.
+          // Chrome lays a <button> out as inline-block whatever its `display`
+          // says, so a two-line name (a mirror and two shelves) turned into a
+          // centred block of its own between "Incluye" and "de regalo".
           // The accessible name stays the gift's own — the sentence is read as
           // written — and `aria-haspopup` is what says a dialog opens.
-          <button
-            type="button"
+          <span
+            role="button"
+            tabIndex={0}
             onClick={onOpen}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                onOpen();
+              }
+            }}
             aria-haspopup="dialog"
             title={t('product.giftOpen')}
-            className="inline cursor-pointer underline underline-offset-[3px] transition-opacity duration-300 hover:opacity-70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-promo"
+            className="cursor-pointer underline underline-offset-[3px] transition-opacity duration-300 hover:opacity-70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-promo"
           >
-            {gift.name}
-          </button>
+            {keepSizesTogether(gift.name)}
+          </span>
         ) : (
-          gift.name
+          keepSizesTogether(gift.name)
         )}
         {after ? ` ${after}` : ''}
         {/* The value is struck through: the number is what the piece would have
@@ -111,9 +133,12 @@ export function GiftLine({ gift, onOpen, compact = false, className = '' }) {
         {!compact && gift.price ? (
           <span className="text-secondary">
             {' '}
-            ({t('product.giftValue')}{' '}
+            ({t('product.giftValue')}
+            {NBSP}
             <span className="line-through">
-              {gift.price} {t('common.currency')}
+              {gift.price}
+              {NBSP}
+              {t('common.currency')}
             </span>
             )
           </span>

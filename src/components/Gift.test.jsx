@@ -39,16 +39,41 @@ describe('GiftLine', () => {
     const onOpen = vi.fn();
     const { container } = renderLine({ onOpen });
     expect(container.querySelector('a')).toBeNull();
-    const button = container.querySelector('button');
+    const button = screen.getByRole('button', { name: /Estantería 60\s×\s180\scm/ });
     expect(button.getAttribute('aria-haspopup')).toBe('dialog');
     fireEvent.click(button);
     expect(onOpen).toHaveBeenCalledTimes(1);
+  });
+
+  // Chrome lays a real <button> out as inline-block whatever its CSS says, so a
+  // long name became a centred block between "Incluye" and "de regalo".
+  it('keeps the name inline in the sentence, and opens from the keyboard', () => {
+    const onOpen = vi.fn();
+    const { container } = renderLine({ onOpen });
+    expect(container.querySelector('button')).toBeNull();
+    const name = screen.getByRole('button');
+    expect(name.tagName).toBe('SPAN');
+    expect(name.getAttribute('tabindex')).toBe('0');
+    fireEvent.keyDown(name, { key: 'Enter' });
+    fireEvent.keyDown(name, { key: ' ' });
+    fireEvent.keyDown(name, { key: 'a' });
+    expect(onOpen).toHaveBeenCalledTimes(2);
+  });
+
+  // "20 ×" at the end of a line and "80 cm" on the next reads as two numbers.
+  it('never breaks a size across lines', () => {
+    renderLine({ offer: { ...gift, name: 'Espejo 60 × 80 cm y 2 × Estantería 20 × 80 cm' } });
+    const text = document.body.textContent;
+    expect(text).toContain('60\u00A0×\u00A080\u00A0cm');
+    expect(text).toContain('20\u00A0×\u00A080\u00A0cm');
+    expect(text).toContain('2 × Estantería');
   });
 
   // Inside the order dialog there is nothing to open: a second dialog over the
   // one being filled in would stack two focus traps.
   it('leaves the name as plain text where nothing opens', () => {
     const { container } = renderLine();
+    expect(screen.queryByRole('button')).toBeNull();
     expect(container.querySelector('button')).toBeNull();
     expect(container.querySelector('a')).toBeNull();
     expect(screen.getByText(/Estantería 60 × 180 cm/)).toBeTruthy();
@@ -92,7 +117,7 @@ describe('GiftLine', () => {
     const onOpen = vi.fn();
     const { container } = renderLine({ offer: { ...gift, href: null, price: null }, onOpen });
     expect(container.querySelector('a')).toBeNull();
-    fireEvent.click(container.querySelector('button'));
+    fireEvent.click(screen.getByRole('button'));
     expect(onOpen).toHaveBeenCalledTimes(1);
   });
 
