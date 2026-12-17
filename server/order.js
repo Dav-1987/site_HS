@@ -63,7 +63,7 @@ export function validateOrder(body) {
  * is the source of truth for both the label shown to staff and the current
  * payable price.
  */
-export function resolveOrderProduct(categories, productId) {
+export function resolveOrderProduct(categories, productId, promo = null) {
   for (const category of categories ?? []) {
     const product = category?.products?.find((item) => item.id === productId);
     if (!product) continue;
@@ -76,8 +76,9 @@ export function resolveOrderProduct(categories, productId) {
     const slug = typeof category.slug === 'string' ? category.slug.trim() : '';
     // Подарок тоже резолвим здесь, а не берём из тела запроса: то, что поедет
     // вместе со столом, решает каталог, а не клиент. Испанский — на нём
-    // написано всё уведомление.
-    const gift = productGift(categories, product, category, 'es');
+    // написано всё уведомление. `promo` — акция из первого экрана, пока она идёт
+    // (activeGiftPromo): её подарок едет вместе с собственным подарком товара.
+    const gift = productGift(categories, product, category, 'es', promo);
     return {
       productId: product.id,
       productName: `${name}${subtitle ? ` ${subtitle}` : ''}`.trim(),

@@ -54,7 +54,7 @@ describe('GiftPromoSettingsEditor', () => {
   it('switches the offer off and on', () => {
     const { last } = setup({ enabled: true, until: '2026-12-20T23:59' });
     fireEvent.click(screen.getByRole('switch'));
-    expect(last().giftPromo).toEqual({ enabled: false, until: '2026-12-20T23:59' });
+    expect(last().giftPromo).toMatchObject({ enabled: false, until: '2026-12-20T23:59' });
   });
 
   it('moves the end date', () => {
@@ -62,12 +62,36 @@ describe('GiftPromoSettingsEditor', () => {
     fireEvent.change(screen.getByLabelText('До какого момента (время Мадрида)'), {
       target: { value: '2026-12-24T23:59' },
     });
-    expect(last().giftPromo).toEqual({ enabled: true, until: '2026-12-24T23:59' });
+    expect(last().giftPromo).toMatchObject({ enabled: true, until: '2026-12-24T23:59' });
   });
 
   it('warns once the date is behind', () => {
     setup({ enabled: true, until: '2026-12-18T23:59' });
     expect(screen.getByRole('status').textContent).toContain('уже прошло');
     expect(screen.getByRole('button', { name: /срок прошёл/ })).toBeTruthy();
+  });
+});
+
+describe('GiftPromoSettingsEditor — the piece and the section', () => {
+  it('saves the section the gift goes with', () => {
+    let saved = {
+      giftPromo: {
+        enabled: true,
+        until: '2026-12-20T23:59',
+        productId: 'Espejo-M-01',
+        category: '',
+      },
+    };
+    render(
+      <GiftPromoSettingsEditor
+        settings={saved}
+        onChange={(fn) => (saved = fn(saved))}
+        categories={[{ slug: 'tocadores', name: { es: 'Tocadores' } }]}
+        allProducts={[]}
+      />,
+    );
+    fireEvent.click(screen.getByRole('button', { name: /Акция с подарком в первом экране/ }));
+    fireEvent.change(screen.getByLabelText('Раздел'), { target: { value: 'tocadores' } });
+    expect(saved.giftPromo).toMatchObject({ productId: 'Espejo-M-01', category: 'tocadores' });
   });
 });

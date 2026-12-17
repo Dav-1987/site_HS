@@ -33,3 +33,14 @@ export function giftPromoOver(until, now = Date.now()) {
 export function giftPromoLeft(until, now = Date.now()) {
   return countdownSeconds({ mode: 'until', until }, now) * 1000;
 }
+
+/**
+ * The offer as it stands at `now`: the settings when it is switched on and its
+ * end date is not behind, null otherwise. What productGift() and friends take
+ * as their `promo`. On the page it goes through useActiveGiftPromo instead,
+ * which holds the clock back until the static page has been taken over.
+ */
+export function activeGiftPromo(promo, now = Date.now()) {
+  if (!promo?.enabled) return null;
+  return giftPromoOver(promo.until, now) ? null : promo;
+}

@@ -246,7 +246,7 @@ export function GiftBadge({ product, className = '' }) {
   // left in the string, the second line starts under the plus instead of under
   // the first letter, and the label reads as two ragged fragments rather than
   // one phrase. A label written without a leading plus is untouched.
-  const label = t('product.giftBadge');
+  const label = t(gift.promo ? 'navidad.gift.badge' : 'product.giftBadge');
   const [, lead = '', rest = label] = label.match(/^\s*(\+)\s+(.+)$/s) ?? [];
 
   return (

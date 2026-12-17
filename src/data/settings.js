@@ -261,15 +261,21 @@ export function sanitizeCountdown(c) {
  * owner's stamp on the photo). `enabled` is the switch in /admin; `until` is
  * "YYYY-MM-DDTHH:MM" on Madrid's clock: its date is printed in the gold frame,
  * and past it the offer leaves the page by itself. An empty `until` means no
- * date, no frame and no end. Mirror of sanitizeGiftPromo in server/settings.js.
+ * date, no frame and no end. `productId` — the piece given free with every
+ * listed product of the `category` (slug) while the offer runs, on top of the
+ * gift the product has of its own (see productGift); empty — none.
+ * Mirror of sanitizeGiftPromo in server/settings.js.
  */
 export function sanitizeGiftPromo(g) {
   const def = defaultSettings.giftPromo || {};
   const dateTime = /^\d{4}-\d{2}-\d{2}T([01]\d|2[0-3]):[0-5]\d$/;
   const pick = (v, fb) => (typeof v === 'string' && dateTime.test(v.trim()) ? v.trim() : fb);
+  const text = (v, fb) => (typeof v === 'string' ? v.trim().slice(0, 200) : fb);
   return {
     enabled: typeof g?.enabled === 'boolean' ? g.enabled : def.enabled === true,
     until: g?.until === '' ? '' : pick(g?.until, pick(def.until, '')),
+    productId: text(g?.productId, text(def.productId, '')),
+    category: text(g?.category, text(def.category, '')),
   };
 }
 

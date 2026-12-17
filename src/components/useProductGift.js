@@ -1,6 +1,7 @@
 import { useLanguage } from '../i18n/LanguageContext.jsx';
 import { useOptionalCatalog } from '../catalog/CatalogContext.jsx';
 import { findProduct, isInStock, productGift } from '../data/catalog.js';
+import { useActiveGiftPromo } from './useActiveGiftPromo.js';
 
 /**
  * The gift a product is currently offered with, resolved from the live catalog,
@@ -22,7 +23,8 @@ import { findProduct, isInStock, productGift } from '../data/catalog.js';
 export function useProductGift(product) {
   const { lang } = useLanguage();
   const allCategories = useOptionalCatalog()?.allCategories ?? [];
+  const promo = useActiveGiftPromo();
   const found = findProduct(allCategories, product?.id);
   if (!found || !isInStock(found.product)) return null;
-  return productGift(allCategories, found.product, found.category, lang);
+  return productGift(allCategories, found.product, found.category, lang, promo);
 }

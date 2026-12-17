@@ -38,6 +38,7 @@ import Lightbox from '../components/Lightbox.jsx';
 import ProductCarousel from '../components/ProductCarousel.jsx';
 import OrderModal from '../components/OrderModal.jsx';
 import { GiftInset, GiftLine, GiftWithNote } from '../components/Gift.jsx';
+import { useActiveGiftPromo } from '../components/useActiveGiftPromo.js';
 import GiftModal from '../components/GiftModal.jsx';
 import ExpandableText from '../components/ExpandableText.jsx';
 import NotFound from './NotFound.jsx';
@@ -186,6 +187,7 @@ export default function Product() {
   const [zoom, setZoom] = useState(false);
   const [orderOpen, setOrderOpen] = useState(false);
   const [giftOpen, setGiftOpen] = useState(false);
+  const giftPromo = useActiveGiftPromo();
   const startX = useRef(null);
   const suppressZoom = useRef(false);
 
@@ -271,8 +273,9 @@ export default function Product() {
   // is itself given away with. Resolved against `allCategories` rather than the
   // listed ones, so a gift kept out of the catalog (the usual state for a piece
   // that is not sold separately) still resolves.
-  const gift = productGift(allCategories, product, category, lang);
-  const giftedFor = giftedWith(allCategories, product, lang);
+  // The hero's gift offer adds its piece to every product of its category.
+  const gift = productGift(allCategories, product, category, lang, giftPromo);
+  const giftedFor = giftedWith(allCategories, product, lang, giftPromo);
 
   const related = computeRelated(categories, product, category, product.related);
   // The snippet, not the whole text: Google shows about 155 characters and the

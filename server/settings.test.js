@@ -83,22 +83,39 @@ describe('server settings — hero countdown', () => {
 
 describe('server settings — gift offer in the hero', () => {
   it('runs until 20 December for settings saved before the field existed', () => {
-    expect(mergeSettings({}).giftPromo).toEqual({ enabled: true, until: '2026-12-20T23:59' });
+    expect(mergeSettings({}).giftPromo).toMatchObject({ enabled: true, until: '2026-12-20T23:59' });
   });
 
   it('persists the switch and the end date, an empty date included', () => {
     const giftPromo = { enabled: false, until: '2026-12-24T23:59' };
-    expect(mergeSettings({ giftPromo }).giftPromo).toEqual(giftPromo);
-    expect(mergeSettings({ giftPromo: { enabled: true, until: '' } }).giftPromo).toEqual({
+    expect(mergeSettings({ giftPromo }).giftPromo).toMatchObject(giftPromo);
+    expect(mergeSettings({ giftPromo: { enabled: true, until: '' } }).giftPromo).toMatchObject({
       enabled: true,
       until: '',
     });
   });
 
   it('drops values that are not a switch or a date', () => {
-    expect(mergeSettings({ giftPromo: { enabled: 1, until: 'mañana' } }).giftPromo).toEqual({
+    expect(mergeSettings({ giftPromo: { enabled: 1, until: 'mañana' } }).giftPromo).toMatchObject({
       enabled: true,
       until: '2026-12-20T23:59',
     });
+  });
+});
+
+describe('server settings — the gift offer’s piece and section', () => {
+  it('keeps them, trimmed, and falls back on the default for anything else', async () => {
+    const { mergeSettings } = await import('./settings.js');
+    expect(
+      mergeSettings({ giftPromo: { productId: ' X-1 ', category: 'espejos' } }).giftPromo,
+    ).toMatchObject({
+      productId: 'X-1',
+      category: 'espejos',
+    });
+    expect(mergeSettings({ giftPromo: { productId: 5 } }).giftPromo).toMatchObject({
+      productId: 'Espejo-M-01',
+      category: 'tocadores',
+    });
+    expect(mergeSettings({ giftPromo: { productId: '' } }).giftPromo.productId).toBe('');
   });
 });

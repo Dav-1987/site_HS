@@ -1,11 +1,10 @@
 import { useLanguage } from '../i18n/LanguageContext.jsx';
 import { useSettings } from '../settings/SettingsContext.jsx';
 import { resolveImage } from '../data/catalog.js';
-import { useEffect, useState } from 'react';
 import Countdown from './Countdown.jsx';
 import GoldFrame from './GoldFrame.jsx';
-import { sanitizeGiftPromo } from '../data/settings.js';
-import { giftPromoDate, giftPromoLeft, giftPromoOver } from '../data/giftPromo.js';
+import { giftPromoDate } from '../data/giftPromo.js';
+import { useActiveGiftPromo } from './useActiveGiftPromo.js';
 
 // Рождественское оформление, вариант 7. Разметка лежит в HTML всегда, а видна
 // только под классом `navidad` на <html> (его ставит скрипт в index.html до
@@ -39,32 +38,6 @@ function heroPhotoStyle(hero) {
     '--xmas-photo': `url("${resolveImage(hero.image, 1600)}")`,
     '--xmas-photo-m': `url("${resolveImage(hero.imageMobile || hero.image, 800)}")`,
   };
-}
-
-/**
- * Whether the gift offer is on the page. The first render follows the switch
- * alone: the static page is built hours before anyone reads it, and a clock
- * check there would make it differ from the browser's first render. Once the
- * page is live, an end date already behind takes the offer away, and one still
- * ahead does so the moment it comes.
- */
-function useGiftPromoShown({ enabled, until }) {
-  const [over, setOver] = useState(false);
-  useEffect(() => {
-    if (!enabled) return undefined;
-    let timer;
-    const check = () => {
-      const done = giftPromoOver(until);
-      setOver(done);
-      // setTimeout fires at once past ~24.8 days, so wait at most that and look again.
-      if (!done && giftPromoLeft(until) > 0) {
-        timer = setTimeout(check, Math.min(giftPromoLeft(until), 2 ** 31 - 1));
-      }
-    };
-    check();
-    return () => clearTimeout(timer);
-  }, [enabled, until]);
-  return enabled && !over;
 }
 
 /** The gold mark of the four-pointed star between two thin gold lines. */
@@ -161,8 +134,9 @@ export function ChristmasHero({ shown = false }) {
   const { t } = useLanguage();
   const { settings } = useSettings();
   const photoStyle = heroPhotoStyle(settings.navidadHero);
-  const giftPromo = sanitizeGiftPromo(settings.giftPromo);
-  const gift = useGiftPromoShown(giftPromo);
+  // The gift offer takes the title's place while it runs (see GiftOffer).
+  const giftPromo = useActiveGiftPromo();
+  const gift = Boolean(giftPromo);
   return (
     <>
       {shown &&
