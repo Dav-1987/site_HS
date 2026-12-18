@@ -1,9 +1,30 @@
 import { useState } from 'react';
-import { orderHomeCatalogProducts, productImages, resolveImage } from '../../data/catalog.js';
+import {
+  orderHomeCatalogProducts,
+  productDiscount,
+  productImages,
+  resolveImage,
+} from '../../data/catalog.js';
 import { useTouchReorder } from '../useTouchReorder.js';
 
 const MOVE_BUTTON =
   'inline-flex h-11 w-11 items-center justify-center border border-primary/20 text-sm text-primary transition-colors hover:border-accent hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent disabled:opacity-40 sm:h-9 sm:w-9';
+
+/** The price as the site shows it: the current one, the old one struck through on sale. */
+function Price({ product }) {
+  const { price, oldPrice, onSale } = productDiscount(product);
+  if (!(price > 0)) return null;
+  return (
+    <p className="text-sm tabular-nums">
+      <span className="font-semibold">{price} €</span>
+      {onSale && (
+        <s className="ml-2 text-xs text-primary/75" aria-label={`Старая цена ${oldPrice} €`}>
+          {oldPrice} €
+        </s>
+      )}
+    </p>
+  );
+}
 
 /** Order the selected homepage products without moving them in their categories. */
 export default function HomeCatalogOrderEditor({ products, order, onChange }) {
@@ -107,6 +128,7 @@ export default function HomeCatalogOrderEditor({ products, order, onChange }) {
                 <p className="truncate text-xs text-primary/75">
                   {[product.reference, product.category?.es].filter(Boolean).join(' · ')}
                 </p>
+                <Price product={product} />
               </div>
               <div className="flex flex-col gap-1 sm:ml-auto sm:flex-row sm:gap-2">
                 <button

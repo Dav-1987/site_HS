@@ -597,6 +597,15 @@ async function main() {
   await shot('11a-home-catalog-order');
   report.push(await measure('11a-home-catalog-order'));
   if (VIEWPORT.id === 'desktop') {
+    // A long list leaves the first row above the viewport after the screenshot
+    // scroll; bring it back (instantly — the page scrolls smoothly) so the
+    // pointer can reach its grip.
+    await page.evaluate(() =>
+      document
+        .querySelector('ol[aria-label="Порядок товаров каталога на главной"] > li')
+        ?.scrollIntoView({ block: 'center', behavior: 'instant' }),
+    );
+    await settle(300);
     const drag = await page.evaluate(() => {
       const rows = [
         ...document.querySelectorAll('ol[aria-label="Порядок товаров каталога на главной"] > li'),
@@ -613,6 +622,11 @@ async function main() {
     await page.mouse.down();
     await page.mouse.move(drag.from.x, drag.from.y + 12, { steps: 4 });
     await page.mouse.move(drag.to.x, drag.to.y, { steps: 12 });
+    // Chrome throttles dragover; without a beat over the target the release
+    // can land before the drop target is acknowledged, and no drop fires.
+    await settle(150);
+    await page.mouse.move(drag.to.x, drag.to.y + 2);
+    await settle(150);
     await page.mouse.up();
     await settle(300);
     const moved = await page.evaluate(
