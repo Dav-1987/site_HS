@@ -42,6 +42,25 @@ describe('HomeCatalogOrderEditor', () => {
     expect(applyUpdate(onChange.mock.calls.at(-1)[0], order)).toEqual(['B', 'C', 'A']);
   });
 
+  it('shows each product price, with the old one struck through on sale', () => {
+    render(
+      <HomeCatalogOrderEditor
+        products={[
+          { ...products[0], price: 279 },
+          { ...products[1], price: 199, oldPrice: 249 },
+          products[2],
+        ]}
+        order={[]}
+        onChange={vi.fn()}
+      />,
+    );
+    const [a, b, c] = rows();
+    expect(a.textContent).toContain('279 €');
+    expect(within(b).getByText('199 €')).toBeTruthy();
+    expect(within(b).getByLabelText('Старая цена 249 €').tagName).toBe('S');
+    expect(c.textContent).not.toContain('€');
+  });
+
   it('explains when no products are selected for the home catalog', () => {
     render(<HomeCatalogOrderEditor products={[]} order={[]} onChange={() => {}} />);
     expect(screen.getByText('Пока нет товаров для этого блока.')).toBeTruthy();
