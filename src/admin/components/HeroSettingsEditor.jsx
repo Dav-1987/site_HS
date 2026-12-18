@@ -50,11 +50,7 @@ export default function HeroSettingsEditor({ settings, onChange }) {
           onChange={(v) => setHero({ image: v })}
           frames={[['16 / 9', 'Десктоп']]}
           spec={IMAGE_SPECS.hero}
-          hint={
-            imageOnly
-              ? 'JPG/WebP, до 5 МБ.'
-              : 'Минимум 1920 × 1080 px. JPG/WebP, до 5 МБ.'
-          }
+          hint={imageOnly ? 'JPG/WebP, до 5 МБ.' : 'Минимум 1920 × 1080 px. JPG/WebP, до 5 МБ.'}
         />
         <ImageField
           label={imageOnly ? 'Картинка для мобильных' : 'Фоновое изображение (мобильные)'}
@@ -62,11 +58,7 @@ export default function HeroSettingsEditor({ settings, onChange }) {
           onChange={(v) => setHero({ imageMobile: v })}
           frames={[imageOnly ? ['9 / 16', 'Мобильный'] : ['3 / 4', 'Мобильный']]}
           spec={imageOnly ? IMAGE_SPECS.heroImageOnlyMobile : IMAGE_SPECS.heroMobile}
-          hint={
-            imageOnly
-              ? 'JPG/WebP, до 5 МБ.'
-              : 'Минимум 1080 × 1440 px. JPG/WebP, до 5 МБ.'
-          }
+          hint={imageOnly ? 'JPG/WebP, до 5 МБ.' : 'Минимум 1080 × 1440 px. JPG/WebP, до 5 МБ.'}
         />
         <p className="text-xs leading-relaxed text-primary/75">
           {imageOnly
