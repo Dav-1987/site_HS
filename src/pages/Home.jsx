@@ -28,6 +28,7 @@ import BlackFridayHero from '../components/BlackFridayHero.jsx';
 import { ChristmasGifts, ChristmasHero } from '../components/Christmas.jsx';
 import { SITE } from '../data/site.js';
 import { shownHomeHeroes } from '../data/homeHero.js';
+import { Link } from '../components/LocalizedLink.jsx';
 
 const FEATURED_CARD_CLASSNAME =
   'w-[calc(100%-80px)] flex-none snap-start sm:w-[calc(50%-18px)] md:w-[calc(50%-32px)] lg:w-[calc(33.333%-37px)]';
@@ -104,6 +105,38 @@ function Hero({ offstage = false }) {
           </div>
         </Reveal>
       </div>
+    </section>
+  );
+}
+
+/**
+ * «Только картинка» from /admin: the owner's banner is the whole first screen
+ * and opens the catalog. It sits under the fixed header (not beneath it, as the
+ * photo hero does) so no part of the banner is covered. The box keeps the
+ * recommended ratios (9:16 phone, 16:9 wider) before the picture arrives, so
+ * nothing below jumps when it loads; a picture of another ratio is cropped.
+ */
+function ImageHero() {
+  const { t } = useLanguage();
+  const { settings } = useSettings();
+  const title = [1, 2, 3].map((n) => t(`hero.title.${n}`)).join(' ');
+  return (
+    <section className="image-hero bg-surface pt-[calc(3.5rem+var(--promo-h,0px))] lg:pt-[calc(5rem+var(--promo-h,0px))]">
+      {/* The page still needs its one heading for search engines and screen readers. */}
+      <h1 className="sr-only">{title}</h1>
+      <Link
+        to="/catalogo"
+        aria-label={t('hero.cta')}
+        className="relative block aspect-[9/16] overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent md:aspect-[16/9]"
+      >
+        <Media
+          id={settings.hero.image}
+          idMobile={settings.hero.imageMobile}
+          alt={title}
+          w={2000}
+          eager
+        />
+      </Link>
     </section>
   );
 }
@@ -291,6 +324,8 @@ export default function Home() {
   const esPath = '/';
   const canonicalUrl = `${SITE}${localize(esPath)}`;
   const heroes = shownHomeHeroes();
+  // The owner's banner replaces every hero, the season ones included.
+  const imageOnly = settings?.hero?.imageOnly === true;
   return (
     <>
       <title>{t('home.meta.title')}</title>
@@ -303,9 +338,15 @@ export default function Home() {
         url={canonicalUrl}
         image={resolveOgImage(seo.image || settings?.hero?.image)}
       />
-      <Hero offstage={!heroes.regular} />
-      <BlackFridayHero offstage={!heroes.blackFriday} />
-      <ChristmasHero shown={heroes.navidad} />
+      {imageOnly ? (
+        <ImageHero />
+      ) : (
+        <>
+          <Hero offstage={!heroes.regular} />
+          <BlackFridayHero offstage={!heroes.blackFriday} />
+          <ChristmasHero shown={heroes.navidad} />
+        </>
+      )}
       <FeaturedSection />
       <HomeCatalogSection />
       <CategoriesSection />

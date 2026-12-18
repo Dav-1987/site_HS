@@ -16,36 +16,70 @@ export default function HeroSettingsEditor({ settings, onChange }) {
     onChange((s) => ({ ...s, navidadHero: { ...s.navidadHero, ...patch } }));
   const { hero } = settings;
   const navidadHero = settings.navidadHero ?? { image: '', imageMobile: '' };
-  const summary = hero.video ? 'видео' : hero.image ? 'фото' : 'не задан';
+  const imageOnly = hero.imageOnly === true;
+  const summary = imageOnly
+    ? 'только картинка'
+    : hero.video
+      ? 'видео'
+      : hero.image
+        ? 'фото'
+        : 'не задан';
 
   return (
     <>
       <Collapsible title="Главный экран" summary={summary}>
+        <label className="flex items-start gap-3">
+          <input
+            type="checkbox"
+            checked={imageOnly}
+            onChange={(e) => setHero({ imageOnly: e.target.checked })}
+            className="mt-0.5 h-4 w-4 shrink-0 accent-primary"
+          />
+          <span>
+            <span className="block text-sm">Только картинка</span>
+            <span className="block text-xs leading-relaxed text-primary/75">
+              Весь первый экран — одна ваша картинка, по нажатию открывается каталог. Заголовок,
+              текст, таймер, кнопка и светлая вуаль не выводятся. Заменяет и праздничный экран
+              (Рождество, Black Friday). Видео в этом режиме не показывается.
+            </span>
+          </span>
+        </label>
         <ImageField
-          label="Фоновое изображение (ПК)"
+          label={imageOnly ? 'Картинка для ПК' : 'Фоновое изображение (ПК)'}
           value={hero.image}
           onChange={(v) => setHero({ image: v })}
           frames={[['16 / 9', 'Десктоп']]}
           spec={IMAGE_SPECS.hero}
-          hint="Минимум 1920 × 1080 px. JPG/WebP, до 5 МБ."
+          hint={
+            imageOnly
+              ? 'JPG/WebP, до 5 МБ.'
+              : 'Минимум 1920 × 1080 px. JPG/WebP, до 5 МБ.'
+          }
         />
         <ImageField
-          label="Фоновое изображение (мобильные)"
+          label={imageOnly ? 'Картинка для мобильных' : 'Фоновое изображение (мобильные)'}
           value={hero.imageMobile}
           onChange={(v) => setHero({ imageMobile: v })}
-          frames={[['3 / 4', 'Мобильный']]}
-          spec={IMAGE_SPECS.heroMobile}
-          hint="Минимум 1080 × 1440 px. JPG/WebP, до 5 МБ."
+          frames={[imageOnly ? ['9 / 16', 'Мобильный'] : ['3 / 4', 'Мобильный']]}
+          spec={imageOnly ? IMAGE_SPECS.heroImageOnlyMobile : IMAGE_SPECS.heroMobile}
+          hint={
+            imageOnly
+              ? 'JPG/WebP, до 5 МБ.'
+              : 'Минимум 1080 × 1440 px. JPG/WebP, до 5 МБ.'
+          }
         />
         <p className="text-xs leading-relaxed text-primary/75">
-          Фото на весь первый экран, заголовок выводится по центру поверх него. Пусто в поле
-          «мобильные» — используется то же фото, что для ПК.
+          {imageOnly
+            ? 'Картинка стоит под шапкой сайта целиком, без обрезки, если пропорция совпадает. Пусто в поле «мобильные» — на телефоне будет картинка для ПК.'
+            : 'Фото на весь первый экран, заголовок выводится по центру поверх него. Пусто в поле «мобильные» — используется то же фото, что для ПК.'}
         </p>
-        <VideoField
-          label="Фоновое видео (заменяет фото если загружено)"
-          value={hero.video}
-          onChange={(v) => setHero({ video: v })}
-        />
+        {!imageOnly && (
+          <VideoField
+            label="Фоновое видео (заменяет фото если загружено)"
+            value={hero.video}
+            onChange={(v) => setHero({ video: v })}
+          />
+        )}
       </Collapsible>
       <Collapsible
         title="Рождество — фото стола на главном экране"

@@ -70,6 +70,40 @@ describe('page smoke render', () => {
   });
 });
 
+// «Только картинка» in /admin: the owner's banner is the whole first screen.
+describe('home hero — image only', () => {
+  const hero = {
+    image: '/uploads/banner.jpg',
+    imageMobile: '/uploads/banner-m.jpg',
+    video: '',
+    imageOnly: true,
+  };
+
+  it('shows only the banner, linked to the catalog, instead of every hero', () => {
+    const { container } = renderPage(<Home />, '/', { settings: { hero } });
+    const link = screen.getByRole('link', { name: translations.es['hero.cta'] });
+    expect(link.getAttribute('href')).toBe('/catalogo');
+    const img = link.querySelector('img');
+    expect(img.getAttribute('src')).toContain('/uploads/banner');
+    expect(link.querySelector('source').getAttribute('srcset')).toContain('/uploads/banner-m');
+    // No headline, subtitle or button over it, and no season hero beside it.
+    expect(screen.queryByText(/Espejos, tocadores y estanterías de diseño propio/i)).toBeNull();
+    expect(container.querySelector('.regular-hero')).toBeNull();
+    expect(container.querySelector('.bf-hero')).toBeNull();
+    expect(container.querySelector('.xmas-hero')).toBeNull();
+    // The page keeps its one heading.
+    expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1);
+  });
+
+  it('keeps the usual hero while the switch is off', () => {
+    const { container } = renderPage(<Home />, '/', {
+      settings: { hero: { ...hero, imageOnly: false } },
+    });
+    expect(container.querySelector('.regular-hero')).toBeTruthy();
+    expect(container.querySelector('.image-hero')).toBeNull();
+  });
+});
+
 // Home sections that /admin can switch off wholesale (settings.blocks).
 describe('home page blocks', () => {
   // Текст промо владелец правит в /admin, и правка приезжает в бандл через
