@@ -111,6 +111,16 @@ describe('the gift offer added to a section', () => {
     expect(gift.promo).toBe(true);
   });
 
+  it('keeps the product’s own picture for the mark, when it has one', () => {
+    const drawn = { ...withShelf, gift: { ...withShelf.gift, badgeImage: '/uploads/bow.png' } };
+    const gift = productGift(cats, drawn, tocadores, 'es', promo);
+    expect(gift.badgeImage).toBe('/uploads/bow.png');
+    expect(gift.images).toEqual(['/m.webp', '/e.webp']);
+    expect(gift.shortName).toBe('Espejo + 2 × Estantería');
+    const blank = { ...withShelf, gift: { ...withShelf.gift, badgeImage: '  ' } };
+    expect(productGift(cats, blank, tocadores, 'es', promo).badgeImage).toBe('/m.webp');
+  });
+
   it('gives it to a product whose own gift is switched off', () => {
     expect(productGift(cats, giftOff, tocadores, 'es', promo)?.shortName).toBe('Espejo');
   });
