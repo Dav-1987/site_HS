@@ -24,7 +24,7 @@ describe('«Только картинка» switches of the home hero', () => {
     expect(state.settings.hero).toMatchObject({ imageOnlyMobile: true, imageOnlyDesktop: false });
     rerender();
     // Only the phone field asks for the tall banner; the desktop one is still a background.
-    expect(screen.getByText(/Соотношение 9:16, рекомендуем 1080 × 1920 px/)).toBeTruthy();
+    expect(screen.getByText(/Соотношение 2:3, рекомендуем 1080 × 1620 px/)).toBeTruthy();
     expect(screen.getByText('Фоновое изображение (ПК)')).toBeTruthy();
     // The usual hero still shows on wider screens, so its video stays settable.
     expect(screen.getByText(/Фоновое видео/)).toBeTruthy();
@@ -33,7 +33,10 @@ describe('«Только картинка» switches of the home hero', () => {
     expect(state.settings.hero).toMatchObject({ imageOnlyMobile: true, imageOnlyDesktop: true });
     rerender();
     expect(screen.getByText('Картинка для ПК')).toBeTruthy();
-    expect(screen.getByText(/Соотношение 16:9, рекомендуем 2400 × 1350 px/)).toBeTruthy();
+    expect(screen.getByText(/Соотношение 12:5, рекомендуем 2400 × 1000 px/)).toBeTruthy();
+    // The banner is never cropped on the site, so the previews show it whole.
+    expect(screen.getAllByText(/видна целиком, без обрезки/)).toHaveLength(2);
+    expect(screen.queryByText(/обрезается по/)).toBeNull();
     // The video never plays with the banner on both, so its field is out of the way.
     expect(screen.queryByText(/Фоновое видео/)).toBeNull();
   });

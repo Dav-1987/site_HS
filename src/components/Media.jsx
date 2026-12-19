@@ -2,6 +2,7 @@ import { useRef, useState } from 'react';
 import { resolveImage } from '../data/catalog.js';
 
 const FILL = 'h-full w-full object-cover';
+const FIT = 'h-full w-full object-contain';
 /** A 1×1 transparent GIF: what a screen size gets where the image is hidden. */
 const BLANK = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
 
@@ -32,6 +33,9 @@ function uploadSrcSet(path) {
  * other screen size: there the browser picks a blank source instead, so a
  * phone never downloads the desktop picture (or the other way round), while the
  * screen that shows it still fetches it at once and at high priority.
+ *
+ * `contain` shows the whole picture inside the box instead of filling it: for
+ * a banner with text near its edges, where cropping would cut the words.
  */
 export default function Media({
   id,
@@ -42,6 +46,7 @@ export default function Media({
   eager = false,
   offstage = false,
   only = '',
+  contain = false,
 }) {
   const [failed, setFailed] = useState(false);
   const [loaded, setLoaded] = useState(false);
@@ -97,7 +102,7 @@ export default function Media({
       decoding="async"
       onLoad={eager ? undefined : () => setLoaded(true)}
       onError={() => setFailed(true)}
-      className={`${FILL} ${className} ${
+      className={`${contain ? FIT : FILL} ${className} ${
         eager ? '' : `transition-opacity duration-700 ${loaded ? 'opacity-100' : 'opacity-0'}`
       }`}
     />
