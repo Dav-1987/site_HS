@@ -120,10 +120,21 @@ describe('server settings — the gift offer’s piece and section', () => {
   });
 });
 
-describe('server settings — hero image only', () => {
-  it('keeps the switch, off by default', () => {
-    expect(mergeSettings({}).hero.imageOnly).toBe(false);
-    expect(mergeSettings({ hero: { imageOnly: true } }).hero.imageOnly).toBe(true);
-    expect(mergeSettings({ hero: { imageOnly: 1 } }).hero.imageOnly).toBe(false);
+describe('server settings — hero banner switches', () => {
+  it('keeps the phone and wide-screen switches apart, off by default', () => {
+    expect(mergeSettings({}).hero).toMatchObject({
+      imageOnlyMobile: false,
+      imageOnlyDesktop: false,
+    });
+    const hero = { imageOnlyMobile: true, imageOnlyDesktop: false };
+    expect(mergeSettings({ hero }).hero).toMatchObject(hero);
+    expect(mergeSettings({ hero: { imageOnlyMobile: 1 } }).hero.imageOnlyMobile).toBe(false);
+  });
+
+  it('turns the old single switch into both', () => {
+    expect(mergeSettings({ hero: { imageOnly: true } }).hero).toMatchObject({
+      imageOnlyMobile: true,
+      imageOnlyDesktop: true,
+    });
   });
 });

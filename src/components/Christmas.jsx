@@ -129,8 +129,17 @@ function heroPreloads(hero) {
   ];
 }
 
-/** `shown`: the Christmas look is on, so its pictures are worth fetching early. */
-export function ChristmasHero({ shown = false }) {
+/** Both conditions of two media queries; either may be missing. */
+function bothMedia(a, b) {
+  return a && b ? `${a} and ${b}` : a || b;
+}
+
+/**
+ * `shown`: the Christmas look is on, so its pictures are worth fetching early.
+ * `media`: the screens it is on at all — the owner's banner takes the rest, so
+ * the preloads are kept to these screens.
+ */
+export function ChristmasHero({ shown = false, media }) {
   const { t } = useLanguage();
   const { settings } = useSettings();
   const photoStyle = heroPhotoStyle(settings.navidadHero);
@@ -140,13 +149,13 @@ export function ChristmasHero({ shown = false }) {
   return (
     <>
       {shown &&
-        heroPreloads(settings.navidadHero).map(({ href, media }) => (
+        heroPreloads(settings.navidadHero).map(({ href, media: screens }) => (
           <link
-            key={href + (media || '')}
+            key={href + (screens || '')}
             rel="preload"
             as="image"
             href={href}
-            media={media}
+            media={bothMedia(screens, media)}
             fetchPriority="high"
           />
         ))}

@@ -16,56 +16,70 @@ export default function HeroSettingsEditor({ settings, onChange }) {
     onChange((s) => ({ ...s, navidadHero: { ...s.navidadHero, ...patch } }));
   const { hero } = settings;
   const navidadHero = settings.navidadHero ?? { image: '', imageMobile: '' };
-  const imageOnly = hero.imageOnly === true;
-  const summary = imageOnly
-    ? 'только картинка'
-    : hero.video
-      ? 'видео'
-      : hero.image
-        ? 'фото'
-        : 'не задан';
+  const bannerDesktop = hero.imageOnlyDesktop === true;
+  const bannerMobile = hero.imageOnlyMobile === true;
+  const summary =
+    bannerDesktop && bannerMobile
+      ? 'только картинка'
+      : bannerDesktop
+        ? 'картинка на ПК'
+        : bannerMobile
+          ? 'картинка на телефоне'
+          : hero.video
+            ? 'видео'
+            : hero.image
+              ? 'фото'
+              : 'не задан';
+  const switches = [
+    { key: 'imageOnlyDesktop', label: 'Только картинка на ПК', checked: bannerDesktop },
+    { key: 'imageOnlyMobile', label: 'Только картинка на телефоне', checked: bannerMobile },
+  ];
 
   return (
     <>
       <Collapsible title="Главный экран" summary={summary}>
-        <label className="flex items-start gap-3">
-          <input
-            type="checkbox"
-            checked={imageOnly}
-            onChange={(e) => setHero({ imageOnly: e.target.checked })}
-            className="mt-0.5 h-4 w-4 shrink-0 accent-primary"
-          />
-          <span>
-            <span className="block text-sm">Только картинка</span>
-            <span className="block text-xs leading-relaxed text-primary/75">
-              Весь первый экран — одна ваша картинка, по нажатию открывается каталог. Заголовок,
-              текст, таймер, кнопка и светлая вуаль не выводятся. Заменяет и праздничный экран
-              (Рождество, Black Friday). Видео в этом режиме не показывается.
-            </span>
-          </span>
-        </label>
+        <fieldset className="space-y-3">
+          <legend className="mb-1 text-xs leading-relaxed text-primary/75">
+            Включённая галочка — весь первый экран на этом устройстве становится одной вашей
+            картинкой, по нажатию открывается каталог. Заголовок, текст, таймер, кнопка и светлая
+            вуаль там не выводятся, праздничный экран (Рождество, Black Friday) тоже. Телефон —
+            экраны уже 768 px, ПК — всё, что шире.
+          </legend>
+          {switches.map((sw) => (
+            <label key={sw.key} className="flex min-h-11 items-center gap-3 sm:min-h-0">
+              <input
+                type="checkbox"
+                checked={sw.checked}
+                onChange={(e) => setHero({ [sw.key]: e.target.checked })}
+                className="h-4 w-4 shrink-0 accent-primary"
+              />
+              <span className="text-sm">{sw.label}</span>
+            </label>
+          ))}
+        </fieldset>
         <ImageField
-          label={imageOnly ? 'Картинка для ПК' : 'Фоновое изображение (ПК)'}
+          label={bannerDesktop ? 'Картинка для ПК' : 'Фоновое изображение (ПК)'}
           value={hero.image}
           onChange={(v) => setHero({ image: v })}
           frames={[['16 / 9', 'Десктоп']]}
           spec={IMAGE_SPECS.hero}
-          hint={imageOnly ? 'JPG/WebP, до 5 МБ.' : 'Минимум 1920 × 1080 px. JPG/WebP, до 5 МБ.'}
+          hint={bannerDesktop ? 'JPG/WebP, до 5 МБ.' : 'Минимум 1920 × 1080 px. JPG/WebP, до 5 МБ.'}
         />
         <ImageField
-          label={imageOnly ? 'Картинка для мобильных' : 'Фоновое изображение (мобильные)'}
+          label={bannerMobile ? 'Картинка для мобильных' : 'Фоновое изображение (мобильные)'}
           value={hero.imageMobile}
           onChange={(v) => setHero({ imageMobile: v })}
-          frames={[imageOnly ? ['9 / 16', 'Мобильный'] : ['3 / 4', 'Мобильный']]}
-          spec={imageOnly ? IMAGE_SPECS.heroImageOnlyMobile : IMAGE_SPECS.heroMobile}
-          hint={imageOnly ? 'JPG/WebP, до 5 МБ.' : 'Минимум 1080 × 1440 px. JPG/WebP, до 5 МБ.'}
+          frames={[bannerMobile ? ['9 / 16', 'Мобильный'] : ['3 / 4', 'Мобильный']]}
+          spec={bannerMobile ? IMAGE_SPECS.heroImageOnlyMobile : IMAGE_SPECS.heroMobile}
+          hint={bannerMobile ? 'JPG/WebP, до 5 МБ.' : 'Минимум 1080 × 1440 px. JPG/WebP, до 5 МБ.'}
         />
         <p className="text-xs leading-relaxed text-primary/75">
-          {imageOnly
-            ? 'Картинка стоит под шапкой сайта целиком, без обрезки, если пропорция совпадает. Пусто в поле «мобильные» — на телефоне будет картинка для ПК.'
-            : 'Фото на весь первый экран, заголовок выводится по центру поверх него. Пусто в поле «мобильные» — используется то же фото, что для ПК.'}
+          {bannerDesktop || bannerMobile
+            ? 'Картинка стоит под шапкой сайта целиком, без обрезки, если пропорция совпадает. '
+            : 'Фото на весь первый экран, заголовок выводится по центру поверх него. '}
+          Пусто в поле «мобильные» — на телефоне используется картинка для ПК.
         </p>
-        {!imageOnly && (
+        {!(bannerDesktop && bannerMobile) && (
           <VideoField
             label="Фоновое видео (заменяет фото если загружено)"
             value={hero.video}

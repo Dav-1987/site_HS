@@ -2,6 +2,8 @@ import { useRef, useState } from 'react';
 import { resolveImage } from '../data/catalog.js';
 
 const FILL = 'h-full w-full object-cover';
+/** A 1×1 transparent GIF: what a screen size gets where the image is hidden. */
+const BLANK = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
 
 function uploadSrcSet(path) {
   if (!path || !path.startsWith('/uploads/')) return null;
@@ -25,6 +27,11 @@ function uploadSrcSet(path) {
  * `offstage` is for an `eager` hero that a season class on <html> hides right
  * now: the markup stays the eager one (so it never depends on the date), but the
  * image is lazy, and a lazy image inside a display:none block is never fetched.
+ *
+ * `only` ('mobile' | 'desktop') is for an eager image that CSS hides on the
+ * other screen size: there the browser picks a blank source instead, so a
+ * phone never downloads the desktop picture (or the other way round), while the
+ * screen that shows it still fetches it at once and at high priority.
  */
 export default function Media({
   id,
@@ -34,6 +41,7 @@ export default function Media({
   className = '',
   eager = false,
   offstage = false,
+  only = '',
 }) {
   const [failed, setFailed] = useState(false);
   const [loaded, setLoaded] = useState(false);
@@ -95,18 +103,23 @@ export default function Media({
     />
   );
 
-  const media = mobileSrc ? (
-    <picture className="block h-full w-full">
-      <source
-        media="(max-width: 767px)"
-        srcSet={mobileSrcSet || mobileSrc}
-        sizes={mobileSrcSet ? '100vw' : undefined}
-      />
-      {img}
-    </picture>
-  ) : (
-    img
-  );
+  const phoneSet = only === 'desktop' ? BLANK : mobileSrc ? mobileSrcSet || mobileSrc : null;
+  const media =
+    phoneSet || only === 'mobile' ? (
+      <picture className="block h-full w-full">
+        {only === 'mobile' && <source media="(min-width: 768px)" srcSet={BLANK} />}
+        {phoneSet && (
+          <source
+            media="(max-width: 767px)"
+            srcSet={phoneSet}
+            sizes={phoneSet === mobileSrcSet ? '100vw' : undefined}
+          />
+        )}
+        {img}
+      </picture>
+    ) : (
+      img
+    );
 
   // LCP-critical: render directly with no placeholder/fade.
   if (eager) return media;

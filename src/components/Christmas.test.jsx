@@ -25,6 +25,19 @@ describe('ChristmasHero', () => {
   });
   afterEach(() => vi.unstubAllGlobals());
 
+  it('keeps its preloads to the screens it is on when the banner takes the rest', () => {
+    renderWith(
+      { navidadHero: { image: '/uploads/t.jpg', imageMobile: '' } },
+      <ChristmasHero shown media="(min-width: 768px)" />,
+    );
+    const media = [...document.querySelectorAll('link[rel="preload"]')].map((l) =>
+      l.getAttribute('media'),
+    );
+    expect(media.length).toBeGreaterThan(0);
+    for (const m of media) expect(m).toContain('(min-width: 768px)');
+    expect(media).toContain('(max-width: 1023px) and (min-width: 768px)');
+  });
+
   it('says the offer over a countdown to midnight and links nowhere', () => {
     const { container } = renderWith({ giftPromo: { enabled: false } }, <ChristmasHero />);
     expect(screen.getByRole('heading', { level: 1 }).textContent).toBe(

@@ -70,18 +70,23 @@ describe('page smoke render', () => {
   });
 });
 
-// «Только картинка» in /admin: the owner's banner is the whole first screen.
+// «Только картинка» in /admin: the owner's banner is the whole first screen,
+// on phones, on wider screens or on both.
 describe('home hero — image only', () => {
+  const BLANK_PREFIX = 'data:image/gif';
   const hero = {
     image: '/uploads/banner.jpg',
     imageMobile: '/uploads/banner-m.jpg',
     video: '',
-    imageOnly: true,
+    imageOnlyMobile: true,
+    imageOnlyDesktop: true,
   };
+  const bannerLink = () => screen.getByRole('link', { name: translations.es['hero.cta'] });
+  const sourceFor = (root, media) => root.querySelector(`source[media="${media}"]`);
 
   it('shows only the banner, linked to the catalog, instead of every hero', () => {
     const { container } = renderPage(<Home />, '/', { settings: { hero } });
-    const link = screen.getByRole('link', { name: translations.es['hero.cta'] });
+    const link = bannerLink();
     expect(link.getAttribute('href')).toBe('/catalogo');
     const img = link.querySelector('img');
     expect(img.getAttribute('src')).toContain('/uploads/banner');
@@ -95,12 +100,58 @@ describe('home hero — image only', () => {
     expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1);
   });
 
-  it('keeps the usual hero while the switch is off', () => {
+  it('on phones only: the banner below 768 px, the usual heroes from 768 px', () => {
     const { container } = renderPage(<Home />, '/', {
-      settings: { hero: { ...hero, imageOnly: false } },
+      settings: { hero: { ...hero, imageOnlyDesktop: false } },
     });
-    expect(container.querySelector('.regular-hero')).toBeTruthy();
+    const banner = container.querySelector('.image-hero');
+    expect(banner.className).toContain('md:hidden');
+    // A wide screen gets a blank picture for the banner, the phone the real one.
+    expect(sourceFor(banner, '(min-width: 768px)').getAttribute('srcset')).toMatch(
+      new RegExp(`^${BLANK_PREFIX}`),
+    );
+    expect(sourceFor(banner, '(max-width: 767px)').getAttribute('srcset')).toContain(
+      '/uploads/banner-m',
+    );
+    const heroes = container.querySelector('.regular-hero').parentElement;
+    expect(heroes.className).toBe('hidden md:block');
+    expect(heroes.querySelector('.xmas-hero')).toBeTruthy();
+    // …and the phone gets a blank picture for the hidden usual hero.
+    expect(
+      sourceFor(container.querySelector('.regular-hero'), '(max-width: 767px)').getAttribute(
+        'srcset',
+      ),
+    ).toMatch(new RegExp(`^${BLANK_PREFIX}`));
+    // The usual heroes keep their headings; the banner adds none of its own.
+    expect(container.querySelectorAll('.regular-hero h1')).toHaveLength(1);
+    expect(banner.querySelector('h1')).toBeNull();
+  });
+
+  it('on wider screens only: the banner from 768 px, the usual heroes below', () => {
+    const { container } = renderPage(<Home />, '/', {
+      settings: { hero: { ...hero, imageOnlyMobile: false } },
+    });
+    const banner = container.querySelector('.image-hero');
+    expect(banner.className).toContain('hidden md:block');
+    expect(sourceFor(banner, '(max-width: 767px)').getAttribute('srcset')).toMatch(
+      new RegExp(`^${BLANK_PREFIX}`),
+    );
+    expect(banner.querySelector('img').getAttribute('src')).toContain('/uploads/banner');
+    expect(container.querySelector('.regular-hero').parentElement.className).toBe('md:hidden');
+    expect(banner.querySelector('h1')).toBeNull();
+  });
+
+  it('keeps the usual heroes, with no wrapper, while both switches are off', () => {
+    const { container } = renderPage(<Home />, '/', {
+      settings: { hero: { ...hero, imageOnlyMobile: false, imageOnlyDesktop: false } },
+    });
     expect(container.querySelector('.image-hero')).toBeNull();
+    const regular = container.querySelector('.regular-hero');
+    expect(regular.parentElement.className).not.toMatch(/md:/);
+    // Both screen sizes load the usual pictures.
+    expect(sourceFor(regular, '(max-width: 767px)').getAttribute('srcset')).not.toMatch(
+      new RegExp(`^${BLANK_PREFIX}`),
+    );
   });
 });
 
