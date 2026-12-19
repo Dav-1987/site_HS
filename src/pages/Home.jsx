@@ -128,6 +128,12 @@ function Hero({ offstage = false, only = '' }) {
  * photo hero does) so no part of the banner is covered. The box keeps the
  * recommended ratios (9:16 phone, 16:9 wider) before the picture arrives, so
  * nothing below jumps when it loads; a picture of another ratio is cropped.
+ * The ratio alone made the box taller than the window (16:9 of a 1920 px wide
+ * window is 1080 px, under 132 px of header and strip), so its height stops at
+ * the window's, header and strip taken off. The width then follows the ratio
+ * down and the box is centred: the whole banner stays on screen, with plain
+ * margins at its sides. Not cropping to full width — the owner's banners carry
+ * their headline and button near the top and bottom edges.
  *
  * `only` ('mobile' | 'desktop'): the banner is on one screen size and the usual
  * hero, with its own h1, on the other — so the page's heading is left to it.
@@ -145,7 +151,7 @@ function ImageHero({ only = '' }) {
       <Link
         to="/catalogo"
         aria-label={t('hero.cta')}
-        className="relative block aspect-[9/16] overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent md:aspect-[16/9]"
+        className="relative mx-auto block aspect-[9/16] max-h-[calc(100svh_-_3.5rem_-_var(--promo-h,0px))] overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent md:aspect-[16/9] lg:max-h-[calc(100svh_-_5rem_-_var(--promo-h,0px))]"
       >
         <Media
           id={settings.hero.image}
