@@ -34,8 +34,20 @@ const FEATURED_CARD_CLASSNAME =
   'w-[calc(100%-80px)] flex-none snap-start sm:w-[calc(50%-18px)] md:w-[calc(50%-32px)] lg:w-[calc(33.333%-37px)]';
 const FEATURED_ASPECT_CLASSNAME = 'aspect-[9/16] sm:aspect-[4/5]';
 
-/** `offstage`: a season hero stands in for this one, so its photo must not download. */
-function Hero({ offstage = false }) {
+/** Phone = below Tailwind's md (768 px), the same line Media switches pictures on. */
+const SCREEN_CLASS = { '': '', mobile: 'md:hidden', desktop: 'hidden md:block' };
+const SCREEN_MEDIA = { mobile: '(max-width: 767px)', desktop: '(min-width: 768px)' };
+
+/** Children on one screen size only; with no `only`, no wrapper at all. */
+function ScreenOnly({ only, children }) {
+  return only ? <div className={SCREEN_CLASS[only]}>{children}</div> : children;
+}
+
+/**
+ * `offstage`: a season hero stands in for this one, so its photo must not download.
+ * `only`: the owner's banner takes the other screen size (see Media).
+ */
+function Hero({ offstage = false, only = '' }) {
   const { t } = useLanguage();
   const { settings } = useSettings();
   return (
@@ -57,6 +69,7 @@ function Hero({ offstage = false }) {
             w={2000}
             eager
             offstage={offstage}
+            only={only}
           />
         )}
       </div>
@@ -115,15 +128,20 @@ function Hero({ offstage = false }) {
  * photo hero does) so no part of the banner is covered. The box keeps the
  * recommended ratios (9:16 phone, 16:9 wider) before the picture arrives, so
  * nothing below jumps when it loads; a picture of another ratio is cropped.
+ *
+ * `only` ('mobile' | 'desktop'): the banner is on one screen size and the usual
+ * hero, with its own h1, on the other — so the page's heading is left to it.
  */
-function ImageHero() {
+function ImageHero({ only = '' }) {
   const { t } = useLanguage();
   const { settings } = useSettings();
   const title = [1, 2, 3].map((n) => t(`hero.title.${n}`)).join(' ');
   return (
-    <section className="image-hero bg-surface pt-[calc(3.5rem+var(--promo-h,0px))] lg:pt-[calc(5rem+var(--promo-h,0px))]">
+    <section
+      className={`image-hero bg-surface pt-[calc(3.5rem+var(--promo-h,0px))] lg:pt-[calc(5rem+var(--promo-h,0px))] ${SCREEN_CLASS[only]}`}
+    >
       {/* The page still needs its one heading for search engines and screen readers. */}
-      <h1 className="sr-only">{title}</h1>
+      {!only && <h1 className="sr-only">{title}</h1>}
       <Link
         to="/catalogo"
         aria-label={t('hero.cta')}
@@ -135,6 +153,7 @@ function ImageHero() {
           alt={title}
           w={2000}
           eager
+          only={only}
         />
       </Link>
     </section>
@@ -324,8 +343,13 @@ export default function Home() {
   const esPath = '/';
   const canonicalUrl = `${SITE}${localize(esPath)}`;
   const heroes = shownHomeHeroes();
-  // The owner's banner replaces every hero, the season ones included.
-  const imageOnly = settings?.hero?.imageOnly === true;
+  // The owner's banner replaces every hero, the season ones included — on
+  // phones, on wider screens, or on both.
+  const bannerMobile = settings?.hero?.imageOnlyMobile === true;
+  const bannerDesktop = settings?.hero?.imageOnlyDesktop === true;
+  // Where the banner is on one screen size only, the usual heroes take the other.
+  const bannerOnly = bannerMobile === bannerDesktop ? '' : bannerMobile ? 'mobile' : 'desktop';
+  const heroesOnly = { '': '', mobile: 'desktop', desktop: 'mobile' }[bannerOnly];
   return (
     <>
       <title>{t('home.meta.title')}</title>
@@ -338,14 +362,13 @@ export default function Home() {
         url={canonicalUrl}
         image={resolveOgImage(seo.image || settings?.hero?.image)}
       />
-      {imageOnly ? (
-        <ImageHero />
-      ) : (
-        <>
-          <Hero offstage={!heroes.regular} />
-          <BlackFridayHero offstage={!heroes.blackFriday} />
-          <ChristmasHero shown={heroes.navidad} />
-        </>
+      {(bannerMobile || bannerDesktop) && <ImageHero only={bannerOnly} />}
+      {!(bannerMobile && bannerDesktop) && (
+        <ScreenOnly only={heroesOnly}>
+          <Hero offstage={!heroes.regular} only={heroesOnly} />
+          <BlackFridayHero offstage={!heroes.blackFriday} only={heroesOnly} />
+          <ChristmasHero shown={heroes.navidad} media={SCREEN_MEDIA[heroesOnly]} />
+        </ScreenOnly>
       )}
       <FeaturedSection />
       <HomeCatalogSection />

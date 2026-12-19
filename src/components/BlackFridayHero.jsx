@@ -5,8 +5,11 @@ import Media from './Media.jsx';
 import Button from './Button.jsx';
 import { homeCatalogLayouts } from '../data/settings.js';
 
-/** `offstage`: the Black Friday look is not on, so its photo must not download. */
-export default function BlackFridayHero({ offstage = false }) {
+/**
+ * `offstage`: the Black Friday look is not on, so its photo must not download.
+ * `only`: the owner's banner takes the other screen size (see Media).
+ */
+export default function BlackFridayHero({ offstage = false, only = '' }) {
   const { t } = useLanguage();
   const { settings } = useSettings();
   const { homeCatalogProducts } = useCatalog();
@@ -87,6 +90,7 @@ export default function BlackFridayHero({ offstage = false }) {
             w={1600}
             eager
             offstage={offstage}
+            only={only}
           />
         </div>
       </div>

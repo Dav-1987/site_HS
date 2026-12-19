@@ -208,6 +208,11 @@ function cleanUrl(value) {
   return typeof value === 'string' ? value.trim() : '';
 }
 
+/** A saved switch, or `fallback` when it was never saved. */
+function onOff(value, fallback) {
+  return typeof value === 'boolean' ? value : fallback;
+}
+
 export function mergeSettings(input) {
   const image = input?.hero?.image;
   const imageMobile = input?.hero?.imageMobile;
@@ -217,9 +222,12 @@ export function mergeSettings(input) {
       image: typeof image === 'string' && image.trim() ? image.trim() : defaultSettings.hero.image,
       imageMobile: typeof imageMobile === 'string' ? imageMobile.trim() : '',
       video: typeof video === 'string' ? video.trim() : '',
-      // The owner's own banner in place of the whole first screen: no headline,
-      // wash or button over it, and no season hero either (see Home.jsx).
-      imageOnly: input?.hero?.imageOnly === true,
+      // The owner's own banner in place of the whole first screen, phones and
+      // wider screens switched apart: no headline, wash or button over it, and
+      // no season hero either (see Home.jsx). Settings saved while it was one
+      // switch (`imageOnly`) keep it on for both.
+      imageOnlyMobile: onOff(input?.hero?.imageOnlyMobile, input?.hero?.imageOnly === true),
+      imageOnlyDesktop: onOff(input?.hero?.imageOnlyDesktop, input?.hero?.imageOnly === true),
     },
     blackFridayHero: {
       image:
