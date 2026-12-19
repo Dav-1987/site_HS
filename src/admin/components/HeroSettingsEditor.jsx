@@ -61,21 +61,23 @@ export default function HeroSettingsEditor({ settings, onChange }) {
           label={bannerDesktop ? 'Картинка для ПК' : 'Фоновое изображение (ПК)'}
           value={hero.image}
           onChange={(v) => setHero({ image: v })}
-          frames={[['16 / 9', 'Десктоп']]}
-          spec={IMAGE_SPECS.hero}
+          frames={[bannerDesktop ? ['12 / 5', 'Десктоп'] : ['16 / 9', 'Десктоп']]}
+          spec={bannerDesktop ? IMAGE_SPECS.heroImageOnly : IMAGE_SPECS.hero}
+          contain={bannerDesktop}
           hint={bannerDesktop ? 'JPG/WebP, до 5 МБ.' : 'Минимум 1920 × 1080 px. JPG/WebP, до 5 МБ.'}
         />
         <ImageField
           label={bannerMobile ? 'Картинка для мобильных' : 'Фоновое изображение (мобильные)'}
           value={hero.imageMobile}
           onChange={(v) => setHero({ imageMobile: v })}
-          frames={[bannerMobile ? ['9 / 16', 'Мобильный'] : ['3 / 4', 'Мобильный']]}
+          frames={[bannerMobile ? ['2 / 3', 'Мобильный'] : ['3 / 4', 'Мобильный']]}
           spec={bannerMobile ? IMAGE_SPECS.heroImageOnlyMobile : IMAGE_SPECS.heroMobile}
+          contain={bannerMobile}
           hint={bannerMobile ? 'JPG/WebP, до 5 МБ.' : 'Минимум 1080 × 1440 px. JPG/WebP, до 5 МБ.'}
         />
         <p className="text-xs leading-relaxed text-primary/75">
           {bannerDesktop || bannerMobile
-            ? 'Картинка стоит под шапкой сайта целиком, без обрезки, если пропорция совпадает. '
+            ? 'Картинка стоит под шапкой сайта целиком и никогда не обрезается: в рекомендованной пропорции она заполняет экран от края до края, в другой — по бокам остаются поля. Заголовок и кнопку держите чуть дальше от краёв. '
             : 'Фото на весь первый экран, заголовок выводится по центру поверх него. '}
           Пусто в поле «мобильные» — на телефоне используется картинка для ПК.
         </p>

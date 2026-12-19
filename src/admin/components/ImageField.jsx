@@ -5,8 +5,9 @@ import { INPUT, LABEL, BTN_GHOST } from '../ui.js';
 import { imageSpecText } from '../imageSpecs.js';
 
 // One crop frame: shows exactly how the image is cropped (object-cover) for a
-// given aspect ratio used somewhere on the site.
-function CropPreview({ src, ratio, caption }) {
+// given aspect ratio used somewhere on the site — or, with `contain`, how it
+// sits whole in that frame, margins and all, where the site never crops it.
+function CropPreview({ src, ratio, caption, contain }) {
   return (
     <div className="shrink-0">
       <div
@@ -14,7 +15,11 @@ function CropPreview({ src, ratio, caption }) {
         style={{ aspectRatio: ratio }}
       >
         {src ? (
-          <img src={src} alt="" className="h-full w-full object-cover" />
+          <img
+            src={src}
+            alt=""
+            className={`h-full w-full ${contain ? 'object-contain' : 'object-cover'}`}
+          />
         ) : (
           <div className="flex h-full w-full items-center justify-center">
             <span aria-hidden="true" className="font-serif text-xl font-light text-primary/20">
@@ -41,6 +46,8 @@ export default function ImageField({
   // берётся фото самого подарка). Без неё очистить поле можно было только
   // стерев адрес руками, и об этом никто не догадывался.
   clearable = false,
+  // The site shows this picture whole (the «Только картинка» banner), not cropped.
+  contain = false,
 }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
@@ -78,7 +85,13 @@ export default function ImageField({
         {/* Crop previews — same object-cover the site uses, one per aspect ratio */}
         <div className="flex gap-3">
           {frames.map(([ratio, caption]) => (
-            <CropPreview key={caption} src={preview} ratio={ratio} caption={caption} />
+            <CropPreview
+              key={caption}
+              src={preview}
+              ratio={ratio}
+              caption={caption}
+              contain={contain}
+            />
           ))}
         </div>
 
@@ -119,9 +132,15 @@ export default function ImageField({
           {/* Соотношение и размер — первым, ещё до объяснения про обрезку:
               это то, что нужно знать до того, как открыл файл, а не после. */}
           <p className="mt-2 text-xs leading-relaxed text-primary/75">
-            {imageSpecText(spec)} На витрине фото обрезается по{' '}
-            {frames.length > 1 ? 'этим рамкам' : 'этой рамке'} (по центру). Держите главный объект в
-            центре кадра.
+            {imageSpecText(spec)}{' '}
+            {contain ? (
+              'На витрине картинка видна целиком, без обрезки.'
+            ) : (
+              <>
+                На витрине фото обрезается по {frames.length > 1 ? 'этим рамкам' : 'этой рамке'} (по
+                центру). Держите главный объект в центре кадра.
+              </>
+            )}
           </p>
         </div>
       </div>

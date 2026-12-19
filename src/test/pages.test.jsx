@@ -106,6 +106,10 @@ describe('home hero — image only', () => {
     // Shrunk whole and centred, never cropped: the banner's text sits near its edges.
     expect(className).toContain('mx-auto');
     expect(className).not.toMatch(/\bw-full\b/);
+    expect(bannerLink().querySelector('img').className).toContain('object-contain');
+    // The ratios of a usual window under the header: 2:3 phone, 12:5 wider.
+    expect(className).toContain('aspect-[2/3]');
+    expect(className).toContain('md:aspect-[12/5]');
     expect(className).toContain('max-h-[calc(100svh_-_3.5rem_-_var(--promo-h,0px))]');
     expect(className).toContain('lg:max-h-[calc(100svh_-_5rem_-_var(--promo-h,0px))]');
   });
