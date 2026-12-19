@@ -23,6 +23,8 @@ export const IMAGE_SPECS = {
   hero: { ratio: '16:9', size: '2400 × 1350' },
   /** Он же на телефоне — вертикальный. */
   heroMobile: { ratio: '3:4', size: '1200 × 1600' },
+  /** Первый экран «только картинка» на телефоне: баннер целиком, высокий. */
+  heroImageOnlyMobile: { ratio: '9:16', size: '1080 × 1920' },
   blackFridayHero: { ratio: '3:2', size: '1600 × 1067' },
   blackFridayHeroMobile: { ratio: '9:16', size: '900 × 1600' },
   /** Фото стола в рождественском hero: справа от зелёной панели, под ёлкой. */

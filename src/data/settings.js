@@ -292,6 +292,9 @@ export function mergeSettings(input) {
       image: typeof image === 'string' && image.trim() ? image.trim() : defaultSettings.hero.image,
       imageMobile: typeof imageMobile === 'string' ? imageMobile.trim() : '',
       video: typeof video === 'string' ? video.trim() : '',
+      // The owner's own banner in place of the whole first screen: no headline,
+      // wash or button over it, and no season hero either (see Home.jsx).
+      imageOnly: input?.hero?.imageOnly === true,
     },
     blackFridayHero: {
       image:

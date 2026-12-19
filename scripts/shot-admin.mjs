@@ -552,6 +552,27 @@ async function main() {
   await shot('11-home');
   report.push(await measure('11-home'));
 
+  // «Только картинка»: ticked in the draft only, so the sizes it asks for show.
+  await clickByText('Главный экран');
+  await page.evaluate(() => {
+    const box = [...document.querySelectorAll('label')]
+      .find((label) => label.textContent.includes('Только картинка'))
+      ?.querySelector('input[type="checkbox"]');
+    if (!box) throw new Error('checkbox not found: Только картинка');
+    box.click();
+    box.scrollIntoView({ block: 'center' });
+  });
+  await settle(400);
+  await shot('11b-hero-image-only');
+  report.push(await measure('11b-hero-image-only'));
+  await page.evaluate(() =>
+    [...document.querySelectorAll('label')]
+      .find((label) => label.textContent.includes('Только картинка'))
+      ?.querySelector('input[type="checkbox"]')
+      ?.click(),
+  );
+  await clickByText('Главный экран');
+
   await clickByText('Навигация на главной');
   await page.evaluate(() =>
     [...document.querySelectorAll('section')]

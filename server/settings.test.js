@@ -119,3 +119,11 @@ describe('server settings — the gift offer’s piece and section', () => {
     expect(mergeSettings({ giftPromo: { productId: '' } }).giftPromo.productId).toBe('');
   });
 });
+
+describe('server settings — hero image only', () => {
+  it('keeps the switch, off by default', () => {
+    expect(mergeSettings({}).hero.imageOnly).toBe(false);
+    expect(mergeSettings({ hero: { imageOnly: true } }).hero.imageOnly).toBe(true);
+    expect(mergeSettings({ hero: { imageOnly: 1 } }).hero.imageOnly).toBe(false);
+  });
+});
