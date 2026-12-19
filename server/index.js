@@ -147,6 +147,7 @@ export function extractSettingsKeys(settings) {
   add(settings?.navidadHero?.image);
   add(settings?.navidadHero?.imageMobile);
   add(settings?.music?.src);
+  add(settings?.giftPromo?.badgeImage);
   for (const card of settings?.featuredCards ?? []) {
     add(card?.cover);
     add(card?.video);

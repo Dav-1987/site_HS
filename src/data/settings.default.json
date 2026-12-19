@@ -112,6 +112,7 @@
     "enabled": true,
     "until": "2026-12-20T23:59",
     "productId": "Espejo-M-01",
-    "category": "tocadores"
+    "category": "tocadores",
+    "badgeImage": "/uploads/64fb8a511cb39246080bf7cc6a171585.png"
   }
 }

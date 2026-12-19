@@ -797,18 +797,23 @@ export function productGift(categories, product, category, lang, promo = null) {
   if (!inGiftPromo(product, category, promo)) return own;
   // `promo` marks an offer the hero's piece is part of: a catalog tile names
   // that piece rather than the product's usual gift (see GiftBadge).
+  // The offer's own picture for the mark (settings.giftPromo.badgeImage) is
+  // drawn for the piece, so it is what every product of the section shows while
+  // the offer runs — one upload instead of one per product.
+  const promoBadge = typeof promo.badgeImage === 'string' ? promo.badgeImage.trim() : '';
   if (spec?.productId === promo.productId && spec?.source !== 'custom') {
-    return own && { ...own, promo: true };
+    if (!own) return null;
+    const badgeImage = hasOwnBadge(spec) ? own.badgeImage : promoBadge || own.badgeImage;
+    return { ...own, badgeImage, promo: true };
   }
-  const piece = { source: 'catalog', productId: promo.productId };
+  const piece = { source: 'catalog', productId: promo.productId, badgeImage: promoBadge };
   const extra = resolveGift(categories, product, piece, lang);
   if (!extra) return own;
   if (!own) return { ...extra, promo: true };
   const combined = combineGifts(extra, own, lang);
-  // A crop the shop drew for this product's own offer still wins over the
-  // piece's cover: it was made for this very mark (AB-01 got a mirror with a
-  // bow and kept showing M-01's catalog photo while the hero offer ran).
-  if (hasOwnBadge(spec)) combined.badgeImage = own.badgeImage;
+  // Without one, a crop the shop drew for this product's own offer still wins
+  // over the piece's catalog cover: it was made for this very mark.
+  if (!promoBadge && hasOwnBadge(spec)) combined.badgeImage = own.badgeImage;
   return { ...combined, promo: true };
 }
 

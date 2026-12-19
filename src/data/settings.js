@@ -276,6 +276,9 @@ export function sanitizeGiftPromo(g) {
     until: g?.until === '' ? '' : pick(g?.until, pick(def.until, '')),
     productId: text(g?.productId, text(def.productId, '')),
     category: text(g?.category, text(def.category, '')),
+    // The picture the mark on a product photo shows for the piece (see
+    // productGift); empty — the piece's own first photo.
+    badgeImage: text(g?.badgeImage, text(def.badgeImage, '')),
   };
 }
 
