@@ -803,7 +803,18 @@ export function productGift(categories, product, category, lang, promo = null) {
   const piece = { source: 'catalog', productId: promo.productId };
   const extra = resolveGift(categories, product, piece, lang);
   if (!extra) return own;
-  return { ...(own ? combineGifts(extra, own, lang) : extra), promo: true };
+  if (!own) return { ...extra, promo: true };
+  const combined = combineGifts(extra, own, lang);
+  // A crop the shop drew for this product's own offer still wins over the
+  // piece's cover: it was made for this very mark (AB-01 got a mirror with a
+  // bow and kept showing M-01's catalog photo while the hero offer ran).
+  if (hasOwnBadge(spec)) combined.badgeImage = own.badgeImage;
+  return { ...combined, promo: true };
+}
+
+/** Whether an offer carries its own picture for the mark, not just the cover. */
+function hasOwnBadge(spec) {
+  return typeof spec?.badgeImage === 'string' && spec.badgeImage.trim() !== '';
 }
 
 /**
