@@ -2,6 +2,8 @@ import { useId } from 'react';
 import Collapsible from './Collapsible.jsx';
 import Switch from './Switch.jsx';
 import ProductSelect from './ProductSelect.jsx';
+import ImageField from './ImageField.jsx';
+import { IMAGE_SPECS } from '../imageSpecs.js';
 import { INPUT, LABEL } from '../ui.js';
 import { sanitizeGiftPromo } from '../../data/settings.js';
 import { giftPromoDate, giftPromoLeft } from '../../data/giftPromo.js';
@@ -98,6 +100,15 @@ export default function GiftPromoSettingsEditor({
           ))}
         </select>
       </div>
+      <ImageField
+        label="Картинка для плашки на фото"
+        value={promo.badgeImage}
+        onChange={(badgeImage) => set({ badgeImage })}
+        frames={[['4 / 5', 'Плашка 4:5']]}
+        spec={IMAGE_SPECS.giftBadge}
+        clearable
+        hint="Её покажет плашка в углу фото у всех товаров раздела, пока идёт акция, — и у тех, где к подарку добавлены полки. Пусто — плашка возьмёт первое фото подарка (или картинку плашки самого товара, если она есть)."
+      />
       <p className={HINT}>
         Пока акция идёт, этот подарок добавляется ко всем товарам раздела — поверх их собственного
         подарка (полки остаются). Карточки товаров править не нужно: после окончания акции подарок

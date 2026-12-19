@@ -195,4 +195,11 @@ describe('upload cleanup', () => {
     expect(keys.has('aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.jpg')).toBe(true);
     expect(keys.has('bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.jpg')).toBe(true);
   });
+
+  it('keeps the gift offer’s mark picture out of the hourly sweep', () => {
+    const keys = extractSettingsKeys({
+      giftPromo: { badgeImage: '/uploads/cccccccccccccccccccccccccccccccc.png' },
+    });
+    expect(keys.has('cccccccccccccccccccccccccccccccc.png')).toBe(true);
+  });
 });

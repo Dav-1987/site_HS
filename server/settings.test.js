@@ -118,6 +118,15 @@ describe('server settings — the gift offer’s piece and section', () => {
     });
     expect(mergeSettings({ giftPromo: { productId: '' } }).giftPromo.productId).toBe('');
   });
+
+  it('keeps the picture for the mark, an emptied one included', async () => {
+    const { mergeSettings } = await import('./settings.js');
+    expect(
+      mergeSettings({ giftPromo: { badgeImage: '/uploads/x.png' } }).giftPromo.badgeImage,
+    ).toBe('/uploads/x.png');
+    expect(mergeSettings({ giftPromo: { badgeImage: '' } }).giftPromo.badgeImage).toBe('');
+    expect(mergeSettings({}).giftPromo.badgeImage).toMatch(/^\/uploads\//);
+  });
 });
 
 describe('server settings — hero banner switches', () => {

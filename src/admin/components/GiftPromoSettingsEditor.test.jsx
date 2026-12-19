@@ -65,6 +65,16 @@ describe('GiftPromoSettingsEditor', () => {
     expect(last().giftPromo).toMatchObject({ enabled: true, until: '2026-12-24T23:59' });
   });
 
+  it('sets and clears the picture for the mark on product photos', () => {
+    const { last } = setup({ enabled: true, until: '2026-12-20T23:59', badgeImage: '' });
+    fireEvent.change(screen.getByLabelText('Картинка для плашки на фото'), {
+      target: { value: '/uploads/bow.png' },
+    });
+    expect(last().giftPromo).toMatchObject({ badgeImage: '/uploads/bow.png' });
+    fireEvent.click(screen.getByRole('button', { name: /Убрать: Картинка для плашки/ }));
+    expect(last().giftPromo).toMatchObject({ badgeImage: '' });
+  });
+
   it('warns once the date is behind', () => {
     setup({ enabled: true, until: '2026-12-18T23:59' });
     expect(screen.getByRole('status').textContent).toContain('уже прошло');

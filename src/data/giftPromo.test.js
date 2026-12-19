@@ -56,6 +56,12 @@ describe('sanitizeGiftPromo', () => {
     });
   });
 
+  it('takes the mark’s picture from /admin, the default one when never saved', () => {
+    expect(sanitizeGiftPromo(undefined).badgeImage).toMatch(/^\/uploads\/.+\.png$/);
+    expect(sanitizeGiftPromo({ badgeImage: ' /uploads/x.png ' }).badgeImage).toBe('/uploads/x.png');
+    expect(sanitizeGiftPromo({ badgeImage: '' }).badgeImage).toBe('');
+  });
+
   it('falls back on the default for anything else', () => {
     expect(sanitizeGiftPromo({ enabled: 'yes', until: 'mañana' })).toMatchObject({
       enabled: true,
@@ -119,6 +125,21 @@ describe('the gift offer added to a section', () => {
     expect(gift.shortName).toBe('Espejo + 2 × Estantería');
     const blank = { ...withShelf, gift: { ...withShelf.gift, badgeImage: '  ' } };
     expect(productGift(cats, blank, tocadores, 'es', promo).badgeImage).toBe('/m.webp');
+  });
+
+  it('shows the offer’s own picture on every product of the section', () => {
+    const drawn = { ...promo, badgeImage: '/uploads/mirror-bow.png' };
+    const ownCrop = { ...withShelf, gift: { ...withShelf.gift, badgeImage: '/uploads/shelf.png' } };
+    for (const product of [withShelf, ownCrop, giftOff, withMirror]) {
+      expect(productGift(cats, product, tocadores, 'es', drawn).badgeImage).toBe(
+        '/uploads/mirror-bow.png',
+      );
+    }
+    // A crop drawn for the very same piece on the product itself still wins.
+    const mirrorCrop = { ...withMirror, gift: { ...withMirror.gift, badgeImage: '/uploads/a.png' } };
+    expect(productGift(cats, mirrorCrop, tocadores, 'es', drawn).badgeImage).toBe('/uploads/a.png');
+    // Once the offer is over each product shows its own picture again.
+    expect(productGift(cats, ownCrop, tocadores, 'es', null).badgeImage).toBe('/uploads/shelf.png');
   });
 
   it('gives it to a product whose own gift is switched off', () => {
