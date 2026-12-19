@@ -100,6 +100,16 @@ describe('home hero — image only', () => {
     expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1);
   });
 
+  it('stops the banner at the window height, header and strip taken off', () => {
+    renderPage(<Home />, '/', { settings: { hero } });
+    const { className } = bannerLink();
+    // Shrunk whole and centred, never cropped: the banner's text sits near its edges.
+    expect(className).toContain('mx-auto');
+    expect(className).not.toMatch(/\bw-full\b/);
+    expect(className).toContain('max-h-[calc(100svh_-_3.5rem_-_var(--promo-h,0px))]');
+    expect(className).toContain('lg:max-h-[calc(100svh_-_5rem_-_var(--promo-h,0px))]');
+  });
+
   it('on phones only: the banner below 768 px, the usual heroes from 768 px', () => {
     const { container } = renderPage(<Home />, '/', {
       settings: { hero: { ...hero, imageOnlyDesktop: false } },
